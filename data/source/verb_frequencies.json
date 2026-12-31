@@ -1,0 +1,11290 @@
+{
+ "431": {
+  "rank": 1,
+  "score": 9.6985,
+  "shami_hits": 20269.9,
+  "fpm_pal": 16591.1,
+  "fpm_lev": 24477.8,
+  "fpm_da": 7787.1
+ },
+ "502": {
+  "rank": 2,
+  "score": 8.6067,
+  "shami_hits": 5360.8,
+  "fpm_pal": 4621.1,
+  "fpm_lev": 5958.0,
+  "fpm_da": 5706.6
+ },
+ "356": {
+  "rank": 3,
+  "score": 8.485,
+  "shami_hits": 7070.0,
+  "fpm_pal": 5108.6,
+  "fpm_lev": 8359.0,
+  "fpm_da": 921.3
+ },
+ "960": {
+  "rank": 4,
+  "score": 8.2871,
+  "shami_hits": 4332.4,
+  "fpm_pal": 4661.8,
+  "fpm_lev": 4324.4,
+  "fpm_da": 1148.8
+ },
+ "304": {
+  "rank": 5,
+  "score": 8.2619,
+  "shami_hits": 4260.3,
+  "fpm_pal": 6314.5,
+  "fpm_lev": 4088.8,
+  "fpm_da": 716.6
+ },
+ "1781": {
+  "rank": 6,
+  "score": 8.0574,
+  "shami_hits": 3613.1,
+  "fpm_pal": 3217.8,
+  "fpm_lev": 3802.2,
+  "fpm_da": 1065.1
+ },
+ "418": {
+  "rank": 7,
+  "score": 8.0453,
+  "shami_hits": 3617.7,
+  "fpm_pal": 3221.6,
+  "fpm_lev": 4077.7,
+  "fpm_da": 1289.0
+ },
+ "434": {
+  "rank": 8,
+  "score": 8.0052,
+  "shami_hits": 4459.2,
+  "fpm_pal": 4720.4,
+  "fpm_lev": 4887.5,
+  "fpm_da": 219.4
+ },
+ "3526": {
+  "rank": 9,
+  "score": 7.9194,
+  "shami_hits": 2788.1,
+  "fpm_pal": 3080.4,
+  "fpm_lev": 3009.9,
+  "fpm_da": 1590.3
+ },
+ "222": {
+  "rank": 10,
+  "score": 7.859,
+  "shami_hits": 4477.9,
+  "fpm_pal": 2196.5,
+  "fpm_lev": 5538.1,
+  "fpm_da": 460.5
+ },
+ "413": {
+  "rank": 11,
+  "score": 7.4653,
+  "shami_hits": 2179.0,
+  "fpm_pal": 2157.0,
+  "fpm_lev": 2451.4,
+  "fpm_da": 425.0
+ },
+ "342": {
+  "rank": 12,
+  "score": 7.4064,
+  "shami_hits": 2628.1,
+  "fpm_pal": 1494.9,
+  "fpm_lev": 3425.1,
+  "fpm_da": 563.5
+ },
+ "899": {
+  "rank": 13,
+  "score": 7.3467,
+  "shami_hits": 1870.3,
+  "fpm_pal": 1660.2,
+  "fpm_lev": 2180.4,
+  "fpm_da": 630.3
+ },
+ "1087": {
+  "rank": 14,
+  "score": 7.2686,
+  "shami_hits": 1278.2,
+  "fpm_pal": 1673.9,
+  "fpm_lev": 1389.0,
+  "fpm_da": 1778.5
+ },
+ "67": {
+  "rank": 15,
+  "score": 7.1397,
+  "shami_hits": 2166.5,
+  "fpm_pal": 1619.4,
+  "fpm_lev": 2427.9,
+  "fpm_da": 69.0
+ },
+ "1221": {
+  "rank": 16,
+  "score": 7.1104,
+  "shami_hits": 1768.1,
+  "fpm_pal": 1429.0,
+  "fpm_lev": 1993.8,
+  "fpm_da": 165.1
+ },
+ "4948": {
+  "rank": 17,
+  "score": 7.0864,
+  "shami_hits": 1668.9,
+  "fpm_pal": 963.4,
+  "fpm_lev": 2103.8,
+  "fpm_da": 622.7
+ },
+ "330": {
+  "rank": 18,
+  "score": 7.0381,
+  "shami_hits": 1089.3,
+  "fpm_pal": 1816.0,
+  "fpm_lev": 993.0,
+  "fpm_da": 377.4
+ },
+ "1040": {
+  "rank": 19,
+  "score": 7.0288,
+  "shami_hits": 1142.2,
+  "fpm_pal": 1642.6,
+  "fpm_lev": 1219.6,
+  "fpm_da": 645.6
+ },
+ "464": {
+  "rank": 20,
+  "score": 6.9421,
+  "shami_hits": 927.9,
+  "fpm_pal": 1049.4,
+  "fpm_lev": 1011.9,
+  "fpm_da": 1249.9
+ },
+ "5678": {
+  "rank": 21,
+  "score": 6.9316,
+  "shami_hits": 1329.9,
+  "fpm_pal": 1031.0,
+  "fpm_lev": 1629.1,
+  "fpm_da": 450.3
+ },
+ "1060": {
+  "rank": 22,
+  "score": 6.9214,
+  "shami_hits": 1124.1,
+  "fpm_pal": 1157.3,
+  "fpm_lev": 1283.8,
+  "fpm_da": 520.5
+ },
+ "61": {
+  "rank": 23,
+  "score": 6.9117,
+  "shami_hits": 1308.1,
+  "fpm_pal": 1108.1,
+  "fpm_lev": 1472.7,
+  "fpm_da": 225.4
+ },
+ "1378": {
+  "rank": 24,
+  "score": 6.8637,
+  "shami_hits": 1302.8,
+  "fpm_pal": 1229.5,
+  "fpm_lev": 1612.7,
+  "fpm_da": 363.0
+ },
+ "2410": {
+  "rank": 25,
+  "score": 6.8486,
+  "shami_hits": 823.3,
+  "fpm_pal": 965.2,
+  "fpm_lev": 860.4,
+  "fpm_da": 1031.1
+ },
+ "1111": {
+  "rank": 26,
+  "score": 6.8406,
+  "shami_hits": 1673.0,
+  "fpm_pal": 830.3,
+  "fpm_lev": 1947.4,
+  "fpm_da": 100.3
+ },
+ "1198": {
+  "rank": 27,
+  "score": 6.8316,
+  "shami_hits": 1000.0,
+  "fpm_pal": 1058.8,
+  "fpm_lev": 1049.7,
+  "fpm_da": 341.6
+ },
+ "452": {
+  "rank": 28,
+  "score": 6.8144,
+  "shami_hits": 1281.5,
+  "fpm_pal": 703.5,
+  "fpm_lev": 1621.9,
+  "fpm_da": 503.1
+ },
+ "426": {
+  "rank": 29,
+  "score": 6.7967,
+  "shami_hits": 1014.1,
+  "fpm_pal": 741.4,
+  "fpm_lev": 1238.6,
+  "fpm_da": 876.4
+ },
+ "1389": {
+  "rank": 30,
+  "score": 6.773,
+  "shami_hits": 1052.7,
+  "fpm_pal": 1033.1,
+  "fpm_lev": 1254.0,
+  "fpm_da": 411.3
+ },
+ "1059": {
+  "rank": 31,
+  "score": 6.7712,
+  "shami_hits": 1269.5,
+  "fpm_pal": 739.8,
+  "fpm_lev": 1546.9,
+  "fpm_da": 278.5
+ },
+ "2376": {
+  "rank": 32,
+  "score": 6.771,
+  "shami_hits": 742.5,
+  "fpm_pal": 1130.8,
+  "fpm_lev": 514.7,
+  "fpm_da": 393.4
+ },
+ "774": {
+  "rank": 33,
+  "score": 6.7624,
+  "shami_hits": 816.5,
+  "fpm_pal": 974.8,
+  "fpm_lev": 819.2,
+  "fpm_da": 508.0
+ },
+ "4018": {
+  "rank": 34,
+  "score": 6.7125,
+  "shami_hits": 760.5,
+  "fpm_pal": 960.3,
+  "fpm_lev": 811.0,
+  "fpm_da": 708.1
+ },
+ "968": {
+  "rank": 35,
+  "score": 6.7112,
+  "shami_hits": 1004.0,
+  "fpm_pal": 738.1,
+  "fpm_lev": 1207.8,
+  "fpm_da": 464.9
+ },
+ "4061": {
+  "rank": 36,
+  "score": 6.6962,
+  "shami_hits": 1249.4,
+  "fpm_pal": 607.3,
+  "fpm_lev": 1581.9,
+  "fpm_da": 322.1
+ },
+ "4237": {
+  "rank": 37,
+  "score": 6.6744,
+  "shami_hits": 1111.3,
+  "fpm_pal": 643.6,
+  "fpm_lev": 1434.0,
+  "fpm_da": 492.1
+ },
+ "421": {
+  "rank": 38,
+  "score": 6.6579,
+  "shami_hits": 1528.4,
+  "fpm_pal": 346.3,
+  "fpm_lev": 2050.4,
+  "fpm_da": 564.1
+ },
+ "1481": {
+  "rank": 39,
+  "score": 6.642,
+  "shami_hits": 790.2,
+  "fpm_pal": 890.2,
+  "fpm_lev": 841.2,
+  "fpm_da": 368.3
+ },
+ "3480": {
+  "rank": 40,
+  "score": 6.6076,
+  "shami_hits": 933.9,
+  "fpm_pal": 527.1,
+  "fpm_lev": 1089.6,
+  "fpm_da": 454.7
+ },
+ "552": {
+  "rank": 41,
+  "score": 6.6061,
+  "shami_hits": 2097.7,
+  "fpm_pal": 438.2,
+  "fpm_lev": 2985.1,
+  "fpm_da": 148.7
+ },
+ "384": {
+  "rank": 42,
+  "score": 6.587,
+  "shami_hits": 1021.0,
+  "fpm_pal": 510.3,
+  "fpm_lev": 1234.4,
+  "fpm_da": 353.2
+ },
+ "5835": {
+  "rank": 43,
+  "score": 6.4891,
+  "shami_hits": 487.3,
+  "fpm_pal": 1124.3,
+  "fpm_lev": 398.2,
+  "fpm_da": 895.4
+ },
+ "475": {
+  "rank": 44,
+  "score": 6.431,
+  "shami_hits": 664.4,
+  "fpm_pal": 682.6,
+  "fpm_lev": 750.4,
+  "fpm_da": 358.5
+ },
+ "168": {
+  "rank": 45,
+  "score": 6.4098,
+  "shami_hits": 871.4,
+  "fpm_pal": 356.5,
+  "fpm_lev": 1054.6,
+  "fpm_da": 399.0
+ },
+ "1110": {
+  "rank": 46,
+  "score": 6.3757,
+  "shami_hits": 411.7,
+  "fpm_pal": 627.6,
+  "fpm_lev": 308.1,
+  "fpm_da": 822.7
+ },
+ "3738": {
+  "rank": 47,
+  "score": 6.3629,
+  "shami_hits": 848.3,
+  "fpm_pal": 402.9,
+  "fpm_lev": 896.6,
+  "fpm_da": 166.1
+ },
+ "6885": {
+  "rank": 48,
+  "score": 6.3397,
+  "shami_hits": 695.2,
+  "fpm_pal": 516.4,
+  "fpm_lev": 827.1,
+  "fpm_da": 286.6
+ },
+ "1036": {
+  "rank": 49,
+  "score": 6.2776,
+  "shami_hits": 1238.1,
+  "fpm_pal": 427.0,
+  "fpm_lev": 1635.7,
+  "fpm_da": 53.2
+ },
+ "5786": {
+  "rank": 50,
+  "score": 6.2582,
+  "shami_hits": 453.0,
+  "fpm_pal": 905.5,
+  "fpm_lev": 260.8,
+  "fpm_da": 144.8
+ },
+ "1046": {
+  "rank": 51,
+  "score": 6.2322,
+  "shami_hits": 630.5,
+  "fpm_pal": 472.3,
+  "fpm_lev": 700.3,
+  "fpm_da": 171.2
+ },
+ "1124": {
+  "rank": 52,
+  "score": 6.1984,
+  "shami_hits": 1561.2,
+  "fpm_pal": 193.3,
+  "fpm_lev": 2351.4,
+  "fpm_da": 516.9
+ },
+ "1348": {
+  "rank": 53,
+  "score": 6.1882,
+  "shami_hits": 363.7,
+  "fpm_pal": 524.3,
+  "fpm_lev": 255.0,
+  "fpm_da": 499.5
+ },
+ "6385": {
+  "rank": 54,
+  "score": 6.1783,
+  "shami_hits": 447.9,
+  "fpm_pal": 553.0,
+  "fpm_lev": 504.6,
+  "fpm_da": 624.9
+ },
+ "5647": {
+  "rank": 55,
+  "score": 6.1475,
+  "shami_hits": 624.6,
+  "fpm_pal": 423.6,
+  "fpm_lev": 742.9,
+  "fpm_da": 164.6
+ },
+ "2112": {
+  "rank": 56,
+  "score": 6.1358,
+  "shami_hits": 569.3,
+  "fpm_pal": 288.1,
+  "fpm_lev": 713.9,
+  "fpm_da": 573.0
+ },
+ "4809": {
+  "rank": 57,
+  "score": 6.1289,
+  "shami_hits": 278.3,
+  "fpm_pal": 595.8,
+  "fpm_lev": 213.8,
+  "fpm_da": 1267.3
+ },
+ "corpus-02": {
+  "rank": 58,
+  "score": 6.1103,
+  "shami_hits": 368.1,
+  "fpm_pal": 392.7,
+  "fpm_lev": 420.0,
+  "fpm_da": 1271.8
+ },
+ "booklet-30": {
+  "rank": 59,
+  "score": 6.0818,
+  "shami_hits": 431.3,
+  "fpm_pal": 843.6,
+  "fpm_lev": 356.1,
+  "fpm_da": 90.0
+ },
+ "6702": {
+  "rank": 60,
+  "score": 6.0806,
+  "shami_hits": 907.1,
+  "fpm_pal": 224.1,
+  "fpm_lev": 1243.5,
+  "fpm_da": 230.8
+ },
+ "5003": {
+  "rank": 61,
+  "score": 6.0568,
+  "shami_hits": 450.0,
+  "fpm_pal": 399.2,
+  "fpm_lev": 491.2,
+  "fpm_da": 259.8
+ },
+ "3289": {
+  "rank": 62,
+  "score": 6.0538,
+  "shami_hits": 580.0,
+  "fpm_pal": 524.5,
+  "fpm_lev": 639.7,
+  "fpm_da": 61.0
+ },
+ "216": {
+  "rank": 63,
+  "score": 6.0381,
+  "shami_hits": 528.0,
+  "fpm_pal": 314.9,
+  "fpm_lev": 598.4,
+  "fpm_da": 207.0
+ },
+ "1462": {
+  "rank": 64,
+  "score": 5.9856,
+  "shami_hits": 417.3,
+  "fpm_pal": 345.9,
+  "fpm_lev": 482.4,
+  "fpm_da": 356.5
+ },
+ "3097": {
+  "rank": 65,
+  "score": 5.9781,
+  "shami_hits": 439.5,
+  "fpm_pal": 456.3,
+  "fpm_lev": 496.7,
+  "fpm_da": 180.6
+ },
+ "6449": {
+  "rank": 66,
+  "score": 5.9737,
+  "shami_hits": 350.0,
+  "fpm_pal": 498.1,
+  "fpm_lev": 340.6,
+  "fpm_da": 253.4
+ },
+ "1024": {
+  "rank": 67,
+  "score": 5.9574,
+  "shami_hits": 534.8,
+  "fpm_pal": 482.7,
+  "fpm_lev": 668.9,
+  "fpm_da": 149.7
+ },
+ "897": {
+  "rank": 68,
+  "score": 5.9364,
+  "shami_hits": 317.5,
+  "fpm_pal": 589.9,
+  "fpm_lev": 224.8,
+  "fpm_da": 147.2
+ },
+ "2208": {
+  "rank": 69,
+  "score": 5.9325,
+  "shami_hits": 287.5,
+  "fpm_pal": 434.2,
+  "fpm_lev": 281.0,
+  "fpm_da": 594.8
+ },
+ "3530": {
+  "rank": 70,
+  "score": 5.9092,
+  "shami_hits": 474.2,
+  "fpm_pal": 507.4,
+  "fpm_lev": 567.9,
+  "fpm_da": 133.7
+ },
+ "2450": {
+  "rank": 71,
+  "score": 5.9077,
+  "shami_hits": 391.5,
+  "fpm_pal": 718.0,
+  "fpm_lev": 398.8,
+  "fpm_da": 215.9
+ },
+ "3283": {
+  "rank": 72,
+  "score": 5.8957,
+  "shami_hits": 379.3,
+  "fpm_pal": 454.6,
+  "fpm_lev": 381.3,
+  "fpm_da": 119.9
+ },
+ "1263": {
+  "rank": 73,
+  "score": 5.877,
+  "shami_hits": 623.2,
+  "fpm_pal": 417.0,
+  "fpm_lev": 676.4,
+  "fpm_da": 18.5
+ },
+ "2349": {
+  "rank": 74,
+  "score": 5.8501,
+  "shami_hits": 290.8,
+  "fpm_pal": 334.9,
+  "fpm_lev": 335.8,
+  "fpm_da": 979.4
+ },
+ "4872": {
+  "rank": 75,
+  "score": 5.833,
+  "shami_hits": 272.6,
+  "fpm_pal": 344.4,
+  "fpm_lev": 254.2,
+  "fpm_da": 390.4
+ },
+ "290": {
+  "rank": 76,
+  "score": 5.8195,
+  "shami_hits": 287.5,
+  "fpm_pal": 789.4,
+  "fpm_lev": 187.5,
+  "fpm_da": 127.6
+ },
+ "4869": {
+  "rank": 77,
+  "score": 5.818,
+  "shami_hits": 243.9,
+  "fpm_pal": 390.3,
+  "fpm_lev": 204.8,
+  "fpm_da": 423.0
+ },
+ "corpus-01": {
+  "rank": 78,
+  "score": 5.8126,
+  "shami_hits": 231.7,
+  "fpm_pal": 682.2,
+  "fpm_lev": 159.1,
+  "fpm_da": 819.6
+ },
+ "4580": {
+  "rank": 79,
+  "score": 5.8044,
+  "shami_hits": 367.0,
+  "fpm_pal": 445.2,
+  "fpm_lev": 227.7,
+  "fpm_da": 49.6
+ },
+ "267": {
+  "rank": 80,
+  "score": 5.7905,
+  "shami_hits": 362.0,
+  "fpm_pal": 406.0,
+  "fpm_lev": 409.6,
+  "fpm_da": 153.9
+ },
+ "1206": {
+  "rank": 81,
+  "score": 5.7862,
+  "shami_hits": 226.5,
+  "fpm_pal": 380.4,
+  "fpm_lev": 189.0,
+  "fpm_da": 497.9
+ },
+ "19": {
+  "rank": 82,
+  "score": 5.7504,
+  "shami_hits": 319.0,
+  "fpm_pal": 362.1,
+  "fpm_lev": 348.7,
+  "fpm_da": 187.7
+ },
+ "4953": {
+  "rank": 83,
+  "score": 5.7407,
+  "shami_hits": 276.9,
+  "fpm_pal": 479.2,
+  "fpm_lev": 223.4,
+  "fpm_da": 108.0
+ },
+ "1218": {
+  "rank": 84,
+  "score": 5.736,
+  "shami_hits": 1598.4,
+  "fpm_pal": 131.4,
+  "fpm_lev": 2224.4,
+  "fpm_da": 13.0
+ },
+ "1232": {
+  "rank": 85,
+  "score": 5.7348,
+  "shami_hits": 244.9,
+  "fpm_pal": 792.0,
+  "fpm_lev": 112.7,
+  "fpm_da": 143.9
+ },
+ "2749": {
+  "rank": 86,
+  "score": 5.7147,
+  "shami_hits": 356.9,
+  "fpm_pal": 294.0,
+  "fpm_lev": 384.8,
+  "fpm_da": 104.3
+ },
+ "7410": {
+  "rank": 87,
+  "score": 5.7146,
+  "shami_hits": 248.1,
+  "fpm_pal": 386.7,
+  "fpm_lev": 210.2,
+  "fpm_da": 199.9
+ },
+ "1513": {
+  "rank": 88,
+  "score": 5.6762,
+  "shami_hits": 276.0,
+  "fpm_pal": 297.2,
+  "fpm_lev": 308.0,
+  "fpm_da": 302.9
+ },
+ "5077": {
+  "rank": 89,
+  "score": 5.6618,
+  "shami_hits": 592.7,
+  "fpm_pal": 187.1,
+  "fpm_lev": 836.4,
+  "fpm_da": 148.3
+ },
+ "4227": {
+  "rank": 90,
+  "score": 5.6587,
+  "shami_hits": 262.1,
+  "fpm_pal": 513.1,
+  "fpm_lev": 150.1,
+  "fpm_da": 59.4
+ },
+ "70": {
+  "rank": 91,
+  "score": 5.6559,
+  "shami_hits": 647.1,
+  "fpm_pal": 293.6,
+  "fpm_lev": 946.2,
+  "fpm_da": 1349.2
+ },
+ "5247": {
+  "rank": 92,
+  "score": 5.6494,
+  "shami_hits": 232.4,
+  "fpm_pal": 336.8,
+  "fpm_lev": 169.5,
+  "fpm_da": 173.1
+ },
+ "4327": {
+  "rank": 93,
+  "score": 5.6267,
+  "shami_hits": 235.3,
+  "fpm_pal": 464.6,
+  "fpm_lev": 209.4,
+  "fpm_da": 189.5
+ },
+ "8185": {
+  "rank": 94,
+  "score": 5.6262,
+  "shami_hits": 313.3,
+  "fpm_pal": 461.6,
+  "fpm_lev": 331.0,
+  "fpm_da": 78.5
+ },
+ "1373": {
+  "rank": 95,
+  "score": 5.6199,
+  "shami_hits": 326.9,
+  "fpm_pal": 387.0,
+  "fpm_lev": 375.8,
+  "fpm_da": 105.8
+ },
+ "967": {
+  "rank": 96,
+  "score": 5.6033,
+  "shami_hits": 278.0,
+  "fpm_pal": 232.2,
+  "fpm_lev": 356.9,
+  "fpm_da": 838.6
+ },
+ "5051": {
+  "rank": 97,
+  "score": 5.5753,
+  "shami_hits": 334.3,
+  "fpm_pal": 239.4,
+  "fpm_lev": 391.6,
+  "fpm_da": 105.1
+ },
+ "5044": {
+  "rank": 98,
+  "score": 5.5731,
+  "shami_hits": 447.0,
+  "fpm_pal": 206.4,
+  "fpm_lev": 596.7,
+  "fpm_da": 105.6
+ },
+ "5548": {
+  "rank": 99,
+  "score": 5.5563,
+  "shami_hits": 257.2,
+  "fpm_pal": 281.3,
+  "fpm_lev": 247.6,
+  "fpm_da": 110.5
+ },
+ "5042": {
+  "rank": 100,
+  "score": 5.5496,
+  "shami_hits": 301.8,
+  "fpm_pal": 232.2,
+  "fpm_lev": 298.1,
+  "fpm_da": 81.5
+ },
+ "3611": {
+  "rank": 101,
+  "score": 5.5439,
+  "shami_hits": 185.3,
+  "fpm_pal": 345.8,
+  "fpm_lev": 159.3,
+  "fpm_da": 333.0
+ },
+ "6087": {
+  "rank": 102,
+  "score": 5.5256,
+  "shami_hits": 274.1,
+  "fpm_pal": 359.1,
+  "fpm_lev": 316.1,
+  "fpm_da": 202.2
+ },
+ "2506": {
+  "rank": 103,
+  "score": 5.5171,
+  "shami_hits": 251.9,
+  "fpm_pal": 299.0,
+  "fpm_lev": 170.8,
+  "fpm_da": 62.8
+ },
+ "1136": {
+  "rank": 104,
+  "score": 5.5166,
+  "shami_hits": 306.4,
+  "fpm_pal": 231.3,
+  "fpm_lev": 258.0,
+  "fpm_da": 53.2
+ },
+ "6009": {
+  "rank": 105,
+  "score": 5.5121,
+  "shami_hits": 302.4,
+  "fpm_pal": 215.4,
+  "fpm_lev": 348.7,
+  "fpm_da": 113.3
+ },
+ "1342": {
+  "rank": 106,
+  "score": 5.5049,
+  "shami_hits": 393.4,
+  "fpm_pal": 138.2,
+  "fpm_lev": 475.5,
+  "fpm_da": 117.4
+ },
+ "5008": {
+  "rank": 107,
+  "score": 5.4866,
+  "shami_hits": 341.0,
+  "fpm_pal": 276.0,
+  "fpm_lev": 383.5,
+  "fpm_da": 35.1
+ },
+ "7180": {
+  "rank": 108,
+  "score": 5.4828,
+  "shami_hits": 234.0,
+  "fpm_pal": 204.7,
+  "fpm_lev": 232.3,
+  "fpm_da": 176.3
+ },
+ "8895": {
+  "rank": 109,
+  "score": 5.4786,
+  "shami_hits": 160.8,
+  "fpm_pal": 291.5,
+  "fpm_lev": 141.1,
+  "fpm_da": 511.0
+ },
+ "74": {
+  "rank": 110,
+  "score": 5.4783,
+  "shami_hits": 230.0,
+  "fpm_pal": 216.8,
+  "fpm_lev": 272.0,
+  "fpm_da": 371.3
+ },
+ "9058": {
+  "rank": 111,
+  "score": 5.4751,
+  "shami_hits": 208.2,
+  "fpm_pal": 312.0,
+  "fpm_lev": 204.7,
+  "fpm_da": 178.3
+ },
+ "404": {
+  "rank": 112,
+  "score": 5.4734,
+  "shami_hits": 194.5,
+  "fpm_pal": 297.2,
+  "fpm_lev": 206.7,
+  "fpm_da": 485.3
+ },
+ "4826": {
+  "rank": 113,
+  "score": 5.465,
+  "shami_hits": 187.7,
+  "fpm_pal": 435.8,
+  "fpm_lev": 146.5,
+  "fpm_da": 168.1
+ },
+ "9635": {
+  "rank": 114,
+  "score": 5.4606,
+  "shami_hits": 249.1,
+  "fpm_pal": 246.0,
+  "fpm_lev": 269.6,
+  "fpm_da": 115.6
+ },
+ "2397": {
+  "rank": 115,
+  "score": 5.4469,
+  "shami_hits": 188.6,
+  "fpm_pal": 367.0,
+  "fpm_lev": 164.7,
+  "fpm_da": 174.9
+ },
+ "5273": {
+  "rank": 116,
+  "score": 5.4418,
+  "shami_hits": 342.5,
+  "fpm_pal": 171.0,
+  "fpm_lev": 446.6,
+  "fpm_da": 138.2
+ },
+ "5078": {
+  "rank": 117,
+  "score": 5.4385,
+  "shami_hits": 281.4,
+  "fpm_pal": 328.6,
+  "fpm_lev": 236.3,
+  "fpm_da": 21.4
+ },
+ "1379": {
+  "rank": 118,
+  "score": 5.4289,
+  "shami_hits": 245.7,
+  "fpm_pal": 233.0,
+  "fpm_lev": 277.8,
+  "fpm_da": 132.0
+ },
+ "7480": {
+  "rank": 119,
+  "score": 5.4241,
+  "shami_hits": 254.3,
+  "fpm_pal": 231.1,
+  "fpm_lev": 330.4,
+  "fpm_da": 759.5
+ },
+ "4354": {
+  "rank": 120,
+  "score": 5.4179,
+  "shami_hits": 269.0,
+  "fpm_pal": 171.3,
+  "fpm_lev": 249.0,
+  "fpm_da": 88.4
+ },
+ "176": {
+  "rank": 121,
+  "score": 5.416,
+  "shami_hits": 197.0,
+  "fpm_pal": 241.2,
+  "fpm_lev": 185.6,
+  "fpm_da": 160.5
+ },
+ "7582": {
+  "rank": 122,
+  "score": 5.3912,
+  "shami_hits": 419.4,
+  "fpm_pal": 145.6,
+  "fpm_lev": 610.5,
+  "fpm_da": 377.9
+ },
+ "5222": {
+  "rank": 123,
+  "score": 5.3882,
+  "shami_hits": 163.7,
+  "fpm_pal": 463.8,
+  "fpm_lev": 111.2,
+  "fpm_da": 236.5
+ },
+ "5925": {
+  "rank": 124,
+  "score": 5.3864,
+  "shami_hits": 194.0,
+  "fpm_pal": 314.7,
+  "fpm_lev": 195.0,
+  "fpm_da": 182.1
+ },
+ "7985": {
+  "rank": 125,
+  "score": 5.3804,
+  "shami_hits": 228.7,
+  "fpm_pal": 171.0,
+  "fpm_lev": 247.0,
+  "fpm_da": 164.4
+ },
+ "6754": {
+  "rank": 126,
+  "score": 5.3618,
+  "shami_hits": 238.3,
+  "fpm_pal": 264.4,
+  "fpm_lev": 253.0,
+  "fpm_da": 62.7
+ },
+ "157": {
+  "rank": 127,
+  "score": 5.3587,
+  "shami_hits": 241.8,
+  "fpm_pal": 302.7,
+  "fpm_lev": 270.0,
+  "fpm_da": 79.1
+ },
+ "3853": {
+  "rank": 128,
+  "score": 5.3418,
+  "shami_hits": 219.4,
+  "fpm_pal": 269.2,
+  "fpm_lev": 263.6,
+  "fpm_da": 395.5
+ },
+ "4249": {
+  "rank": 129,
+  "score": 5.3418,
+  "shami_hits": 193.0,
+  "fpm_pal": 547.3,
+  "fpm_lev": 138.9,
+  "fpm_da": 105.0
+ },
+ "1128": {
+  "rank": 130,
+  "score": 5.3416,
+  "shami_hits": 257.7,
+  "fpm_pal": 126.9,
+  "fpm_lev": 335.5,
+  "fpm_da": 355.8
+ },
+ "5015": {
+  "rank": 131,
+  "score": 5.3145,
+  "shami_hits": 209.4,
+  "fpm_pal": 233.3,
+  "fpm_lev": 228.4,
+  "fpm_da": 109.5
+ },
+ "9108": {
+  "rank": 132,
+  "score": 5.3133,
+  "shami_hits": 142.4,
+  "fpm_pal": 398.4,
+  "fpm_lev": 86.5,
+  "fpm_da": 199.9
+ },
+ "4922": {
+  "rank": 133,
+  "score": 5.3128,
+  "shami_hits": 624.4,
+  "fpm_pal": 87.8,
+  "fpm_lev": 884.7,
+  "fpm_da": 54.7
+ },
+ "5013": {
+  "rank": 134,
+  "score": 5.3026,
+  "shami_hits": 239.1,
+  "fpm_pal": 225.9,
+  "fpm_lev": 294.3,
+  "fpm_da": 144.9
+ },
+ "2768": {
+  "rank": 135,
+  "score": 5.2838,
+  "shami_hits": 241.4,
+  "fpm_pal": 248.8,
+  "fpm_lev": 149.8,
+  "fpm_da": 22.3
+ },
+ "758": {
+  "rank": 136,
+  "score": 5.2798,
+  "shami_hits": 149.3,
+  "fpm_pal": 332.2,
+  "fpm_lev": 113.0,
+  "fpm_da": 146.7
+ },
+ "7232": {
+  "rank": 137,
+  "score": 5.2624,
+  "shami_hits": 435.5,
+  "fpm_pal": 240.1,
+  "fpm_lev": 619.4,
+  "fpm_da": 116.0
+ },
+ "5155": {
+  "rank": 138,
+  "score": 5.2533,
+  "shami_hits": 179.9,
+  "fpm_pal": 275.1,
+  "fpm_lev": 180.2,
+  "fpm_da": 104.1
+ },
+ "292": {
+  "rank": 139,
+  "score": 5.2428,
+  "shami_hits": 151.4,
+  "fpm_pal": 215.5,
+  "fpm_lev": 152.8,
+  "fpm_da": 261.3
+ },
+ "8939": {
+  "rank": 140,
+  "score": 5.2364,
+  "shami_hits": 136.9,
+  "fpm_pal": 199.7,
+  "fpm_lev": 97.6,
+  "fpm_da": 214.2
+ },
+ "1127": {
+  "rank": 141,
+  "score": 5.2329,
+  "shami_hits": 176.8,
+  "fpm_pal": 229.5,
+  "fpm_lev": 191.4,
+  "fpm_da": 156.1
+ },
+ "8707": {
+  "rank": 142,
+  "score": 5.2304,
+  "shami_hits": 301.3,
+  "fpm_pal": 86.2,
+  "fpm_lev": 353.6,
+  "fpm_da": 121.9
+ },
+ "4549": {
+  "rank": 143,
+  "score": 5.2297,
+  "shami_hits": 171.0,
+  "fpm_pal": 242.1,
+  "fpm_lev": 166.5,
+  "fpm_da": 101.1
+ },
+ "1946": {
+  "rank": 144,
+  "score": 5.2295,
+  "shami_hits": 155.7,
+  "fpm_pal": 175.0,
+  "fpm_lev": 162.0,
+  "fpm_da": 261.7
+ },
+ "43": {
+  "rank": 145,
+  "score": 5.2257,
+  "shami_hits": 133.2,
+  "fpm_pal": 233.2,
+  "fpm_lev": 128.7,
+  "fpm_da": 439.8
+ },
+ "2732": {
+  "rank": 146,
+  "score": 5.2197,
+  "shami_hits": 146.3,
+  "fpm_pal": 170.5,
+  "fpm_lev": 119.6,
+  "fpm_da": 203.4
+ },
+ "5631": {
+  "rank": 147,
+  "score": 5.2149,
+  "shami_hits": 196.2,
+  "fpm_pal": 144.4,
+  "fpm_lev": 157.4,
+  "fpm_da": 92.5
+ },
+ "142": {
+  "rank": 148,
+  "score": 5.1999,
+  "shami_hits": 246.0,
+  "fpm_pal": 174.6,
+  "fpm_lev": 322.0,
+  "fpm_da": 143.3
+ },
+ "8758": {
+  "rank": 149,
+  "score": 5.194,
+  "shami_hits": 163.6,
+  "fpm_pal": 199.7,
+  "fpm_lev": 188.4,
+  "fpm_da": 331.3
+ },
+ "booklet-04": {
+  "rank": 150,
+  "score": 5.1934,
+  "shami_hits": 164.2,
+  "fpm_pal": 255.5,
+  "fpm_lev": 160.8,
+  "fpm_da": 103.4
+ },
+ "9582": {
+  "rank": 151,
+  "score": 5.1934,
+  "shami_hits": 300.7,
+  "fpm_pal": 168.7,
+  "fpm_lev": 403.3,
+  "fpm_da": 69.0
+ },
+ "469": {
+  "rank": 152,
+  "score": 5.1629,
+  "shami_hits": 138.0,
+  "fpm_pal": 280.2,
+  "fpm_lev": 124.0,
+  "fpm_da": 200.5
+ },
+ "5047": {
+  "rank": 153,
+  "score": 5.1591,
+  "shami_hits": 141.8,
+  "fpm_pal": 279.0,
+  "fpm_lev": 92.4,
+  "fpm_da": 69.9
+ },
+ "5001": {
+  "rank": 154,
+  "score": 5.1584,
+  "shami_hits": 148.5,
+  "fpm_pal": 213.0,
+  "fpm_lev": 160.6,
+  "fpm_da": 286.7
+ },
+ "7097": {
+  "rank": 155,
+  "score": 5.1406,
+  "shami_hits": 291.4,
+  "fpm_pal": 70.7,
+  "fpm_lev": 364.0,
+  "fpm_da": 148.1
+ },
+ "4171": {
+  "rank": 156,
+  "score": 5.1342,
+  "shami_hits": 91.4,
+  "fpm_pal": 198.4,
+  "fpm_lev": 64.5,
+  "fpm_da": 744.5
+ },
+ "1118": {
+  "rank": 157,
+  "score": 5.134,
+  "shami_hits": 227.2,
+  "fpm_pal": 115.1,
+  "fpm_lev": 297.2,
+  "fpm_da": 181.9
+ },
+ "5490": {
+  "rank": 158,
+  "score": 5.1338,
+  "shami_hits": 202.0,
+  "fpm_pal": 240.8,
+  "fpm_lev": 213.6,
+  "fpm_da": 32.1
+ },
+ "9570": {
+  "rank": 159,
+  "score": 5.1331,
+  "shami_hits": 141.0,
+  "fpm_pal": 173.2,
+  "fpm_lev": 133.2,
+  "fpm_da": 161.1
+ },
+ "3855": {
+  "rank": 160,
+  "score": 5.1323,
+  "shami_hits": 602.6,
+  "fpm_pal": 174.7,
+  "fpm_lev": 908.2,
+  "fpm_da": 158.3
+ },
+ "7223": {
+  "rank": 161,
+  "score": 5.13,
+  "shami_hits": 180.2,
+  "fpm_pal": 100.1,
+  "fpm_lev": 223.5,
+  "fpm_da": 367.0
+ },
+ "89": {
+  "rank": 162,
+  "score": 5.1293,
+  "shami_hits": 274.6,
+  "fpm_pal": 129.9,
+  "fpm_lev": 363.9,
+  "fpm_da": 75.9
+ },
+ "3420": {
+  "rank": 163,
+  "score": 5.1288,
+  "shami_hits": 206.0,
+  "fpm_pal": 189.2,
+  "fpm_lev": 241.1,
+  "fpm_da": 61.8
+ },
+ "5773": {
+  "rank": 164,
+  "score": 5.1287,
+  "shami_hits": 168.1,
+  "fpm_pal": 439.4,
+  "fpm_lev": 124.1,
+  "fpm_da": 37.2
+ },
+ "5201": {
+  "rank": 165,
+  "score": 5.1276,
+  "shami_hits": 101.2,
+  "fpm_pal": 201.0,
+  "fpm_lev": 87.3,
+  "fpm_da": 677.4
+ },
+ "440": {
+  "rank": 166,
+  "score": 5.1167,
+  "shami_hits": 163.0,
+  "fpm_pal": 279.7,
+  "fpm_lev": 155.4,
+  "fpm_da": 59.4
+ },
+ "5907": {
+  "rank": 167,
+  "score": 5.099,
+  "shami_hits": 176.7,
+  "fpm_pal": 136.3,
+  "fpm_lev": 182.4,
+  "fpm_da": 90.2
+ },
+ "5075": {
+  "rank": 168,
+  "score": 5.0928,
+  "shami_hits": 108.1,
+  "fpm_pal": 225.7,
+  "fpm_lev": 85.4,
+  "fpm_da": 278.8
+ },
+ "4924": {
+  "rank": 169,
+  "score": 5.0913,
+  "shami_hits": 220.5,
+  "fpm_pal": 232.5,
+  "fpm_lev": 248.7,
+  "fpm_da": 22.8
+ },
+ "980": {
+  "rank": 170,
+  "score": 5.0907,
+  "shami_hits": 129.5,
+  "fpm_pal": 130.6,
+  "fpm_lev": 133.5,
+  "fpm_da": 321.7
+ },
+ "9124": {
+  "rank": 171,
+  "score": 5.0871,
+  "shami_hits": 77.5,
+  "fpm_pal": 135.8,
+  "fpm_lev": 62.8,
+  "fpm_da": 1820.3
+ },
+ "4932": {
+  "rank": 172,
+  "score": 5.0832,
+  "shami_hits": 143.1,
+  "fpm_pal": 81.0,
+  "fpm_lev": 158.7,
+  "fpm_da": 583.2
+ },
+ "1472": {
+  "rank": 173,
+  "score": 5.0768,
+  "shami_hits": 130.7,
+  "fpm_pal": 156.6,
+  "fpm_lev": 141.0,
+  "fpm_da": 293.2
+ },
+ "4039": {
+  "rank": 174,
+  "score": 5.0754,
+  "shami_hits": 194.7,
+  "fpm_pal": 220.4,
+  "fpm_lev": 235.1,
+  "fpm_da": 101.8
+ },
+ "5936": {
+  "rank": 175,
+  "score": 5.0702,
+  "shami_hits": 133.2,
+  "fpm_pal": 219.0,
+  "fpm_lev": 125.8,
+  "fpm_da": 126.2
+ },
+ "3827": {
+  "rank": 176,
+  "score": 5.0696,
+  "shami_hits": 165.8,
+  "fpm_pal": 162.3,
+  "fpm_lev": 191.2,
+  "fpm_da": 123.8
+ },
+ "5388": {
+  "rank": 177,
+  "score": 5.066,
+  "shami_hits": 201.1,
+  "fpm_pal": 290.8,
+  "fpm_lev": 213.6,
+  "fpm_da": 22.6
+ },
+ "5906": {
+  "rank": 178,
+  "score": 5.0644,
+  "shami_hits": 147.2,
+  "fpm_pal": 113.2,
+  "fpm_lev": 182.6,
+  "fpm_da": 505.7
+ },
+ "7272": {
+  "rank": 179,
+  "score": 5.0611,
+  "shami_hits": 136.8,
+  "fpm_pal": 342.9,
+  "fpm_lev": 108.6,
+  "fpm_da": 102.2
+ },
+ "2341": {
+  "rank": 180,
+  "score": 5.0603,
+  "shami_hits": 137.2,
+  "fpm_pal": 287.5,
+  "fpm_lev": 107.5,
+  "fpm_da": 56.7
+ },
+ "corpus-03": {
+  "rank": 181,
+  "score": 5.0521,
+  "shami_hits": 133.8,
+  "fpm_pal": 220.9,
+  "fpm_lev": 138.1,
+  "fpm_da": 217.5
+ },
+ "6013": {
+  "rank": 182,
+  "score": 5.0409,
+  "shami_hits": 210.9,
+  "fpm_pal": 122.0,
+  "fpm_lev": 233.9,
+  "fpm_da": 46.5
+ },
+ "5643": {
+  "rank": 183,
+  "score": 5.0265,
+  "shami_hits": 236.0,
+  "fpm_pal": 101.3,
+  "fpm_lev": 313.7,
+  "fpm_da": 107.4
+ },
+ "4832": {
+  "rank": 184,
+  "score": 5.0246,
+  "shami_hits": 128.1,
+  "fpm_pal": 481.1,
+  "fpm_lev": 60.4,
+  "fpm_da": 139.3
+ },
+ "1446": {
+  "rank": 185,
+  "score": 5.0212,
+  "shami_hits": 140.5,
+  "fpm_pal": 189.2,
+  "fpm_lev": 155.3,
+  "fpm_da": 176.2
+ },
+ "7416": {
+  "rank": 186,
+  "score": 5.0158,
+  "shami_hits": 199.3,
+  "fpm_pal": 287.3,
+  "fpm_lev": 112.4,
+  "fpm_da": 5.2
+ },
+ "6500": {
+  "rank": 187,
+  "score": 5.0102,
+  "shami_hits": 112.4,
+  "fpm_pal": 154.9,
+  "fpm_lev": 121.3,
+  "fpm_da": 469.0
+ },
+ "7421": {
+  "rank": 188,
+  "score": 5.0101,
+  "shami_hits": 172.8,
+  "fpm_pal": 93.4,
+  "fpm_lev": 207.0,
+  "fpm_da": 179.8
+ },
+ "5489": {
+  "rank": 189,
+  "score": 4.998,
+  "shami_hits": 138.1,
+  "fpm_pal": 102.4,
+  "fpm_lev": 158.2,
+  "fpm_da": 279.6
+ },
+ "4239": {
+  "rank": 190,
+  "score": 4.9965,
+  "shami_hits": 146.9,
+  "fpm_pal": 332.1,
+  "fpm_lev": 126.5,
+  "fpm_da": 50.2
+ },
+ "4172": {
+  "rank": 191,
+  "score": 4.9775,
+  "shami_hits": 130.3,
+  "fpm_pal": 329.0,
+  "fpm_lev": 104.5,
+  "fpm_da": 91.0
+ },
+ "4744": {
+  "rank": 192,
+  "score": 4.976,
+  "shami_hits": 163.1,
+  "fpm_pal": 198.7,
+  "fpm_lev": 189.2,
+  "fpm_da": 86.0
+ },
+ "1725": {
+  "rank": 193,
+  "score": 4.9744,
+  "shami_hits": 205.3,
+  "fpm_pal": 115.3,
+  "fpm_lev": 284.3,
+  "fpm_da": 290.2
+ },
+ "3502": {
+  "rank": 194,
+  "score": 4.9727,
+  "shami_hits": 167.2,
+  "fpm_pal": 75.4,
+  "fpm_lev": 198.8,
+  "fpm_da": 232.0
+ },
+ "4084": {
+  "rank": 195,
+  "score": 4.9689,
+  "shami_hits": 127.9,
+  "fpm_pal": 140.6,
+  "fpm_lev": 151.1,
+  "fpm_da": 352.1
+ },
+ "4216": {
+  "rank": 196,
+  "score": 4.9676,
+  "shami_hits": 203.6,
+  "fpm_pal": 188.1,
+  "fpm_lev": 250.9,
+  "fpm_da": 37.8
+ },
+ "1254": {
+  "rank": 197,
+  "score": 4.9637,
+  "shami_hits": 149.8,
+  "fpm_pal": 178.9,
+  "fpm_lev": 159.0,
+  "fpm_da": 57.4
+ },
+ "5595": {
+  "rank": 198,
+  "score": 4.9623,
+  "shami_hits": 189.1,
+  "fpm_pal": 120.5,
+  "fpm_lev": 212.8,
+  "fpm_da": 44.2
+ },
+ "6196": {
+  "rank": 199,
+  "score": 4.9591,
+  "shami_hits": 138.5,
+  "fpm_pal": 129.3,
+  "fpm_lev": 135.9,
+  "fpm_da": 89.9
+ },
+ "8197": {
+  "rank": 200,
+  "score": 4.9588,
+  "shami_hits": 102.0,
+  "fpm_pal": 350.5,
+  "fpm_lev": 52.6,
+  "fpm_da": 192.7
+ },
+ "6720": {
+  "rank": 201,
+  "score": 4.9465,
+  "shami_hits": 110.8,
+  "fpm_pal": 345.6,
+  "fpm_lev": 63.0,
+  "fpm_da": 85.8
+ },
+ "6252": {
+  "rank": 202,
+  "score": 4.9455,
+  "shami_hits": 162.1,
+  "fpm_pal": 160.6,
+  "fpm_lev": 203.4,
+  "fpm_da": 189.2
+ },
+ "3267": {
+  "rank": 203,
+  "score": 4.9428,
+  "shami_hits": 105.7,
+  "fpm_pal": 217.5,
+  "fpm_lev": 86.7,
+  "fpm_da": 129.4
+ },
+ "5686": {
+  "rank": 204,
+  "score": 4.9379,
+  "shami_hits": 160.3,
+  "fpm_pal": 189.7,
+  "fpm_lev": 153.1,
+  "fpm_da": 22.0
+ },
+ "8171": {
+  "rank": 205,
+  "score": 4.9239,
+  "shami_hits": 130.8,
+  "fpm_pal": 82.5,
+  "fpm_lev": 143.0,
+  "fpm_da": 259.4
+ },
+ "5090": {
+  "rank": 206,
+  "score": 4.9223,
+  "shami_hits": 101.5,
+  "fpm_pal": 201.5,
+  "fpm_lev": 68.5,
+  "fpm_da": 96.9
+ },
+ "6967": {
+  "rank": 207,
+  "score": 4.912,
+  "shami_hits": 118.7,
+  "fpm_pal": 163.8,
+  "fpm_lev": 122.8,
+  "fpm_da": 128.8
+ },
+ "5788": {
+  "rank": 208,
+  "score": 4.9051,
+  "shami_hits": 99.1,
+  "fpm_pal": 356.1,
+  "fpm_lev": 44.4,
+  "fpm_da": 138.5
+ },
+ "2345": {
+  "rank": 209,
+  "score": 4.8999,
+  "shami_hits": 209.5,
+  "fpm_pal": 123.5,
+  "fpm_lev": 272.6,
+  "fpm_da": 46.9
+ },
+ "3287": {
+  "rank": 210,
+  "score": 4.897,
+  "shami_hits": 129.2,
+  "fpm_pal": 356.4,
+  "fpm_lev": 99.6,
+  "fpm_da": 87.1
+ },
+ "5020": {
+  "rank": 211,
+  "score": 4.8899,
+  "shami_hits": 96.4,
+  "fpm_pal": 256.1,
+  "fpm_lev": 67.3,
+  "fpm_da": 142.4
+ },
+ "445": {
+  "rank": 212,
+  "score": 4.8735,
+  "shami_hits": 226.7,
+  "fpm_pal": 79.2,
+  "fpm_lev": 304.3,
+  "fpm_da": 75.4
+ },
+ "booklet-02": {
+  "rank": 213,
+  "score": 4.8719,
+  "shami_hits": 160.4,
+  "fpm_pal": 98.1,
+  "fpm_lev": 190.0,
+  "fpm_da": 82.3
+ },
+ "2761": {
+  "rank": 214,
+  "score": 4.8665,
+  "shami_hits": 102.5,
+  "fpm_pal": 150.6,
+  "fpm_lev": 101.1,
+  "fpm_da": 170.3
+ },
+ "3843": {
+  "rank": 215,
+  "score": 4.8659,
+  "shami_hits": 894.5,
+  "fpm_pal": 17.1,
+  "fpm_lev": 1233.9,
+  "fpm_da": 39.0
+ },
+ "8071": {
+  "rank": 216,
+  "score": 4.8631,
+  "shami_hits": 87.5,
+  "fpm_pal": 134.1,
+  "fpm_lev": 89.3,
+  "fpm_da": 509.2
+ },
+ "6192": {
+  "rank": 217,
+  "score": 4.8608,
+  "shami_hits": 94.4,
+  "fpm_pal": 183.6,
+  "fpm_lev": 82.2,
+  "fpm_da": 170.5
+ },
+ "5926": {
+  "rank": 218,
+  "score": 4.8573,
+  "shami_hits": 126.9,
+  "fpm_pal": 170.5,
+  "fpm_lev": 123.2,
+  "fpm_da": 45.6
+ },
+ "1181": {
+  "rank": 219,
+  "score": 4.8544,
+  "shami_hits": 235.2,
+  "fpm_pal": 59.1,
+  "fpm_lev": 271.7,
+  "fpm_da": 51.3
+ },
+ "7054": {
+  "rank": 220,
+  "score": 4.8523,
+  "shami_hits": 84.4,
+  "fpm_pal": 200.6,
+  "fpm_lev": 51.9,
+  "fpm_da": 150.8
+ },
+ "5780": {
+  "rank": 221,
+  "score": 4.85,
+  "shami_hits": 125.3,
+  "fpm_pal": 194.2,
+  "fpm_lev": 127.3,
+  "fpm_da": 60.6
+ },
+ "5146": {
+  "rank": 222,
+  "score": 4.8472,
+  "shami_hits": 81.4,
+  "fpm_pal": 167.5,
+  "fpm_lev": 63.1,
+  "fpm_da": 250.3
+ },
+ "1416": {
+  "rank": 223,
+  "score": 4.8459,
+  "shami_hits": 114.0,
+  "fpm_pal": 107.0,
+  "fpm_lev": 131.5,
+  "fpm_da": 235.6
+ },
+ "6394": {
+  "rank": 224,
+  "score": 4.8425,
+  "shami_hits": 115.4,
+  "fpm_pal": 283.7,
+  "fpm_lev": 97.3,
+  "fpm_da": 106.4
+ },
+ "4301": {
+  "rank": 225,
+  "score": 4.8392,
+  "shami_hits": 102.0,
+  "fpm_pal": 141.8,
+  "fpm_lev": 95.9,
+  "fpm_da": 122.6
+ },
+ "6620": {
+  "rank": 226,
+  "score": 4.8363,
+  "shami_hits": 282.0,
+  "fpm_pal": 47.5,
+  "fpm_lev": 351.0,
+  "fpm_da": 54.2
+ },
+ "6755": {
+  "rank": 227,
+  "score": 4.8336,
+  "shami_hits": 143.2,
+  "fpm_pal": 108.6,
+  "fpm_lev": 164.4,
+  "fpm_da": 73.8
+ },
+ "corpus-06": {
+  "rank": 228,
+  "score": 4.8335,
+  "shami_hits": 70.1,
+  "fpm_pal": 211.8,
+  "fpm_lev": 42.2,
+  "fpm_da": 551.2
+ },
+ "4834": {
+  "rank": 229,
+  "score": 4.8322,
+  "shami_hits": 140.7,
+  "fpm_pal": 70.5,
+  "fpm_lev": 124.6,
+  "fpm_da": 114.5
+ },
+ "corpus-04": {
+  "rank": 230,
+  "score": 4.8297,
+  "shami_hits": 91.3,
+  "fpm_pal": 281.2,
+  "fpm_lev": 45.0,
+  "fpm_da": 85.3
+ },
+ "6214": {
+  "rank": 231,
+  "score": 4.8244,
+  "shami_hits": 76.3,
+  "fpm_pal": 129.7,
+  "fpm_lev": 55.7,
+  "fpm_da": 306.7
+ },
+ "6430": {
+  "rank": 232,
+  "score": 4.8241,
+  "shami_hits": 167.6,
+  "fpm_pal": 129.4,
+  "fpm_lev": 172.5,
+  "fpm_da": 18.4
+ },
+ "5756": {
+  "rank": 233,
+  "score": 4.8224,
+  "shami_hits": 149.5,
+  "fpm_pal": 55.2,
+  "fpm_lev": 194.6,
+  "fpm_da": 388.0
+ },
+ "booklet-01": {
+  "rank": 234,
+  "score": 4.8207,
+  "shami_hits": 101.2,
+  "fpm_pal": 158.7,
+  "fpm_lev": 102.6,
+  "fpm_da": 166.3
+ },
+ "3025": {
+  "rank": 235,
+  "score": 4.8168,
+  "shami_hits": 102.3,
+  "fpm_pal": 177.9,
+  "fpm_lev": 105.3,
+  "fpm_da": 239.8
+ },
+ "2707": {
+  "rank": 236,
+  "score": 4.8148,
+  "shami_hits": 135.3,
+  "fpm_pal": 171.7,
+  "fpm_lev": 154.0,
+  "fpm_da": 70.2
+ },
+ "8822": {
+  "rank": 237,
+  "score": 4.8146,
+  "shami_hits": 116.0,
+  "fpm_pal": 234.1,
+  "fpm_lev": 104.9,
+  "fpm_da": 52.7
+ },
+ "5891": {
+  "rank": 238,
+  "score": 4.8077,
+  "shami_hits": 119.3,
+  "fpm_pal": 143.1,
+  "fpm_lev": 124.0,
+  "fpm_da": 66.3
+ },
+ "5881": {
+  "rank": 239,
+  "score": 4.8064,
+  "shami_hits": 211.0,
+  "fpm_pal": 222.9,
+  "fpm_lev": 267.1,
+  "fpm_da": 30.6
+ },
+ "1205": {
+  "rank": 240,
+  "score": 4.7888,
+  "shami_hits": 147.5,
+  "fpm_pal": 54.5,
+  "fpm_lev": 136.3,
+  "fpm_da": 136.8
+ },
+ "1038": {
+  "rank": 241,
+  "score": 4.7872,
+  "shami_hits": 78.6,
+  "fpm_pal": 112.5,
+  "fpm_lev": 75.1,
+  "fpm_da": 391.9
+ },
+ "5920": {
+  "rank": 242,
+  "score": 4.7832,
+  "shami_hits": 151.6,
+  "fpm_pal": 83.9,
+  "fpm_lev": 185.4,
+  "fpm_da": 87.6
+ },
+ "6250": {
+  "rank": 243,
+  "score": 4.7794,
+  "shami_hits": 101.6,
+  "fpm_pal": 245.8,
+  "fpm_lev": 87.4,
+  "fpm_da": 164.2
+ },
+ "5931": {
+  "rank": 244,
+  "score": 4.7787,
+  "shami_hits": 87.1,
+  "fpm_pal": 183.4,
+  "fpm_lev": 71.4,
+  "fpm_da": 131.7
+ },
+ "263": {
+  "rank": 245,
+  "score": 4.7672,
+  "shami_hits": 210.9,
+  "fpm_pal": 46.3,
+  "fpm_lev": 236.5,
+  "fpm_da": 69.0
+ },
+ "8343": {
+  "rank": 246,
+  "score": 4.7582,
+  "shami_hits": 157.1,
+  "fpm_pal": 63.6,
+  "fpm_lev": 177.1,
+  "fpm_da": 82.4
+ },
+ "5089": {
+  "rank": 247,
+  "score": 4.7555,
+  "shami_hits": 83.8,
+  "fpm_pal": 270.0,
+  "fpm_lev": 39.7,
+  "fpm_da": 89.2
+ },
+ "5878": {
+  "rank": 248,
+  "score": 4.7532,
+  "shami_hits": 215.3,
+  "fpm_pal": 67.1,
+  "fpm_lev": 304.2,
+  "fpm_da": 108.5
+ },
+ "6431": {
+  "rank": 249,
+  "score": 4.7479,
+  "shami_hits": 102.4,
+  "fpm_pal": 156.0,
+  "fpm_lev": 103.5,
+  "fpm_da": 90.3
+ },
+ "3244": {
+  "rank": 250,
+  "score": 4.7463,
+  "shami_hits": 56.8,
+  "fpm_pal": 124.2,
+  "fpm_lev": 30.0,
+  "fpm_da": 671.0
+ },
+ "9397": {
+  "rank": 251,
+  "score": 4.7441,
+  "shami_hits": 129.8,
+  "fpm_pal": 102.4,
+  "fpm_lev": 152.7,
+  "fpm_da": 76.5
+ },
+ "8910": {
+  "rank": 252,
+  "score": 4.7404,
+  "shami_hits": 88.7,
+  "fpm_pal": 86.0,
+  "fpm_lev": 94.1,
+  "fpm_da": 303.0
+ },
+ "2194": {
+  "rank": 253,
+  "score": 4.7404,
+  "shami_hits": 87.5,
+  "fpm_pal": 87.2,
+  "fpm_lev": 90.4,
+  "fpm_da": 287.7
+ },
+ "4999": {
+  "rank": 254,
+  "score": 4.7385,
+  "shami_hits": 105.4,
+  "fpm_pal": 394.5,
+  "fpm_lev": 53.1,
+  "fpm_da": 106.0
+ },
+ "5923": {
+  "rank": 255,
+  "score": 4.7291,
+  "shami_hits": 76.9,
+  "fpm_pal": 69.7,
+  "fpm_lev": 87.5,
+  "fpm_da": 927.8
+ },
+ "4774": {
+  "rank": 256,
+  "score": 4.7249,
+  "shami_hits": 78.3,
+  "fpm_pal": 118.5,
+  "fpm_lev": 55.0,
+  "fpm_da": 154.0
+ },
+ "5448": {
+  "rank": 257,
+  "score": 4.7237,
+  "shami_hits": 99.5,
+  "fpm_pal": 145.5,
+  "fpm_lev": 105.3,
+  "fpm_da": 123.8
+ },
+ "2529": {
+  "rank": 258,
+  "score": 4.7222,
+  "shami_hits": 78.6,
+  "fpm_pal": 96.0,
+  "fpm_lev": 78.5,
+  "fpm_da": 332.3
+ },
+ "5420": {
+  "rank": 259,
+  "score": 4.7192,
+  "shami_hits": 81.0,
+  "fpm_pal": 108.3,
+  "fpm_lev": 80.5,
+  "fpm_da": 252.6
+ },
+ "9514": {
+  "rank": 260,
+  "score": 4.7106,
+  "shami_hits": 99.6,
+  "fpm_pal": 180.7,
+  "fpm_lev": 99.3,
+  "fpm_da": 110.2
+ },
+ "6833": {
+  "rank": 261,
+  "score": 4.7042,
+  "shami_hits": 364.2,
+  "fpm_pal": 19.0,
+  "fpm_lev": 543.2,
+  "fpm_da": 427.7
+ },
+ "2356": {
+  "rank": 262,
+  "score": 4.7029,
+  "shami_hits": 83.3,
+  "fpm_pal": 114.5,
+  "fpm_lev": 65.6,
+  "fpm_da": 115.2
+ },
+ "5585": {
+  "rank": 263,
+  "score": 4.7028,
+  "shami_hits": 215.7,
+  "fpm_pal": 62.8,
+  "fpm_lev": 145.9,
+  "fpm_da": 16.2
+ },
+ "4232": {
+  "rank": 264,
+  "score": 4.7006,
+  "shami_hits": 89.1,
+  "fpm_pal": 136.4,
+  "fpm_lev": 78.4,
+  "fpm_da": 81.3
+ },
+ "6150": {
+  "rank": 265,
+  "score": 4.7001,
+  "shami_hits": 89.1,
+  "fpm_pal": 107.8,
+  "fpm_lev": 100.8,
+  "fpm_da": 302.7
+ },
+ "5880": {
+  "rank": 266,
+  "score": 4.6951,
+  "shami_hits": 88.1,
+  "fpm_pal": 151.1,
+  "fpm_lev": 74.6,
+  "fpm_da": 71.6
+ },
+ "8602": {
+  "rank": 267,
+  "score": 4.6932,
+  "shami_hits": 99.9,
+  "fpm_pal": 169.7,
+  "fpm_lev": 102.3,
+  "fpm_da": 101.8
+ },
+ "3604": {
+  "rank": 268,
+  "score": 4.6909,
+  "shami_hits": 74.1,
+  "fpm_pal": 143.8,
+  "fpm_lev": 59.3,
+  "fpm_da": 158.4
+ },
+ "6190": {
+  "rank": 269,
+  "score": 4.6903,
+  "shami_hits": 104.5,
+  "fpm_pal": 101.8,
+  "fpm_lev": 127.2,
+  "fpm_da": 225.8
+ },
+ "2722": {
+  "rank": 270,
+  "score": 4.6855,
+  "shami_hits": 77.0,
+  "fpm_pal": 117.2,
+  "fpm_lev": 70.9,
+  "fpm_da": 191.1
+ },
+ "7856": {
+  "rank": 271,
+  "score": 4.685,
+  "shami_hits": 119.3,
+  "fpm_pal": 104.8,
+  "fpm_lev": 139.0,
+  "fpm_da": 69.3
+ },
+ "3774": {
+  "rank": 272,
+  "score": 4.6833,
+  "shami_hits": 122.5,
+  "fpm_pal": 51.0,
+  "fpm_lev": 150.7,
+  "fpm_da": 262.7
+ },
+ "3501": {
+  "rank": 273,
+  "score": 4.6767,
+  "shami_hits": 198.2,
+  "fpm_pal": 67.0,
+  "fpm_lev": 270.9,
+  "fpm_da": 55.3
+ },
+ "2239": {
+  "rank": 274,
+  "score": 4.6759,
+  "shami_hits": 82.4,
+  "fpm_pal": 81.5,
+  "fpm_lev": 72.6,
+  "fpm_da": 194.6
+ },
+ "6666": {
+  "rank": 275,
+  "score": 4.6731,
+  "shami_hits": 74.5,
+  "fpm_pal": 113.3,
+  "fpm_lev": 68.5,
+  "fpm_da": 211.8
+ },
+ "5917": {
+  "rank": 276,
+  "score": 4.664,
+  "shami_hits": 76.6,
+  "fpm_pal": 86.3,
+  "fpm_lev": 79.2,
+  "fpm_da": 317.3
+ },
+ "5725": {
+  "rank": 277,
+  "score": 4.6617,
+  "shami_hits": 87.6,
+  "fpm_pal": 119.9,
+  "fpm_lev": 91.6,
+  "fpm_da": 144.9
+ },
+ "5721": {
+  "rank": 278,
+  "score": 4.6609,
+  "shami_hits": 110.5,
+  "fpm_pal": 109.7,
+  "fpm_lev": 129.4,
+  "fpm_da": 89.6
+ },
+ "5221": {
+  "rank": 279,
+  "score": 4.6599,
+  "shami_hits": 103.8,
+  "fpm_pal": 271.7,
+  "fpm_lev": 76.5,
+  "fpm_da": 24.2
+ },
+ "corpus-12": {
+  "rank": 280,
+  "score": 4.6539,
+  "shami_hits": 94.2,
+  "fpm_pal": 146.9,
+  "fpm_lev": 98.6,
+  "fpm_da": 107.1
+ },
+ "6241": {
+  "rank": 281,
+  "score": 4.6538,
+  "shami_hits": 95.0,
+  "fpm_pal": 104.0,
+  "fpm_lev": 103.7,
+  "fpm_da": 115.5
+ },
+ "3103": {
+  "rank": 282,
+  "score": 4.6512,
+  "shami_hits": 72.7,
+  "fpm_pal": 201.8,
+  "fpm_lev": 47.1,
+  "fpm_da": 123.4
+ },
+ "4211": {
+  "rank": 283,
+  "score": 4.6475,
+  "shami_hits": 82.7,
+  "fpm_pal": 263.2,
+  "fpm_lev": 46.7,
+  "fpm_da": 65.3
+ },
+ "3014": {
+  "rank": 284,
+  "score": 4.6467,
+  "shami_hits": 130.1,
+  "fpm_pal": 77.7,
+  "fpm_lev": 160.7,
+  "fpm_da": 78.6
+ },
+ "6649": {
+  "rank": 285,
+  "score": 4.6416,
+  "shami_hits": 83.0,
+  "fpm_pal": 197.4,
+  "fpm_lev": 61.4,
+  "fpm_da": 57.3
+ },
+ "9129": {
+  "rank": 286,
+  "score": 4.6402,
+  "shami_hits": 67.7,
+  "fpm_pal": 259.3,
+  "fpm_lev": 24.6,
+  "fpm_da": 201.0
+ },
+ "5706": {
+  "rank": 287,
+  "score": 4.6402,
+  "shami_hits": 96.7,
+  "fpm_pal": 131.5,
+  "fpm_lev": 96.0,
+  "fpm_da": 53.4
+ },
+ "8068": {
+  "rank": 288,
+  "score": 4.6381,
+  "shami_hits": 284.1,
+  "fpm_pal": 43.2,
+  "fpm_lev": 396.5,
+  "fpm_da": 35.6
+ },
+ "7311": {
+  "rank": 289,
+  "score": 4.6336,
+  "shami_hits": 71.2,
+  "fpm_pal": 136.3,
+  "fpm_lev": 42.0,
+  "fpm_da": 101.6
+ },
+ "2525": {
+  "rank": 290,
+  "score": 4.633,
+  "shami_hits": 131.8,
+  "fpm_pal": 78.2,
+  "fpm_lev": 153.6,
+  "fpm_da": 49.0
+ },
+ "9027": {
+  "rank": 291,
+  "score": 4.6138,
+  "shami_hits": 95.7,
+  "fpm_pal": 64.0,
+  "fpm_lev": 86.4,
+  "fpm_da": 123.4
+ },
+ "3102": {
+  "rank": 292,
+  "score": 4.6128,
+  "shami_hits": 125.5,
+  "fpm_pal": 60.9,
+  "fpm_lev": 89.8,
+  "fpm_da": 54.0
+ },
+ "9247": {
+  "rank": 293,
+  "score": 4.6077,
+  "shami_hits": 104.8,
+  "fpm_pal": 51.8,
+  "fpm_lev": 137.6,
+  "fpm_da": 448.9
+ },
+ "1955": {
+  "rank": 294,
+  "score": 4.6065,
+  "shami_hits": 150.4,
+  "fpm_pal": 69.5,
+  "fpm_lev": 213.0,
+  "fpm_da": 254.1
+ },
+ "7475": {
+  "rank": 295,
+  "score": 4.6029,
+  "shami_hits": 65.9,
+  "fpm_pal": 98.2,
+  "fpm_lev": 66.4,
+  "fpm_da": 390.2
+ },
+ "3865": {
+  "rank": 296,
+  "score": 4.6004,
+  "shami_hits": 74.4,
+  "fpm_pal": 113.8,
+  "fpm_lev": 73.9,
+  "fpm_da": 184.2
+ },
+ "315": {
+  "rank": 297,
+  "score": 4.5924,
+  "shami_hits": 97.3,
+  "fpm_pal": 59.1,
+  "fpm_lev": 93.9,
+  "fpm_da": 127.4
+ },
+ "6442": {
+  "rank": 298,
+  "score": 4.5878,
+  "shami_hits": 69.0,
+  "fpm_pal": 97.5,
+  "fpm_lev": 66.1,
+  "fpm_da": 218.5
+ },
+ "6711": {
+  "rank": 299,
+  "score": 4.5819,
+  "shami_hits": 75.1,
+  "fpm_pal": 85.2,
+  "fpm_lev": 72.1,
+  "fpm_da": 160.7
+ },
+ "4159": {
+  "rank": 300,
+  "score": 4.5669,
+  "shami_hits": 115.7,
+  "fpm_pal": 102.4,
+  "fpm_lev": 134.0,
+  "fpm_da": 35.4
+ },
+ "232": {
+  "rank": 301,
+  "score": 4.5579,
+  "shami_hits": 167.5,
+  "fpm_pal": 64.6,
+  "fpm_lev": 224.1,
+  "fpm_da": 40.5
+ },
+ "5000": {
+  "rank": 302,
+  "score": 4.5502,
+  "shami_hits": 59.3,
+  "fpm_pal": 182.8,
+  "fpm_lev": 28.9,
+  "fpm_da": 147.2
+ },
+ "2358": {
+  "rank": 303,
+  "score": 4.5475,
+  "shami_hits": 106.5,
+  "fpm_pal": 47.1,
+  "fpm_lev": 134.5,
+  "fpm_da": 240.0
+ },
+ "9070": {
+  "rank": 304,
+  "score": 4.5384,
+  "shami_hits": 71.8,
+  "fpm_pal": 83.4,
+  "fpm_lev": 74.3,
+  "fpm_da": 191.2
+ },
+ "4345": {
+  "rank": 305,
+  "score": 4.5381,
+  "shami_hits": 70.8,
+  "fpm_pal": 95.0,
+  "fpm_lev": 58.2,
+  "fpm_da": 102.8
+ },
+ "4320": {
+  "rank": 306,
+  "score": 4.5372,
+  "shami_hits": 88.0,
+  "fpm_pal": 68.3,
+  "fpm_lev": 39.4,
+  "fpm_da": 111.9
+ },
+ "5919": {
+  "rank": 307,
+  "score": 4.5348,
+  "shami_hits": 114.0,
+  "fpm_pal": 90.6,
+  "fpm_lev": 127.2,
+  "fpm_da": 29.0
+ },
+ "7810": {
+  "rank": 308,
+  "score": 4.5275,
+  "shami_hits": 110.9,
+  "fpm_pal": 209.3,
+  "fpm_lev": 19.3,
+  "fpm_da": 12.3
+ },
+ "5277": {
+  "rank": 309,
+  "score": 4.5272,
+  "shami_hits": 113.5,
+  "fpm_pal": 63.9,
+  "fpm_lev": 132.2,
+  "fpm_da": 61.9
+ },
+ "7402": {
+  "rank": 310,
+  "score": 4.5046,
+  "shami_hits": 117.2,
+  "fpm_pal": 513.5,
+  "fpm_lev": 11.2,
+  "fpm_da": 10.0
+ },
+ "44": {
+  "rank": 311,
+  "score": 4.501,
+  "shami_hits": 144.2,
+  "fpm_pal": 43.9,
+  "fpm_lev": 182.0,
+  "fpm_da": 67.7
+ },
+ "5584": {
+  "rank": 312,
+  "score": 4.4979,
+  "shami_hits": 94.6,
+  "fpm_pal": 103.4,
+  "fpm_lev": 108.3,
+  "fpm_da": 58.5
+ },
+ "4071": {
+  "rank": 313,
+  "score": 4.4938,
+  "shami_hits": 136.3,
+  "fpm_pal": 45.6,
+  "fpm_lev": 167.4,
+  "fpm_da": 63.4
+ },
+ "5833": {
+  "rank": 314,
+  "score": 4.4936,
+  "shami_hits": 88.7,
+  "fpm_pal": 83.9,
+  "fpm_lev": 88.8,
+  "fpm_da": 49.9
+ },
+ "4020": {
+  "rank": 315,
+  "score": 4.4915,
+  "shami_hits": 115.6,
+  "fpm_pal": 61.7,
+  "fpm_lev": 122.0,
+  "fpm_da": 36.5
+ },
+ "3077": {
+  "rank": 316,
+  "score": 4.4838,
+  "shami_hits": 58.1,
+  "fpm_pal": 158.5,
+  "fpm_lev": 40.7,
+  "fpm_da": 181.2
+ },
+ "6197": {
+  "rank": 317,
+  "score": 4.4774,
+  "shami_hits": 76.0,
+  "fpm_pal": 167.8,
+  "fpm_lev": 65.9,
+  "fpm_da": 61.1
+ },
+ "5278": {
+  "rank": 318,
+  "score": 4.4756,
+  "shami_hits": 67.9,
+  "fpm_pal": 198.1,
+  "fpm_lev": 41.4,
+  "fpm_da": 54.7
+ },
+ "9095": {
+  "rank": 319,
+  "score": 4.4746,
+  "shami_hits": 66.1,
+  "fpm_pal": 93.9,
+  "fpm_lev": 43.2,
+  "fpm_da": 81.5
+ },
+ "4833": {
+  "rank": 320,
+  "score": 4.4725,
+  "shami_hits": 79.1,
+  "fpm_pal": 101.1,
+  "fpm_lev": 92.0,
+  "fpm_da": 212.1
+ },
+ "1380": {
+  "rank": 321,
+  "score": 4.4696,
+  "shami_hits": 63.5,
+  "fpm_pal": 73.1,
+  "fpm_lev": 67.0,
+  "fpm_da": 263.4
+ },
+ "3801": {
+  "rank": 322,
+  "score": 4.4686,
+  "shami_hits": 73.7,
+  "fpm_pal": 74.5,
+  "fpm_lev": 76.9,
+  "fpm_da": 124.1
+ },
+ "5784": {
+  "rank": 323,
+  "score": 4.4667,
+  "shami_hits": 77.0,
+  "fpm_pal": 88.7,
+  "fpm_lev": 86.2,
+  "fpm_da": 127.3
+ },
+ "4364": {
+  "rank": 324,
+  "score": 4.4646,
+  "shami_hits": 140.7,
+  "fpm_pal": 166.4,
+  "fpm_lev": 175.4,
+  "fpm_da": 56.0
+ },
+ "1365": {
+  "rank": 325,
+  "score": 4.4644,
+  "shami_hits": 144.9,
+  "fpm_pal": 60.4,
+  "fpm_lev": 189.1,
+  "fpm_da": 33.9
+ },
+ "5446": {
+  "rank": 326,
+  "score": 4.4536,
+  "shami_hits": 101.4,
+  "fpm_pal": 74.3,
+  "fpm_lev": 117.9,
+  "fpm_da": 45.0
+ },
+ "4870": {
+  "rank": 327,
+  "score": 4.4517,
+  "shami_hits": 99.7,
+  "fpm_pal": 52.9,
+  "fpm_lev": 122.3,
+  "fpm_da": 110.4
+ },
+ "6019": {
+  "rank": 328,
+  "score": 4.4432,
+  "shami_hits": 111.2,
+  "fpm_pal": 81.9,
+  "fpm_lev": 144.5,
+  "fpm_da": 71.7
+ },
+ "6696": {
+  "rank": 329,
+  "score": 4.4413,
+  "shami_hits": 67.4,
+  "fpm_pal": 197.1,
+  "fpm_lev": 45.9,
+  "fpm_da": 78.6
+ },
+ "3128": {
+  "rank": 330,
+  "score": 4.4398,
+  "shami_hits": 99.8,
+  "fpm_pal": 185.3,
+  "fpm_lev": 100.1,
+  "fpm_da": 21.3
+ },
+ "8320": {
+  "rank": 331,
+  "score": 4.4364,
+  "shami_hits": 48.0,
+  "fpm_pal": 51.4,
+  "fpm_lev": 52.6,
+  "fpm_da": 1293.6
+ },
+ "5249": {
+  "rank": 332,
+  "score": 4.4336,
+  "shami_hits": 47.7,
+  "fpm_pal": 145.6,
+  "fpm_lev": 20.8,
+  "fpm_da": 210.1
+ },
+ "4321": {
+  "rank": 333,
+  "score": 4.4281,
+  "shami_hits": 171.2,
+  "fpm_pal": 62.0,
+  "fpm_lev": 240.4,
+  "fpm_da": 32.4
+ },
+ "6076": {
+  "rank": 334,
+  "score": 4.4267,
+  "shami_hits": 53.3,
+  "fpm_pal": 143.4,
+  "fpm_lev": 35.3,
+  "fpm_da": 152.2
+ },
+ "3740": {
+  "rank": 335,
+  "score": 4.4203,
+  "shami_hits": 124.7,
+  "fpm_pal": 70.8,
+  "fpm_lev": 172.7,
+  "fpm_da": 122.5
+ },
+ "7240": {
+  "rank": 336,
+  "score": 4.4172,
+  "shami_hits": 66.5,
+  "fpm_pal": 107.3,
+  "fpm_lev": 48.0,
+  "fpm_da": 45.2
+ },
+ "1443": {
+  "rank": 337,
+  "score": 4.4099,
+  "shami_hits": 59.9,
+  "fpm_pal": 98.0,
+  "fpm_lev": 61.0,
+  "fpm_da": 230.1
+ },
+ "8925": {
+  "rank": 338,
+  "score": 4.4096,
+  "shami_hits": 73.1,
+  "fpm_pal": 94.7,
+  "fpm_lev": 85.3,
+  "fpm_da": 239.9
+ },
+ "booklet-19": {
+  "rank": 339,
+  "score": 4.4088,
+  "shami_hits": 56.1,
+  "fpm_pal": 142.6,
+  "fpm_lev": 25.8,
+  "fpm_da": 69.2
+ },
+ "booklet-11": {
+  "rank": 340,
+  "score": 4.4059,
+  "shami_hits": 86.8,
+  "fpm_pal": 108.5,
+  "fpm_lev": 89.8,
+  "fpm_da": 25.4
+ },
+ "4622": {
+  "rank": 341,
+  "score": 4.4033,
+  "shami_hits": 82.2,
+  "fpm_pal": 141.0,
+  "fpm_lev": 76.5,
+  "fpm_da": 20.5
+ },
+ "6783": {
+  "rank": 342,
+  "score": 4.4,
+  "shami_hits": 64.8,
+  "fpm_pal": 65.1,
+  "fpm_lev": 56.3,
+  "fpm_da": 113.8
+ },
+ "832": {
+  "rank": 343,
+  "score": 4.3997,
+  "shami_hits": 71.2,
+  "fpm_pal": 73.1,
+  "fpm_lev": 70.6,
+  "fpm_da": 79.5
+ },
+ "355": {
+  "rank": 344,
+  "score": 4.3959,
+  "shami_hits": 93.6,
+  "fpm_pal": 48.7,
+  "fpm_lev": 111.7,
+  "fpm_da": 97.9
+ },
+ "5021": {
+  "rank": 345,
+  "score": 4.3957,
+  "shami_hits": 83.3,
+  "fpm_pal": 68.2,
+  "fpm_lev": 92.7,
+  "fpm_da": 64.5
+ },
+ "9136": {
+  "rank": 346,
+  "score": 4.3949,
+  "shami_hits": 85.8,
+  "fpm_pal": 66.0,
+  "fpm_lev": 83.5,
+  "fpm_da": 42.4
+ },
+ "7025": {
+  "rank": 347,
+  "score": 4.3943,
+  "shami_hits": 73.6,
+  "fpm_pal": 75.7,
+  "fpm_lev": 73.7,
+  "fpm_da": 65.3
+ },
+ "1069": {
+  "rank": 348,
+  "score": 4.3892,
+  "shami_hits": 57.3,
+  "fpm_pal": 146.3,
+  "fpm_lev": 47.4,
+  "fpm_da": 296.9
+ },
+ "6414": {
+  "rank": 349,
+  "score": 4.3873,
+  "shami_hits": 100.9,
+  "fpm_pal": 83.4,
+  "fpm_lev": 128.5,
+  "fpm_da": 63.3
+ },
+ "1453": {
+  "rank": 350,
+  "score": 4.3865,
+  "shami_hits": 67.6,
+  "fpm_pal": 93.9,
+  "fpm_lev": 62.2,
+  "fpm_da": 56.1
+ },
+ "6016": {
+  "rank": 351,
+  "score": 4.385,
+  "shami_hits": 67.3,
+  "fpm_pal": 91.7,
+  "fpm_lev": 69.9,
+  "fpm_da": 94.6
+ },
+ "9237": {
+  "rank": 352,
+  "score": 4.3848,
+  "shami_hits": 61.4,
+  "fpm_pal": 130.2,
+  "fpm_lev": 51.6,
+  "fpm_da": 76.6
+ },
+ "booklet-15": {
+  "rank": 353,
+  "score": 4.3825,
+  "shami_hits": 76.2,
+  "fpm_pal": 106.0,
+  "fpm_lev": 82.1,
+  "fpm_da": 61.5
+ },
+ "booklet-13": {
+  "rank": 354,
+  "score": 4.3815,
+  "shami_hits": 65.2,
+  "fpm_pal": 88.2,
+  "fpm_lev": 70.1,
+  "fpm_da": 140.4
+ },
+ "6054": {
+  "rank": 355,
+  "score": 4.3732,
+  "shami_hits": 64.0,
+  "fpm_pal": 66.5,
+  "fpm_lev": 62.7,
+  "fpm_da": 116.1
+ },
+ "415": {
+  "rank": 356,
+  "score": 4.372,
+  "shami_hits": 81.4,
+  "fpm_pal": 85.3,
+  "fpm_lev": 84.4,
+  "fpm_da": 34.1
+ },
+ "9640": {
+  "rank": 357,
+  "score": 4.3711,
+  "shami_hits": 73.5,
+  "fpm_pal": 146.5,
+  "fpm_lev": 71.5,
+  "fpm_da": 77.6
+ },
+ "746": {
+  "rank": 358,
+  "score": 4.3706,
+  "shami_hits": 55.1,
+  "fpm_pal": 55.4,
+  "fpm_lev": 49.6,
+  "fpm_da": 240.2
+ },
+ "6837": {
+  "rank": 359,
+  "score": 4.3698,
+  "shami_hits": 95.4,
+  "fpm_pal": 36.2,
+  "fpm_lev": 103.5,
+  "fpm_da": 107.6
+ },
+ "6015": {
+  "rank": 360,
+  "score": 4.3656,
+  "shami_hits": 55.0,
+  "fpm_pal": 90.1,
+  "fpm_lev": 44.1,
+  "fpm_da": 103.4
+ },
+ "3142": {
+  "rank": 361,
+  "score": 4.3656,
+  "shami_hits": 97.1,
+  "fpm_pal": 79.9,
+  "fpm_lev": 116.5,
+  "fpm_da": 33.9
+ },
+ "4996": {
+  "rank": 362,
+  "score": 4.3639,
+  "shami_hits": 184.2,
+  "fpm_pal": 51.4,
+  "fpm_lev": 274.5,
+  "fpm_da": 126.9
+ },
+ "9292": {
+  "rank": 363,
+  "score": 4.3616,
+  "shami_hits": 125.2,
+  "fpm_pal": 46.4,
+  "fpm_lev": 164.9,
+  "fpm_da": 51.8
+ },
+ "4167": {
+  "rank": 364,
+  "score": 4.3615,
+  "shami_hits": 119.0,
+  "fpm_pal": 95.0,
+  "fpm_lev": 135.3,
+  "fpm_da": 7.1
+ },
+ "4019": {
+  "rank": 365,
+  "score": 4.3507,
+  "shami_hits": 83.3,
+  "fpm_pal": 89.1,
+  "fpm_lev": 95.1,
+  "fpm_da": 43.8
+ },
+ "5023": {
+  "rank": 366,
+  "score": 4.3503,
+  "shami_hits": 71.4,
+  "fpm_pal": 52.3,
+  "fpm_lev": 88.6,
+  "fpm_da": 258.5
+ },
+ "436": {
+  "rank": 367,
+  "score": 4.3389,
+  "shami_hits": 85.3,
+  "fpm_pal": 99.4,
+  "fpm_lev": 101.5,
+  "fpm_da": 61.9
+ },
+ "6628": {
+  "rank": 368,
+  "score": 4.3258,
+  "shami_hits": 57.6,
+  "fpm_pal": 73.1,
+  "fpm_lev": 45.2,
+  "fpm_da": 82.3
+ },
+ "6703": {
+  "rank": 369,
+  "score": 4.3258,
+  "shami_hits": 139.4,
+  "fpm_pal": 88.9,
+  "fpm_lev": 126.2,
+  "fpm_da": 1.4
+ },
+ "2978": {
+  "rank": 370,
+  "score": 4.3256,
+  "shami_hits": 117.2,
+  "fpm_pal": 42.8,
+  "fpm_lev": 155.7,
+  "fpm_da": 65.4
+ },
+ "8074": {
+  "rank": 371,
+  "score": 4.3243,
+  "shami_hits": 96.4,
+  "fpm_pal": 56.8,
+  "fpm_lev": 120.8,
+  "fpm_da": 55.4
+ },
+ "3750": {
+  "rank": 372,
+  "score": 4.3231,
+  "shami_hits": 69.8,
+  "fpm_pal": 141.4,
+  "fpm_lev": 62.9,
+  "fpm_da": 34.0
+ },
+ "8812": {
+  "rank": 373,
+  "score": 4.3167,
+  "shami_hits": 139.8,
+  "fpm_pal": 45.1,
+  "fpm_lev": 195.9,
+  "fpm_da": 53.7
+ },
+ "3794": {
+  "rank": 374,
+  "score": 4.3075,
+  "shami_hits": 118.5,
+  "fpm_pal": 54.8,
+  "fpm_lev": 145.3,
+  "fpm_da": 19.8
+ },
+ "7911": {
+  "rank": 375,
+  "score": 4.3071,
+  "shami_hits": 84.3,
+  "fpm_pal": 71.1,
+  "fpm_lev": 103.1,
+  "fpm_da": 60.5
+ },
+ "2938": {
+  "rank": 376,
+  "score": 4.3061,
+  "shami_hits": 71.9,
+  "fpm_pal": 125.9,
+  "fpm_lev": 74.7,
+  "fpm_da": 71.8
+ },
+ "6819": {
+  "rank": 377,
+  "score": 4.3042,
+  "shami_hits": 105.4,
+  "fpm_pal": 56.6,
+  "fpm_lev": 130.4,
+  "fpm_da": 30.6
+ },
+ "652": {
+  "rank": 378,
+  "score": 4.3041,
+  "shami_hits": 111.1,
+  "fpm_pal": 46.0,
+  "fpm_lev": 143.1,
+  "fpm_da": 47.4
+ },
+ "6742": {
+  "rank": 379,
+  "score": 4.2945,
+  "shami_hits": 51.4,
+  "fpm_pal": 56.4,
+  "fpm_lev": 49.0,
+  "fpm_da": 204.0
+ },
+ "5086": {
+  "rank": 380,
+  "score": 4.29,
+  "shami_hits": 58.7,
+  "fpm_pal": 169.6,
+  "fpm_lev": 30.2,
+  "fpm_da": 25.1
+ },
+ "3313": {
+  "rank": 381,
+  "score": 4.277,
+  "shami_hits": 107.5,
+  "fpm_pal": 60.9,
+  "fpm_lev": 130.9,
+  "fpm_da": 18.6
+ },
+ "5072": {
+  "rank": 382,
+  "score": 4.2716,
+  "shami_hits": 66.3,
+  "fpm_pal": 29.8,
+  "fpm_lev": 83.0,
+  "fpm_da": 495.8
+ },
+ "9620": {
+  "rank": 383,
+  "score": 4.2681,
+  "shami_hits": 86.8,
+  "fpm_pal": 47.9,
+  "fpm_lev": 78.1,
+  "fpm_da": 31.5
+ },
+ "7079": {
+  "rank": 384,
+  "score": 4.2655,
+  "shami_hits": 44.9,
+  "fpm_pal": 64.5,
+  "fpm_lev": 45.5,
+  "fpm_da": 359.4
+ },
+ "5497": {
+  "rank": 385,
+  "score": 4.2624,
+  "shami_hits": 95.0,
+  "fpm_pal": 75.8,
+  "fpm_lev": 125.4,
+  "fpm_da": 82.7
+ },
+ "965": {
+  "rank": 386,
+  "score": 4.2618,
+  "shami_hits": 430.3,
+  "fpm_pal": 20.3,
+  "fpm_lev": 602.6,
+  "fpm_da": 4.0
+ },
+ "151": {
+  "rank": 387,
+  "score": 4.2569,
+  "shami_hits": 44.5,
+  "fpm_pal": 82.8,
+  "fpm_lev": 33.6,
+  "fpm_da": 136.6
+ },
+ "4803": {
+  "rank": 388,
+  "score": 4.2561,
+  "shami_hits": 127.0,
+  "fpm_pal": 67.6,
+  "fpm_lev": 160.3,
+  "fpm_da": 8.4
+ },
+ "5633": {
+  "rank": 389,
+  "score": 4.2552,
+  "shami_hits": 72.3,
+  "fpm_pal": 145.3,
+  "fpm_lev": 68.2,
+  "fpm_da": 26.2
+ },
+ "3722": {
+  "rank": 390,
+  "score": 4.2537,
+  "shami_hits": 55.9,
+  "fpm_pal": 113.4,
+  "fpm_lev": 33.3,
+  "fpm_da": 28.6
+ },
+ "6243": {
+  "rank": 391,
+  "score": 4.252,
+  "shami_hits": 55.0,
+  "fpm_pal": 58.7,
+  "fpm_lev": 66.5,
+  "fpm_da": 446.5
+ },
+ "254": {
+  "rank": 392,
+  "score": 4.2507,
+  "shami_hits": 69.6,
+  "fpm_pal": 62.3,
+  "fpm_lev": 66.5,
+  "fpm_da": 38.4
+ },
+ "3037": {
+  "rank": 393,
+  "score": 4.2475,
+  "shami_hits": 51.7,
+  "fpm_pal": 126.3,
+  "fpm_lev": 20.6,
+  "fpm_da": 39.8
+ },
+ "268": {
+  "rank": 394,
+  "score": 4.241,
+  "shami_hits": 59.4,
+  "fpm_pal": 61.9,
+  "fpm_lev": 67.2,
+  "fpm_da": 132.2
+ },
+ "5679": {
+  "rank": 395,
+  "score": 4.2392,
+  "shami_hits": 101.3,
+  "fpm_pal": 42.1,
+  "fpm_lev": 129.6,
+  "fpm_da": 48.7
+ },
+ "6255": {
+  "rank": 396,
+  "score": 4.2329,
+  "shami_hits": 54.6,
+  "fpm_pal": 51.4,
+  "fpm_lev": 67.1,
+  "fpm_da": 446.2
+ },
+ "8070": {
+  "rank": 397,
+  "score": 4.2315,
+  "shami_hits": 62.2,
+  "fpm_pal": 118.0,
+  "fpm_lev": 61.4,
+  "fpm_da": 69.6
+ },
+ "3739": {
+  "rank": 398,
+  "score": 4.2251,
+  "shami_hits": 55.0,
+  "fpm_pal": 66.1,
+  "fpm_lev": 46.9,
+  "fpm_da": 63.9
+ },
+ "3822": {
+  "rank": 399,
+  "score": 4.2181,
+  "shami_hits": 62.0,
+  "fpm_pal": 48.9,
+  "fpm_lev": 68.8,
+  "fpm_da": 108.3
+ },
+ "2400": {
+  "rank": 400,
+  "score": 4.2043,
+  "shami_hits": 49.0,
+  "fpm_pal": 174.4,
+  "fpm_lev": 12.5,
+  "fpm_da": 50.4
+ },
+ "2189": {
+  "rank": 401,
+  "score": 4.204,
+  "shami_hits": 53.9,
+  "fpm_pal": 70.0,
+  "fpm_lev": 55.3,
+  "fpm_da": 91.4
+ },
+ "booklet-38": {
+  "rank": 402,
+  "score": 4.2005,
+  "shami_hits": 79.6,
+  "fpm_pal": 85.0,
+  "fpm_lev": 89.5,
+  "fpm_da": 17.6
+ },
+ "5401": {
+  "rank": 403,
+  "score": 4.1995,
+  "shami_hits": 64.6,
+  "fpm_pal": 85.7,
+  "fpm_lev": 67.1,
+  "fpm_da": 33.9
+ },
+ "5764": {
+  "rank": 404,
+  "score": 4.1953,
+  "shami_hits": 54.6,
+  "fpm_pal": 74.0,
+  "fpm_lev": 53.2,
+  "fpm_da": 64.0
+ },
+ "5378": {
+  "rank": 405,
+  "score": 4.1913,
+  "shami_hits": 56.5,
+  "fpm_pal": 63.2,
+  "fpm_lev": 45.5,
+  "fpm_da": 46.7
+ },
+ "1466": {
+  "rank": 406,
+  "score": 4.1861,
+  "shami_hits": 83.8,
+  "fpm_pal": 68.1,
+  "fpm_lev": 84.0,
+  "fpm_da": 10.7
+ },
+ "1474": {
+  "rank": 407,
+  "score": 4.1806,
+  "shami_hits": 65.4,
+  "fpm_pal": 82.8,
+  "fpm_lev": 68.9,
+  "fpm_da": 30.4
+ },
+ "corpus-22": {
+  "rank": 408,
+  "score": 4.1785,
+  "shami_hits": 44.1,
+  "fpm_pal": 139.2,
+  "fpm_lev": 15.1,
+  "fpm_da": 61.2
+ },
+ "booklet-32": {
+  "rank": 409,
+  "score": 4.1777,
+  "shami_hits": 78.0,
+  "fpm_pal": 87.6,
+  "fpm_lev": 83.9,
+  "fpm_da": 12.4
+ },
+ "6018": {
+  "rank": 410,
+  "score": 4.1747,
+  "shami_hits": 75.5,
+  "fpm_pal": 64.1,
+  "fpm_lev": 98.5,
+  "fpm_da": 136.3
+ },
+ "5883": {
+  "rank": 411,
+  "score": 4.1738,
+  "shami_hits": 131.1,
+  "fpm_pal": 19.4,
+  "fpm_lev": 172.1,
+  "fpm_da": 81.4
+ },
+ "9114": {
+  "rank": 412,
+  "score": 4.1728,
+  "shami_hits": 63.3,
+  "fpm_pal": 104.9,
+  "fpm_lev": 69.2,
+  "fpm_da": 127.3
+ },
+ "3375": {
+  "rank": 413,
+  "score": 4.1722,
+  "shami_hits": 75.6,
+  "fpm_pal": 86.0,
+  "fpm_lev": 25.8,
+  "fpm_da": 12.0
+ },
+ "corpus-14": {
+  "rank": 414,
+  "score": 4.1718,
+  "shami_hits": 86.3,
+  "fpm_pal": 54.5,
+  "fpm_lev": 112.9,
+  "fpm_da": 53.9
+ },
+ "1231": {
+  "rank": 415,
+  "score": 4.168,
+  "shami_hits": 49.3,
+  "fpm_pal": 52.0,
+  "fpm_lev": 39.6,
+  "fpm_da": 96.2
+ },
+ "5774": {
+  "rank": 416,
+  "score": 4.1655,
+  "shami_hits": 58.0,
+  "fpm_pal": 92.9,
+  "fpm_lev": 30.0,
+  "fpm_da": 18.1
+ },
+ "2353": {
+  "rank": 417,
+  "score": 4.1629,
+  "shami_hits": 69.1,
+  "fpm_pal": 86.7,
+  "fpm_lev": 52.9,
+  "fpm_da": 9.2
+ },
+ "8950": {
+  "rank": 418,
+  "score": 4.1627,
+  "shami_hits": 78.6,
+  "fpm_pal": 108.4,
+  "fpm_lev": 81.7,
+  "fpm_da": 8.3
+ },
+ "8708": {
+  "rank": 419,
+  "score": 4.1569,
+  "shami_hits": 45.0,
+  "fpm_pal": 107.1,
+  "fpm_lev": 35.9,
+  "fpm_da": 101.1
+ },
+ "8618": {
+  "rank": 420,
+  "score": 4.1512,
+  "shami_hits": 60.1,
+  "fpm_pal": 52.8,
+  "fpm_lev": 64.1,
+  "fpm_da": 60.3
+ },
+ "110": {
+  "rank": 421,
+  "score": 4.1464,
+  "shami_hits": 51.0,
+  "fpm_pal": 71.4,
+  "fpm_lev": 46.0,
+  "fpm_da": 51.9
+ },
+ "9055": {
+  "rank": 422,
+  "score": 4.1459,
+  "shami_hits": 42.1,
+  "fpm_pal": 79.7,
+  "fpm_lev": 27.7,
+  "fpm_da": 76.7
+ },
+ "8458": {
+  "rank": 423,
+  "score": 4.1399,
+  "shami_hits": 57.5,
+  "fpm_pal": 92.3,
+  "fpm_lev": 59.3,
+  "fpm_da": 50.6
+ },
+ "8104": {
+  "rank": 424,
+  "score": 4.1353,
+  "shami_hits": 56.0,
+  "fpm_pal": 76.4,
+  "fpm_lev": 61.4,
+  "fpm_da": 78.3
+ },
+ "3126": {
+  "rank": 425,
+  "score": 4.1279,
+  "shami_hits": 70.1,
+  "fpm_pal": 47.9,
+  "fpm_lev": 86.6,
+  "fpm_da": 65.0
+ },
+ "8146": {
+  "rank": 426,
+  "score": 4.1237,
+  "shami_hits": 64.1,
+  "fpm_pal": 48.0,
+  "fpm_lev": 77.8,
+  "fpm_da": 83.8
+ },
+ "6734": {
+  "rank": 427,
+  "score": 4.1117,
+  "shami_hits": 41.6,
+  "fpm_pal": 105.7,
+  "fpm_lev": 28.7,
+  "fpm_da": 72.6
+ },
+ "4916": {
+  "rank": 428,
+  "score": 4.1107,
+  "shami_hits": 41.5,
+  "fpm_pal": 113.9,
+  "fpm_lev": 24.5,
+  "fpm_da": 59.3
+ },
+ "7766": {
+  "rank": 429,
+  "score": 4.1078,
+  "shami_hits": 44.2,
+  "fpm_pal": 81.2,
+  "fpm_lev": 38.3,
+  "fpm_da": 72.3
+ },
+ "3407": {
+  "rank": 430,
+  "score": 4.0993,
+  "shami_hits": 52.8,
+  "fpm_pal": 63.5,
+  "fpm_lev": 58.7,
+  "fpm_da": 85.0
+ },
+ "7775": {
+  "rank": 431,
+  "score": 4.0974,
+  "shami_hits": 47.3,
+  "fpm_pal": 81.0,
+  "fpm_lev": 40.6,
+  "fpm_da": 44.2
+ },
+ "8321": {
+  "rank": 432,
+  "score": 4.0973,
+  "shami_hits": 56.1,
+  "fpm_pal": 193.0,
+  "fpm_lev": 23.9,
+  "fpm_da": 10.3
+ },
+ "7691": {
+  "rank": 433,
+  "score": 4.0919,
+  "shami_hits": 101.3,
+  "fpm_pal": 28.4,
+  "fpm_lev": 130.7,
+  "fpm_da": 42.3
+ },
+ "6665": {
+  "rank": 434,
+  "score": 4.0918,
+  "shami_hits": 68.0,
+  "fpm_pal": 77.5,
+  "fpm_lev": 43.9,
+  "fpm_da": 7.2
+ },
+ "1475": {
+  "rank": 435,
+  "score": 4.0876,
+  "shami_hits": 65.1,
+  "fpm_pal": 61.8,
+  "fpm_lev": 82.1,
+  "fpm_da": 101.2
+ },
+ "1253": {
+  "rank": 436,
+  "score": 4.0868,
+  "shami_hits": 60.3,
+  "fpm_pal": 286.4,
+  "fpm_lev": 13.1,
+  "fpm_da": 53.5
+ },
+ "5076": {
+  "rank": 437,
+  "score": 4.0863,
+  "shami_hits": 88.6,
+  "fpm_pal": 41.0,
+  "fpm_lev": 125.5,
+  "fpm_da": 149.7
+ },
+ "3024": {
+  "rank": 438,
+  "score": 4.0853,
+  "shami_hits": 45.4,
+  "fpm_pal": 138.8,
+  "fpm_lev": 31.9,
+  "fpm_da": 180.2
+ },
+ "4982": {
+  "rank": 439,
+  "score": 4.0853,
+  "shami_hits": 61.6,
+  "fpm_pal": 44.8,
+  "fpm_lev": 62.7,
+  "fpm_da": 41.3
+ },
+ "corpus-08": {
+  "rank": 440,
+  "score": 4.0807,
+  "shami_hits": 40.5,
+  "fpm_pal": 98.3,
+  "fpm_lev": 29.4,
+  "fpm_da": 74.8
+ },
+ "1511": {
+  "rank": 441,
+  "score": 4.0752,
+  "shami_hits": 166.2,
+  "fpm_pal": 48.9,
+  "fpm_lev": 247.9,
+  "fpm_da": 38.1
+ },
+ "8626": {
+  "rank": 442,
+  "score": 4.0708,
+  "shami_hits": 45.7,
+  "fpm_pal": 48.8,
+  "fpm_lev": 30.3,
+  "fpm_da": 73.0
+ },
+ "4917": {
+  "rank": 443,
+  "score": 4.0687,
+  "shami_hits": 42.1,
+  "fpm_pal": 117.3,
+  "fpm_lev": 27.5,
+  "fpm_da": 55.2
+ },
+ "corpus-16": {
+  "rank": 444,
+  "score": 4.0643,
+  "shami_hits": 38.1,
+  "fpm_pal": 71.1,
+  "fpm_lev": 26.6,
+  "fpm_da": 81.3
+ },
+ "7813": {
+  "rank": 445,
+  "score": 4.0634,
+  "shami_hits": 169.6,
+  "fpm_pal": 25.4,
+  "fpm_lev": 251.7,
+  "fpm_da": 38.5
+ },
+ "6226": {
+  "rank": 446,
+  "score": 4.061,
+  "shami_hits": 110.8,
+  "fpm_pal": 28.5,
+  "fpm_lev": 160.5,
+  "fpm_da": 93.6
+ },
+ "5052": {
+  "rank": 447,
+  "score": 4.0503,
+  "shami_hits": 82.4,
+  "fpm_pal": 25.7,
+  "fpm_lev": 112.0,
+  "fpm_da": 123.8
+ },
+ "corpus-11": {
+  "rank": 448,
+  "score": 4.0478,
+  "shami_hits": 118.9,
+  "fpm_pal": 87.5,
+  "fpm_lev": 163.1,
+  "fpm_da": 24.9
+ },
+ "5761": {
+  "rank": 449,
+  "score": 4.0463,
+  "shami_hits": 37.1,
+  "fpm_pal": 126.7,
+  "fpm_lev": 17.4,
+  "fpm_da": 88.5
+ },
+ "4215": {
+  "rank": 450,
+  "score": 4.0451,
+  "shami_hits": 109.2,
+  "fpm_pal": 14.2,
+  "fpm_lev": 148.4,
+  "fpm_da": 158.5
+ },
+ "7368": {
+  "rank": 451,
+  "score": 4.0451,
+  "shami_hits": 54.6,
+  "fpm_pal": 117.4,
+  "fpm_lev": 49.1,
+  "fpm_da": 26.4
+ },
+ "5125": {
+  "rank": 452,
+  "score": 4.0387,
+  "shami_hits": 48.8,
+  "fpm_pal": 80.5,
+  "fpm_lev": 33.9,
+  "fpm_da": 19.0
+ },
+ "2575": {
+  "rank": 453,
+  "score": 4.0336,
+  "shami_hits": 45.0,
+  "fpm_pal": 44.4,
+  "fpm_lev": 44.0,
+  "fpm_da": 92.8
+ },
+ "3684": {
+  "rank": 454,
+  "score": 4.0318,
+  "shami_hits": 55.7,
+  "fpm_pal": 34.3,
+  "fpm_lev": 55.4,
+  "fpm_da": 68.0
+ },
+ "3099": {
+  "rank": 455,
+  "score": 4.0312,
+  "shami_hits": 59.1,
+  "fpm_pal": 62.6,
+  "fpm_lev": 71.2,
+  "fpm_da": 64.2
+ },
+ "3574": {
+  "rank": 456,
+  "score": 4.0272,
+  "shami_hits": 48.7,
+  "fpm_pal": 51.3,
+  "fpm_lev": 33.5,
+  "fpm_da": 38.6
+ },
+ "9600": {
+  "rank": 457,
+  "score": 4.0261,
+  "shami_hits": 39.8,
+  "fpm_pal": 135.3,
+  "fpm_lev": 16.7,
+  "fpm_da": 44.6
+ },
+ "7318": {
+  "rank": 458,
+  "score": 4.0222,
+  "shami_hits": 28.0,
+  "fpm_pal": 52.5,
+  "fpm_lev": 24.5,
+  "fpm_da": 545.7
+ },
+ "9032": {
+  "rank": 459,
+  "score": 4.0149,
+  "shami_hits": 68.1,
+  "fpm_pal": 83.4,
+  "fpm_lev": 82.8,
+  "fpm_da": 60.0
+ },
+ "3374": {
+  "rank": 460,
+  "score": 4.013,
+  "shami_hits": 42.4,
+  "fpm_pal": 67.6,
+  "fpm_lev": 40.9,
+  "fpm_da": 72.8
+ },
+ "4820": {
+  "rank": 461,
+  "score": 4.0085,
+  "shami_hits": 55.6,
+  "fpm_pal": 69.0,
+  "fpm_lev": 62.1,
+  "fpm_da": 36.4
+ },
+ "7583": {
+  "rank": 462,
+  "score": 4.0078,
+  "shami_hits": 56.1,
+  "fpm_pal": 17.6,
+  "fpm_lev": 56.4,
+  "fpm_da": 252.5
+ },
+ "9081": {
+  "rank": 463,
+  "score": 4.0077,
+  "shami_hits": 52.7,
+  "fpm_pal": 59.2,
+  "fpm_lev": 58.3,
+  "fpm_da": 44.8
+ },
+ "7688": {
+  "rank": 464,
+  "score": 3.9975,
+  "shami_hits": 37.9,
+  "fpm_pal": 69.0,
+  "fpm_lev": 27.4,
+  "fpm_da": 56.6
+ },
+ "8653": {
+  "rank": 465,
+  "score": 3.9968,
+  "shami_hits": 52.5,
+  "fpm_pal": 157.1,
+  "fpm_lev": 36.7,
+  "fpm_da": 25.9
+ },
+ "7703": {
+  "rank": 466,
+  "score": 3.9943,
+  "shami_hits": 42.7,
+  "fpm_pal": 118.6,
+  "fpm_lev": 18.2,
+  "fpm_da": 18.9
+ },
+ "7496": {
+  "rank": 467,
+  "score": 3.992,
+  "shami_hits": 42.2,
+  "fpm_pal": 95.5,
+  "fpm_lev": 33.3,
+  "fpm_da": 37.9
+ },
+ "5902": {
+  "rank": 468,
+  "score": 3.9919,
+  "shami_hits": 52.8,
+  "fpm_pal": 102.0,
+  "fpm_lev": 52.4,
+  "fpm_da": 42.7
+ },
+ "8267": {
+  "rank": 469,
+  "score": 3.9909,
+  "shami_hits": 102.7,
+  "fpm_pal": 175.6,
+  "fpm_lev": 114.7,
+  "fpm_da": 132.1
+ },
+ "5038": {
+  "rank": 470,
+  "score": 3.9875,
+  "shami_hits": 112.9,
+  "fpm_pal": 23.7,
+  "fpm_lev": 114.8,
+  "fpm_da": 11.2
+ },
+ "5084": {
+  "rank": 471,
+  "score": 3.9865,
+  "shami_hits": 51.3,
+  "fpm_pal": 65.3,
+  "fpm_lev": 46.5,
+  "fpm_da": 18.7
+ },
+ "2355": {
+  "rank": 472,
+  "score": 3.9801,
+  "shami_hits": 96.9,
+  "fpm_pal": 27.6,
+  "fpm_lev": 138.2,
+  "fpm_da": 71.3
+ },
+ "5684": {
+  "rank": 473,
+  "score": 3.9777,
+  "shami_hits": 51.2,
+  "fpm_pal": 33.9,
+  "fpm_lev": 57.7,
+  "fpm_da": 88.9
+ },
+ "6715": {
+  "rank": 474,
+  "score": 3.97,
+  "shami_hits": 27.6,
+  "fpm_pal": 60.4,
+  "fpm_lev": 20.3,
+  "fpm_da": 268.1
+ },
+ "4179": {
+  "rank": 475,
+  "score": 3.9684,
+  "shami_hits": 64.8,
+  "fpm_pal": 257.7,
+  "fpm_lev": 31.3,
+  "fpm_da": 346.1
+ },
+ "3752": {
+  "rank": 476,
+  "score": 3.9677,
+  "shami_hits": 36.9,
+  "fpm_pal": 74.1,
+  "fpm_lev": 27.6,
+  "fpm_da": 53.4
+ },
+ "5782": {
+  "rank": 477,
+  "score": 3.966,
+  "shami_hits": 49.0,
+  "fpm_pal": 52.4,
+  "fpm_lev": 58.1,
+  "fpm_da": 93.9
+ },
+ "4277": {
+  "rank": 478,
+  "score": 3.9643,
+  "shami_hits": 39.7,
+  "fpm_pal": 37.2,
+  "fpm_lev": 34.6,
+  "fpm_da": 107.6
+ },
+ "corpus-21": {
+  "rank": 479,
+  "score": 3.9514,
+  "shami_hits": 42.1,
+  "fpm_pal": 77.7,
+  "fpm_lev": 37.7,
+  "fpm_da": 38.2
+ },
+ "8969": {
+  "rank": 480,
+  "score": 3.9465,
+  "shami_hits": 31.0,
+  "fpm_pal": 50.8,
+  "fpm_lev": 22.5,
+  "fpm_da": 137.0
+ },
+ "7481": {
+  "rank": 481,
+  "score": 3.9456,
+  "shami_hits": 35.3,
+  "fpm_pal": 72.2,
+  "fpm_lev": 32.3,
+  "fpm_da": 146.5
+ },
+ "6787": {
+  "rank": 482,
+  "score": 3.9442,
+  "shami_hits": 52.4,
+  "fpm_pal": 75.2,
+  "fpm_lev": 44.2,
+  "fpm_da": 9.1
+ },
+ "5581": {
+  "rank": 483,
+  "score": 3.9327,
+  "shami_hits": 53.5,
+  "fpm_pal": 76.7,
+  "fpm_lev": 51.9,
+  "fpm_da": 11.0
+ },
+ "7951": {
+  "rank": 484,
+  "score": 3.9285,
+  "shami_hits": 101.2,
+  "fpm_pal": 13.6,
+  "fpm_lev": 105.5,
+  "fpm_da": 44.4
+ },
+ "1207": {
+  "rank": 485,
+  "score": 3.9158,
+  "shami_hits": 53.1,
+  "fpm_pal": 41.6,
+  "fpm_lev": 60.5,
+  "fpm_da": 37.8
+ },
+ "8318": {
+  "rank": 486,
+  "score": 3.9134,
+  "shami_hits": 39.3,
+  "fpm_pal": 109.8,
+  "fpm_lev": 27.1,
+  "fpm_da": 36.3
+ },
+ "2367": {
+  "rank": 487,
+  "score": 3.9118,
+  "shami_hits": 74.9,
+  "fpm_pal": 15.4,
+  "fpm_lev": 108.7,
+  "fpm_da": 439.4
+ },
+ "3751": {
+  "rank": 488,
+  "score": 3.9103,
+  "shami_hits": 57.4,
+  "fpm_pal": 115.2,
+  "fpm_lev": 49.0,
+  "fpm_da": 3.7
+ },
+ "booklet-25": {
+  "rank": 489,
+  "score": 3.9086,
+  "shami_hits": 41.6,
+  "fpm_pal": 66.8,
+  "fpm_lev": 38.7,
+  "fpm_da": 33.2
+ },
+ "5578": {
+  "rank": 490,
+  "score": 3.9034,
+  "shami_hits": 37.8,
+  "fpm_pal": 46.4,
+  "fpm_lev": 29.1,
+  "fpm_da": 53.2
+ },
+ "2902": {
+  "rank": 491,
+  "score": 3.903,
+  "shami_hits": 57.1,
+  "fpm_pal": 26.1,
+  "fpm_lev": 70.4,
+  "fpm_da": 85.3
+ },
+ "6966": {
+  "rank": 492,
+  "score": 3.903,
+  "shami_hits": 38.8,
+  "fpm_pal": 88.6,
+  "fpm_lev": 25.6,
+  "fpm_da": 21.4
+ },
+ "7424": {
+  "rank": 493,
+  "score": 3.8998,
+  "shami_hits": 46.5,
+  "fpm_pal": 43.0,
+  "fpm_lev": 33.7,
+  "fpm_da": 27.4
+ },
+ "5895": {
+  "rank": 494,
+  "score": 3.8942,
+  "shami_hits": 82.4,
+  "fpm_pal": 39.6,
+  "fpm_lev": 116.8,
+  "fpm_da": 64.5
+ },
+ "109": {
+  "rank": 495,
+  "score": 3.8903,
+  "shami_hits": 46.3,
+  "fpm_pal": 38.3,
+  "fpm_lev": 52.3,
+  "fpm_da": 61.4
+ },
+ "4302": {
+  "rank": 496,
+  "score": 3.8834,
+  "shami_hits": 49.0,
+  "fpm_pal": 36.4,
+  "fpm_lev": 58.9,
+  "fpm_da": 70.7
+ },
+ "4158": {
+  "rank": 497,
+  "score": 3.8828,
+  "shami_hits": 48.4,
+  "fpm_pal": 56.0,
+  "fpm_lev": 56.7,
+  "fpm_da": 55.8
+ },
+ "2396": {
+  "rank": 498,
+  "score": 3.8801,
+  "shami_hits": 35.5,
+  "fpm_pal": 121.8,
+  "fpm_lev": 12.7,
+  "fpm_da": 29.2
+ },
+ "5430": {
+  "rank": 499,
+  "score": 3.8796,
+  "shami_hits": 32.7,
+  "fpm_pal": 40.9,
+  "fpm_lev": 33.5,
+  "fpm_da": 172.9
+ },
+ "6529": {
+  "rank": 500,
+  "score": 3.8781,
+  "shami_hits": 35.0,
+  "fpm_pal": 124.6,
+  "fpm_lev": 9.0,
+  "fpm_da": 36.0
+ },
+ "3529": {
+  "rank": 501,
+  "score": 3.869,
+  "shami_hits": 75.3,
+  "fpm_pal": 82.1,
+  "fpm_lev": 76.2,
+  "fpm_da": 0.7
+ },
+ "4903": {
+  "rank": 502,
+  "score": 3.8646,
+  "shami_hits": 25.0,
+  "fpm_pal": 78.8,
+  "fpm_lev": 13.4,
+  "fpm_da": 226.3
+ },
+ "2351": {
+  "rank": 503,
+  "score": 3.8631,
+  "shami_hits": 91.9,
+  "fpm_pal": 30.2,
+  "fpm_lev": 121.3,
+  "fpm_da": 12.7
+ },
+ "corpus-10": {
+  "rank": 504,
+  "score": 3.8578,
+  "shami_hits": 43.9,
+  "fpm_pal": 25.2,
+  "fpm_lev": 41.6,
+  "fpm_da": 87.2
+ },
+ "5897": {
+  "rank": 505,
+  "score": 3.8571,
+  "shami_hits": 67.6,
+  "fpm_pal": 94.0,
+  "fpm_lev": 78.6,
+  "fpm_da": 12.0
+ },
+ "4790": {
+  "rank": 506,
+  "score": 3.8557,
+  "shami_hits": 48.2,
+  "fpm_pal": 50.3,
+  "fpm_lev": 39.9,
+  "fpm_da": 13.2
+ },
+ "5743": {
+  "rank": 507,
+  "score": 3.8543,
+  "shami_hits": 49.8,
+  "fpm_pal": 40.8,
+  "fpm_lev": 50.3,
+  "fpm_da": 22.4
+ },
+ "7836": {
+  "rank": 508,
+  "score": 3.853,
+  "shami_hits": 40.1,
+  "fpm_pal": 44.1,
+  "fpm_lev": 40.0,
+  "fpm_da": 46.7
+ },
+ "5726": {
+  "rank": 509,
+  "score": 3.8518,
+  "shami_hits": 41.2,
+  "fpm_pal": 45.7,
+  "fpm_lev": 46.8,
+  "fpm_da": 75.7
+ },
+ "5123": {
+  "rank": 510,
+  "score": 3.8489,
+  "shami_hits": 45.8,
+  "fpm_pal": 33.6,
+  "fpm_lev": 61.6,
+  "fpm_da": 444.4
+ },
+ "3958": {
+  "rank": 511,
+  "score": 3.8487,
+  "shami_hits": 41.4,
+  "fpm_pal": 51.5,
+  "fpm_lev": 45.2,
+  "fpm_da": 54.1
+ },
+ "7875": {
+  "rank": 512,
+  "score": 3.8387,
+  "shami_hits": 35.3,
+  "fpm_pal": 51.0,
+  "fpm_lev": 33.5,
+  "fpm_da": 58.3
+ },
+ "340": {
+  "rank": 513,
+  "score": 3.8361,
+  "shami_hits": 67.7,
+  "fpm_pal": 46.6,
+  "fpm_lev": 83.3,
+  "fpm_da": 10.1
+ },
+ "7774": {
+  "rank": 514,
+  "score": 3.8359,
+  "shami_hits": 48.8,
+  "fpm_pal": 51.8,
+  "fpm_lev": 13.6,
+  "fpm_da": 21.9
+ },
+ "2993": {
+  "rank": 515,
+  "score": 3.8305,
+  "shami_hits": 35.0,
+  "fpm_pal": 47.6,
+  "fpm_lev": 34.6,
+  "fpm_da": 68.8
+ },
+ "3866": {
+  "rank": 516,
+  "score": 3.8301,
+  "shami_hits": 87.5,
+  "fpm_pal": 19.3,
+  "fpm_lev": 87.1,
+  "fpm_da": 14.3
+ },
+ "7227": {
+  "rank": 517,
+  "score": 3.83,
+  "shami_hits": 46.6,
+  "fpm_pal": 63.0,
+  "fpm_lev": 54.3,
+  "fpm_da": 72.9
+ },
+ "5916": {
+  "rank": 518,
+  "score": 3.8282,
+  "shami_hits": 60.6,
+  "fpm_pal": 103.7,
+  "fpm_lev": 63.9,
+  "fpm_da": 7.5
+ },
+ "2286": {
+  "rank": 519,
+  "score": 3.8252,
+  "shami_hits": 123.6,
+  "fpm_pal": 31.7,
+  "fpm_lev": 179.3,
+  "fpm_da": 10.4
+ },
+ "corpus-15": {
+  "rank": 520,
+  "score": 3.8239,
+  "shami_hits": 33.5,
+  "fpm_pal": 90.8,
+  "fpm_lev": 13.4,
+  "fpm_da": 24.1
+ },
+ "2990": {
+  "rank": 521,
+  "score": 3.8237,
+  "shami_hits": 50.2,
+  "fpm_pal": 101.8,
+  "fpm_lev": 33.6,
+  "fpm_da": 2.3
+ },
+ "2859": {
+  "rank": 522,
+  "score": 3.8234,
+  "shami_hits": 60.3,
+  "fpm_pal": 75.1,
+  "fpm_lev": 38.6,
+  "fpm_da": 1.3
+ },
+ "3432": {
+  "rank": 523,
+  "score": 3.822,
+  "shami_hits": 93.2,
+  "fpm_pal": 13.6,
+  "fpm_lev": 118.0,
+  "fpm_da": 43.2
+ },
+ "4165": {
+  "rank": 524,
+  "score": 3.8181,
+  "shami_hits": 40.3,
+  "fpm_pal": 32.3,
+  "fpm_lev": 13.0,
+  "fpm_da": 91.2
+ },
+ "5892": {
+  "rank": 525,
+  "score": 3.8179,
+  "shami_hits": 32.0,
+  "fpm_pal": 90.6,
+  "fpm_lev": 18.6,
+  "fpm_da": 36.2
+ },
+ "7779": {
+  "rank": 526,
+  "score": 3.8144,
+  "shami_hits": 36.9,
+  "fpm_pal": 99.0,
+  "fpm_lev": 29.3,
+  "fpm_da": 76.6
+ },
+ "3071": {
+  "rank": 527,
+  "score": 3.8123,
+  "shami_hits": 41.3,
+  "fpm_pal": 34.1,
+  "fpm_lev": 43.8,
+  "fpm_da": 55.0
+ },
+ "3821": {
+  "rank": 528,
+  "score": 3.8035,
+  "shami_hits": 50.4,
+  "fpm_pal": 32.2,
+  "fpm_lev": 66.4,
+  "fpm_da": 103.2
+ },
+ "6589": {
+  "rank": 529,
+  "score": 3.8027,
+  "shami_hits": 37.4,
+  "fpm_pal": 32.8,
+  "fpm_lev": 40.8,
+  "fpm_da": 89.9
+ },
+ "8963": {
+  "rank": 530,
+  "score": 3.7965,
+  "shami_hits": 60.4,
+  "fpm_pal": 77.6,
+  "fpm_lev": 72.2,
+  "fpm_da": 19.3
+ },
+ "6553": {
+  "rank": 531,
+  "score": 3.7952,
+  "shami_hits": 52.8,
+  "fpm_pal": 60.9,
+  "fpm_lev": 64.6,
+  "fpm_da": 44.6
+ },
+ "3003": {
+  "rank": 532,
+  "score": 3.7943,
+  "shami_hits": 32.2,
+  "fpm_pal": 61.1,
+  "fpm_lev": 19.0,
+  "fpm_da": 30.8
+ },
+ "5185": {
+  "rank": 533,
+  "score": 3.7919,
+  "shami_hits": 52.3,
+  "fpm_pal": 57.4,
+  "fpm_lev": 63.4,
+  "fpm_da": 28.6
+ },
+ "booklet-21": {
+  "rank": 534,
+  "score": 3.7918,
+  "shami_hits": 59.9,
+  "fpm_pal": 34.6,
+  "fpm_lev": 82.6,
+  "fpm_da": 93.3
+ },
+ "4102": {
+  "rank": 535,
+  "score": 3.7882,
+  "shami_hits": 38.5,
+  "fpm_pal": 42.5,
+  "fpm_lev": 47.5,
+  "fpm_da": 247.1
+ },
+ "2727": {
+  "rank": 536,
+  "score": 3.7848,
+  "shami_hits": 43.4,
+  "fpm_pal": 31.6,
+  "fpm_lev": 40.4,
+  "fpm_da": 33.8
+ },
+ "7796": {
+  "rank": 537,
+  "score": 3.7812,
+  "shami_hits": 33.5,
+  "fpm_pal": 94.7,
+  "fpm_lev": 24.6,
+  "fpm_da": 65.5
+ },
+ "6816": {
+  "rank": 538,
+  "score": 3.7733,
+  "shami_hits": 29.7,
+  "fpm_pal": 54.4,
+  "fpm_lev": 26.5,
+  "fpm_da": 78.4
+ },
+ "7661": {
+  "rank": 539,
+  "score": 3.7697,
+  "shami_hits": 28.6,
+  "fpm_pal": 38.9,
+  "fpm_lev": 27.4,
+  "fpm_da": 128.4
+ },
+ "3286": {
+  "rank": 540,
+  "score": 3.7694,
+  "shami_hits": 34.5,
+  "fpm_pal": 51.0,
+  "fpm_lev": 33.6,
+  "fpm_da": 46.2
+ },
+ "6140": {
+  "rank": 541,
+  "score": 3.7666,
+  "shami_hits": 59.6,
+  "fpm_pal": 15.8,
+  "fpm_lev": 79.2,
+  "fpm_da": 124.5
+ },
+ "4715": {
+  "rank": 542,
+  "score": 3.766,
+  "shami_hits": 51.9,
+  "fpm_pal": 33.9,
+  "fpm_lev": 54.7,
+  "fpm_da": 16.2
+ },
+ "757": {
+  "rank": 543,
+  "score": 3.7623,
+  "shami_hits": 60.1,
+  "fpm_pal": 28.3,
+  "fpm_lev": 81.9,
+  "fpm_da": 60.3
+ },
+ "2730": {
+  "rank": 544,
+  "score": 3.7622,
+  "shami_hits": 26.8,
+  "fpm_pal": 76.4,
+  "fpm_lev": 13.9,
+  "fpm_da": 58.3
+ },
+ "booklet-47": {
+  "rank": 545,
+  "score": 3.7582,
+  "shami_hits": 46.4,
+  "fpm_pal": 38.6,
+  "fpm_lev": 53.1,
+  "fpm_da": 26.5
+ },
+ "5648": {
+  "rank": 546,
+  "score": 3.758,
+  "shami_hits": 28.7,
+  "fpm_pal": 42.5,
+  "fpm_lev": 26.6,
+  "fpm_da": 98.6
+ },
+ "9122": {
+  "rank": 547,
+  "score": 3.7549,
+  "shami_hits": 37.6,
+  "fpm_pal": 33.0,
+  "fpm_lev": 46.3,
+  "fpm_da": 147.1
+ },
+ "8066": {
+  "rank": 548,
+  "score": 3.754,
+  "shami_hits": 90.9,
+  "fpm_pal": 42.4,
+  "fpm_lev": 124.6,
+  "fpm_da": 5.5
+ },
+ "5918": {
+  "rank": 549,
+  "score": 3.7536,
+  "shami_hits": 49.0,
+  "fpm_pal": 22.1,
+  "fpm_lev": 66.2,
+  "fpm_da": 158.6
+ },
+ "4260": {
+  "rank": 550,
+  "score": 3.7507,
+  "shami_hits": 43.9,
+  "fpm_pal": 36.5,
+  "fpm_lev": 52.0,
+  "fpm_da": 42.5
+ },
+ "2907": {
+  "rank": 551,
+  "score": 3.746,
+  "shami_hits": 39.5,
+  "fpm_pal": 50.7,
+  "fpm_lev": 21.2,
+  "fpm_da": 13.5
+ },
+ "5246": {
+  "rank": 552,
+  "score": 3.7443,
+  "shami_hits": 113.9,
+  "fpm_pal": 19.1,
+  "fpm_lev": 151.8,
+  "fpm_da": 7.4
+ },
+ "4913": {
+  "rank": 553,
+  "score": 3.7405,
+  "shami_hits": 50.3,
+  "fpm_pal": 45.7,
+  "fpm_lev": 65.5,
+  "fpm_da": 86.0
+ },
+ "9133": {
+  "rank": 554,
+  "score": 3.7385,
+  "shami_hits": 56.7,
+  "fpm_pal": 36.6,
+  "fpm_lev": 64.2,
+  "fpm_da": 10.0
+ },
+ "5449": {
+  "rank": 555,
+  "score": 3.7346,
+  "shami_hits": 86.4,
+  "fpm_pal": 41.3,
+  "fpm_lev": 122.8,
+  "fpm_da": 19.5
+ },
+ "5772": {
+  "rank": 556,
+  "score": 3.7324,
+  "shami_hits": 44.4,
+  "fpm_pal": 45.2,
+  "fpm_lev": 55.8,
+  "fpm_da": 87.8
+ },
+ "7580": {
+  "rank": 557,
+  "score": 3.7271,
+  "shami_hits": 50.8,
+  "fpm_pal": 144.0,
+  "fpm_lev": 29.4,
+  "fpm_da": 0.6
+ },
+ "3426": {
+  "rank": 558,
+  "score": 3.7249,
+  "shami_hits": 29.3,
+  "fpm_pal": 77.8,
+  "fpm_lev": 17.5,
+  "fpm_da": 30.0
+ },
+ "9652": {
+  "rank": 559,
+  "score": 3.7241,
+  "shami_hits": 32.8,
+  "fpm_pal": 47.5,
+  "fpm_lev": 17.5,
+  "fpm_da": 27.0
+ },
+ "9134": {
+  "rank": 560,
+  "score": 3.7223,
+  "shami_hits": 25.4,
+  "fpm_pal": 42.8,
+  "fpm_lev": 19.4,
+  "fpm_da": 93.1
+ },
+ "8080": {
+  "rank": 561,
+  "score": 3.7217,
+  "shami_hits": 41.8,
+  "fpm_pal": 31.8,
+  "fpm_lev": 55.6,
+  "fpm_da": 232.3
+ },
+ "4603": {
+  "rank": 562,
+  "score": 3.7126,
+  "shami_hits": 58.1,
+  "fpm_pal": 28.3,
+  "fpm_lev": 80.6,
+  "fpm_da": 72.6
+ },
+ "6242": {
+  "rank": 563,
+  "score": 3.695,
+  "shami_hits": 33.7,
+  "fpm_pal": 95.4,
+  "fpm_lev": 25.2,
+  "fpm_da": 45.9
+ },
+ "5727": {
+  "rank": 564,
+  "score": 3.6945,
+  "shami_hits": 22.6,
+  "fpm_pal": 31.2,
+  "fpm_lev": 20.0,
+  "fpm_da": 225.8
+ },
+ "4129": {
+  "rank": 565,
+  "score": 3.6903,
+  "shami_hits": 49.5,
+  "fpm_pal": 159.9,
+  "fpm_lev": 30.4,
+  "fpm_da": 2.5
+ },
+ "4252": {
+  "rank": 566,
+  "score": 3.6874,
+  "shami_hits": 30.1,
+  "fpm_pal": 38.9,
+  "fpm_lev": 34.7,
+  "fpm_da": 208.6
+ },
+ "9534": {
+  "rank": 567,
+  "score": 3.6865,
+  "shami_hits": 52.4,
+  "fpm_pal": 26.1,
+  "fpm_lev": 66.1,
+  "fpm_da": 30.9
+ },
+ "5238": {
+  "rank": 568,
+  "score": 3.6834,
+  "shami_hits": 57.2,
+  "fpm_pal": 35.7,
+  "fpm_lev": 72.8,
+  "fpm_da": 14.3
+ },
+ "3284": {
+  "rank": 569,
+  "score": 3.6782,
+  "shami_hits": 40.5,
+  "fpm_pal": 32.6,
+  "fpm_lev": 48.7,
+  "fpm_da": 47.1
+ },
+ "9505": {
+  "rank": 570,
+  "score": 3.677,
+  "shami_hits": 60.6,
+  "fpm_pal": 28.9,
+  "fpm_lev": 79.6,
+  "fpm_da": 19.3
+ },
+ "4210": {
+  "rank": 571,
+  "score": 3.6769,
+  "shami_hits": 55.2,
+  "fpm_pal": 25.3,
+  "fpm_lev": 77.4,
+  "fpm_da": 98.7
+ },
+ "8094": {
+  "rank": 572,
+  "score": 3.6648,
+  "shami_hits": 39.3,
+  "fpm_pal": 136.7,
+  "fpm_lev": 8.9,
+  "fpm_da": 4.1
+ },
+ "6103": {
+  "rank": 573,
+  "score": 3.6632,
+  "shami_hits": 28.0,
+  "fpm_pal": 44.3,
+  "fpm_lev": 23.0,
+  "fpm_da": 43.3
+ },
+ "7250": {
+  "rank": 574,
+  "score": 3.6629,
+  "shami_hits": 52.4,
+  "fpm_pal": 17.5,
+  "fpm_lev": 42.4,
+  "fpm_da": 28.5
+ },
+ "corpus-17": {
+  "rank": 575,
+  "score": 3.6629,
+  "shami_hits": 38.2,
+  "fpm_pal": 44.7,
+  "fpm_lev": 34.4,
+  "fpm_da": 12.0
+ },
+ "7695": {
+  "rank": 576,
+  "score": 3.6606,
+  "shami_hits": 67.8,
+  "fpm_pal": 57.9,
+  "fpm_lev": 82.7,
+  "fpm_da": 1.7
+ },
+ "4804": {
+  "rank": 577,
+  "score": 3.6602,
+  "shami_hits": 68.1,
+  "fpm_pal": 30.8,
+  "fpm_lev": 92.4,
+  "fpm_da": 14.0
+ },
+ "6191": {
+  "rank": 578,
+  "score": 3.6555,
+  "shami_hits": 38.0,
+  "fpm_pal": 34.6,
+  "fpm_lev": 40.1,
+  "fpm_da": 25.1
+ },
+ "9016": {
+  "rank": 579,
+  "score": 3.6553,
+  "shami_hits": 65.7,
+  "fpm_pal": 22.9,
+  "fpm_lev": 94.3,
+  "fpm_da": 65.6
+ },
+ "7096": {
+  "rank": 580,
+  "score": 3.6547,
+  "shami_hits": 44.5,
+  "fpm_pal": 35.8,
+  "fpm_lev": 55.0,
+  "fpm_da": 30.5
+ },
+ "7927": {
+  "rank": 581,
+  "score": 3.6539,
+  "shami_hits": 36.2,
+  "fpm_pal": 73.9,
+  "fpm_lev": 20.5,
+  "fpm_da": 5.0
+ },
+ "8065": {
+  "rank": 582,
+  "score": 3.6452,
+  "shami_hits": 77.4,
+  "fpm_pal": 18.8,
+  "fpm_lev": 104.6,
+  "fpm_da": 17.1
+ },
+ "5493": {
+  "rank": 583,
+  "score": 3.6445,
+  "shami_hits": 23.1,
+  "fpm_pal": 43.8,
+  "fpm_lev": 12.4,
+  "fpm_da": 72.4
+ },
+ "5932": {
+  "rank": 584,
+  "score": 3.6444,
+  "shami_hits": 43.1,
+  "fpm_pal": 18.6,
+  "fpm_lev": 49.5,
+  "fpm_da": 60.4
+ },
+ "2983": {
+  "rank": 585,
+  "score": 3.6392,
+  "shami_hits": 44.4,
+  "fpm_pal": 34.0,
+  "fpm_lev": 48.5,
+  "fpm_da": 13.6
+ },
+ "6229": {
+  "rank": 586,
+  "score": 3.6362,
+  "shami_hits": 41.9,
+  "fpm_pal": 16.4,
+  "fpm_lev": 46.1,
+  "fpm_da": 72.6
+ },
+ "5763": {
+  "rank": 587,
+  "score": 3.6361,
+  "shami_hits": 35.8,
+  "fpm_pal": 34.4,
+  "fpm_lev": 39.9,
+  "fpm_da": 37.2
+ },
+ "6227": {
+  "rank": 588,
+  "score": 3.6354,
+  "shami_hits": 42.5,
+  "fpm_pal": 17.5,
+  "fpm_lev": 52.1,
+  "fpm_da": 85.2
+ },
+ "5779": {
+  "rank": 589,
+  "score": 3.6329,
+  "shami_hits": 28.3,
+  "fpm_pal": 24.3,
+  "fpm_lev": 28.6,
+  "fpm_da": 110.8
+ },
+ "3727": {
+  "rank": 590,
+  "score": 3.6284,
+  "shami_hits": 44.5,
+  "fpm_pal": 12.2,
+  "fpm_lev": 45.1,
+  "fpm_da": 97.1
+ },
+ "1478": {
+  "rank": 591,
+  "score": 3.6256,
+  "shami_hits": 40.8,
+  "fpm_pal": 15.5,
+  "fpm_lev": 47.9,
+  "fpm_da": 100.3
+ },
+ "booklet-20": {
+  "rank": 592,
+  "score": 3.6238,
+  "shami_hits": 23.8,
+  "fpm_pal": 73.9,
+  "fpm_lev": 7.2,
+  "fpm_da": 46.2
+ },
+ "3868": {
+  "rank": 593,
+  "score": 3.6229,
+  "shami_hits": 29.7,
+  "fpm_pal": 63.9,
+  "fpm_lev": 24.3,
+  "fpm_da": 24.2
+ },
+ "6847": {
+  "rank": 594,
+  "score": 3.6197,
+  "shami_hits": 31.6,
+  "fpm_pal": 54.8,
+  "fpm_lev": 17.6,
+  "fpm_da": 11.4
+ },
+ "3100": {
+  "rank": 595,
+  "score": 3.6184,
+  "shami_hits": 28.0,
+  "fpm_pal": 25.0,
+  "fpm_lev": 29.1,
+  "fpm_da": 106.8
+ },
+ "4342": {
+  "rank": 596,
+  "score": 3.6176,
+  "shami_hits": 31.5,
+  "fpm_pal": 26.1,
+  "fpm_lev": 33.4,
+  "fpm_da": 66.4
+ },
+ "9079": {
+  "rank": 597,
+  "score": 3.6172,
+  "shami_hits": 29.2,
+  "fpm_pal": 39.4,
+  "fpm_lev": 24.5,
+  "fpm_da": 30.6
+ },
+ "6832": {
+  "rank": 598,
+  "score": 3.6136,
+  "shami_hits": 29.8,
+  "fpm_pal": 21.1,
+  "fpm_lev": 36.2,
+  "fpm_da": 208.2
+ },
+ "6688": {
+  "rank": 599,
+  "score": 3.6074,
+  "shami_hits": 41.1,
+  "fpm_pal": 33.4,
+  "fpm_lev": 53.1,
+  "fpm_da": 66.1
+ },
+ "4827": {
+  "rank": 600,
+  "score": 3.5997,
+  "shami_hits": 33.9,
+  "fpm_pal": 35.8,
+  "fpm_lev": 38.4,
+  "fpm_da": 40.2
+ },
+ "9428": {
+  "rank": 601,
+  "score": 3.5921,
+  "shami_hits": 47.9,
+  "fpm_pal": 25.6,
+  "fpm_lev": 58.3,
+  "fpm_da": 19.0
+ },
+ "424": {
+  "rank": 602,
+  "score": 3.592,
+  "shami_hits": 38.9,
+  "fpm_pal": 13.0,
+  "fpm_lev": 45.3,
+  "fpm_da": 132.0
+ },
+ "corpus-07": {
+  "rank": 603,
+  "score": 3.5893,
+  "shami_hits": 21.9,
+  "fpm_pal": 31.5,
+  "fpm_lev": 14.6,
+  "fpm_da": 99.0
+ },
+ "8964": {
+  "rank": 604,
+  "score": 3.5879,
+  "shami_hits": 29.6,
+  "fpm_pal": 44.8,
+  "fpm_lev": 28.4,
+  "fpm_da": 29.1
+ },
+ "booklet-08": {
+  "rank": 605,
+  "score": 3.5844,
+  "shami_hits": 29.0,
+  "fpm_pal": 41.2,
+  "fpm_lev": 31.6,
+  "fpm_da": 72.9
+ },
+ "9541": {
+  "rank": 606,
+  "score": 3.5714,
+  "shami_hits": 19.3,
+  "fpm_pal": 34.3,
+  "fpm_lev": 4.8,
+  "fpm_da": 234.5
+ },
+ "6922": {
+  "rank": 607,
+  "score": 3.5705,
+  "shami_hits": 61.8,
+  "fpm_pal": 26.0,
+  "fpm_lev": 85.4,
+  "fpm_da": 19.1
+ },
+ "5359": {
+  "rank": 608,
+  "score": 3.5635,
+  "shami_hits": 27.6,
+  "fpm_pal": 21.4,
+  "fpm_lev": 29.2,
+  "fpm_da": 106.0
+ },
+ "2472": {
+  "rank": 609,
+  "score": 3.5624,
+  "shami_hits": 36.2,
+  "fpm_pal": 19.6,
+  "fpm_lev": 43.8,
+  "fpm_da": 72.0
+ },
+ "6566": {
+  "rank": 610,
+  "score": 3.5569,
+  "shami_hits": 39.3,
+  "fpm_pal": 29.5,
+  "fpm_lev": 43.6,
+  "fpm_da": 17.0
+ },
+ "corpus-13": {
+  "rank": 611,
+  "score": 3.5545,
+  "shami_hits": 44.3,
+  "fpm_pal": 81.2,
+  "fpm_lev": 45.9,
+  "fpm_da": 9.1
+ },
+ "6590": {
+  "rank": 612,
+  "score": 3.5527,
+  "shami_hits": 21.1,
+  "fpm_pal": 34.7,
+  "fpm_lev": 16.7,
+  "fpm_da": 90.3
+ },
+ "3440": {
+  "rank": 613,
+  "score": 3.55,
+  "shami_hits": 23.1,
+  "fpm_pal": 31.2,
+  "fpm_lev": 15.5,
+  "fpm_da": 63.2
+ },
+ "9574": {
+  "rank": 614,
+  "score": 3.5497,
+  "shami_hits": 26.0,
+  "fpm_pal": 41.3,
+  "fpm_lev": 22.8,
+  "fpm_da": 34.6
+ },
+ "9388": {
+  "rank": 615,
+  "score": 3.5447,
+  "shami_hits": 24.2,
+  "fpm_pal": 60.4,
+  "fpm_lev": 6.4,
+  "fpm_da": 31.2
+ },
+ "9053": {
+  "rank": 616,
+  "score": 3.5447,
+  "shami_hits": 27.4,
+  "fpm_pal": 61.8,
+  "fpm_lev": 19.5,
+  "fpm_da": 14.7
+ },
+ "5911": {
+  "rank": 617,
+  "score": 3.54,
+  "shami_hits": 50.2,
+  "fpm_pal": 113.6,
+  "fpm_lev": 48.4,
+  "fpm_da": 85.2
+ },
+ "8961": {
+  "rank": 618,
+  "score": 3.5315,
+  "shami_hits": 40.8,
+  "fpm_pal": 66.8,
+  "fpm_lev": 43.8,
+  "fpm_da": 10.3
+ },
+ "7273": {
+  "rank": 619,
+  "score": 3.528,
+  "shami_hits": 52.2,
+  "fpm_pal": 52.4,
+  "fpm_lev": 66.0,
+  "fpm_da": 9.9
+ },
+ "5426": {
+  "rank": 620,
+  "score": 3.5276,
+  "shami_hits": 42.6,
+  "fpm_pal": 25.0,
+  "fpm_lev": 56.4,
+  "fpm_da": 44.7
+ },
+ "7502": {
+  "rank": 621,
+  "score": 3.5247,
+  "shami_hits": 19.6,
+  "fpm_pal": 34.9,
+  "fpm_lev": 15.6,
+  "fpm_da": 104.4
+ },
+ "5776": {
+  "rank": 622,
+  "score": 3.5193,
+  "shami_hits": 26.8,
+  "fpm_pal": 58.0,
+  "fpm_lev": 23.0,
+  "fpm_da": 27.2
+ },
+ "8454": {
+  "rank": 623,
+  "score": 3.5124,
+  "shami_hits": 39.3,
+  "fpm_pal": 50.1,
+  "fpm_lev": 10.6,
+  "fpm_da": 5.1
+ },
+ "7429": {
+  "rank": 624,
+  "score": 3.5097,
+  "shami_hits": 23.4,
+  "fpm_pal": 67.5,
+  "fpm_lev": 12.5,
+  "fpm_da": 23.5
+ },
+ "7463": {
+  "rank": 625,
+  "score": 3.5097,
+  "shami_hits": 362.8,
+  "fpm_pal": 6.8,
+  "fpm_lev": 568.5,
+  "fpm_da": 9.7
+ },
+ "3641": {
+  "rank": 626,
+  "score": 3.5086,
+  "shami_hits": 31.1,
+  "fpm_pal": 16.4,
+  "fpm_lev": 28.2,
+  "fpm_da": 65.2
+ },
+ "4671": {
+  "rank": 627,
+  "score": 3.5048,
+  "shami_hits": 27.5,
+  "fpm_pal": 60.1,
+  "fpm_lev": 24.7,
+  "fpm_da": 34.8
+ },
+ "1521": {
+  "rank": 628,
+  "score": 3.4924,
+  "shami_hits": 22.3,
+  "fpm_pal": 76.4,
+  "fpm_lev": 8.6,
+  "fpm_da": 29.0
+ },
+ "7574": {
+  "rank": 629,
+  "score": 3.4923,
+  "shami_hits": 20.2,
+  "fpm_pal": 65.5,
+  "fpm_lev": 6.9,
+  "fpm_da": 45.4
+ },
+ "2716": {
+  "rank": 630,
+  "score": 3.4879,
+  "shami_hits": 26.4,
+  "fpm_pal": 70.4,
+  "fpm_lev": 19.3,
+  "fpm_da": 20.5
+ },
+ "3828": {
+  "rank": 631,
+  "score": 3.4858,
+  "shami_hits": 28.6,
+  "fpm_pal": 77.9,
+  "fpm_lev": 15.8,
+  "fpm_da": 5.6
+ },
+ "6722": {
+  "rank": 632,
+  "score": 3.474,
+  "shami_hits": 35.6,
+  "fpm_pal": 47.4,
+  "fpm_lev": 41.8,
+  "fpm_da": 31.3
+ },
+ "3045": {
+  "rank": 633,
+  "score": 3.4721,
+  "shami_hits": 32.9,
+  "fpm_pal": 20.2,
+  "fpm_lev": 30.9,
+  "fpm_da": 27.6
+ },
+ "5386": {
+  "rank": 634,
+  "score": 3.471,
+  "shami_hits": 30.9,
+  "fpm_pal": 19.0,
+  "fpm_lev": 38.1,
+  "fpm_da": 84.5
+ },
+ "7271": {
+  "rank": 635,
+  "score": 3.4706,
+  "shami_hits": 28.0,
+  "fpm_pal": 52.3,
+  "fpm_lev": 28.4,
+  "fpm_da": 48.6
+ },
+ "3875": {
+  "rank": 636,
+  "score": 3.4689,
+  "shami_hits": 49.1,
+  "fpm_pal": 27.1,
+  "fpm_lev": 62.2,
+  "fpm_da": 8.6
+ },
+ "7556": {
+  "rank": 637,
+  "score": 3.461,
+  "shami_hits": 40.0,
+  "fpm_pal": 38.5,
+  "fpm_lev": 38.5,
+  "fpm_da": 3.0
+ },
+ "2123": {
+  "rank": 638,
+  "score": 3.4565,
+  "shami_hits": 29.5,
+  "fpm_pal": 35.1,
+  "fpm_lev": 35.5,
+  "fpm_da": 85.4
+ },
+ "4630": {
+  "rank": 639,
+  "score": 3.4504,
+  "shami_hits": 27.6,
+  "fpm_pal": 26.6,
+  "fpm_lev": 28.2,
+  "fpm_da": 31.5
+ },
+ "6421": {
+  "rank": 640,
+  "score": 3.4502,
+  "shami_hits": 27.4,
+  "fpm_pal": 43.7,
+  "fpm_lev": 30.5,
+  "fpm_da": 108.2
+ },
+ "2347": {
+  "rank": 641,
+  "score": 3.4465,
+  "shami_hits": 22.5,
+  "fpm_pal": 24.3,
+  "fpm_lev": 17.5,
+  "fpm_da": 55.1
+ },
+ "8926": {
+  "rank": 642,
+  "score": 3.4447,
+  "shami_hits": 25.7,
+  "fpm_pal": 41.5,
+  "fpm_lev": 9.2,
+  "fpm_da": 17.2
+ },
+ "7942": {
+  "rank": 643,
+  "score": 3.4436,
+  "shami_hits": 36.8,
+  "fpm_pal": 94.3,
+  "fpm_lev": 20.8,
+  "fpm_da": 0.2
+ },
+ "8101": {
+  "rank": 644,
+  "score": 3.4419,
+  "shami_hits": 39.6,
+  "fpm_pal": 26.2,
+  "fpm_lev": 52.5,
+  "fpm_da": 36.6
+ },
+ "8611": {
+  "rank": 645,
+  "score": 3.4347,
+  "shami_hits": 35.1,
+  "fpm_pal": 30.4,
+  "fpm_lev": 44.8,
+  "fpm_da": 41.1
+ },
+ "2991": {
+  "rank": 646,
+  "score": 3.4251,
+  "shami_hits": 24.3,
+  "fpm_pal": 19.6,
+  "fpm_lev": 29.5,
+  "fpm_da": 154.1
+ },
+ "9140": {
+  "rank": 647,
+  "score": 3.4232,
+  "shami_hits": 37.7,
+  "fpm_pal": 18.2,
+  "fpm_lev": 50.3,
+  "fpm_da": 57.9
+ },
+ "6216": {
+  "rank": 648,
+  "score": 3.4214,
+  "shami_hits": 31.4,
+  "fpm_pal": 19.8,
+  "fpm_lev": 38.6,
+  "fpm_da": 52.6
+ },
+ "338": {
+  "rank": 649,
+  "score": 3.4187,
+  "shami_hits": 46.3,
+  "fpm_pal": 28.3,
+  "fpm_lev": 59.9,
+  "fpm_da": 9.2
+ },
+ "7755": {
+  "rank": 650,
+  "score": 3.4158,
+  "shami_hits": 22.4,
+  "fpm_pal": 45.7,
+  "fpm_lev": 19.1,
+  "fpm_da": 31.1
+ },
+ "2977": {
+  "rank": 651,
+  "score": 3.408,
+  "shami_hits": 37.2,
+  "fpm_pal": 21.2,
+  "fpm_lev": 47.4,
+  "fpm_da": 28.6
+ },
+ "4231": {
+  "rank": 652,
+  "score": 3.4052,
+  "shami_hits": 17.5,
+  "fpm_pal": 36.5,
+  "fpm_lev": 12.4,
+  "fpm_da": 68.8
+ },
+ "booklet-39": {
+  "rank": 653,
+  "score": 3.4006,
+  "shami_hits": 63.0,
+  "fpm_pal": 22.1,
+  "fpm_lev": 91.9,
+  "fpm_da": 26.0
+ },
+ "5771": {
+  "rank": 654,
+  "score": 3.3962,
+  "shami_hits": 25.5,
+  "fpm_pal": 42.9,
+  "fpm_lev": 22.1,
+  "fpm_da": 12.1
+ },
+ "3330": {
+  "rank": 655,
+  "score": 3.3941,
+  "shami_hits": 28.3,
+  "fpm_pal": 34.3,
+  "fpm_lev": 30.8,
+  "fpm_da": 19.9
+ },
+ "75": {
+  "rank": 656,
+  "score": 3.392,
+  "shami_hits": 37.2,
+  "fpm_pal": 79.0,
+  "fpm_lev": 34.8,
+  "fpm_da": 3.5
+ },
+ "6011": {
+  "rank": 657,
+  "score": 3.3911,
+  "shami_hits": 23.8,
+  "fpm_pal": 72.1,
+  "fpm_lev": 13.0,
+  "fpm_da": 10.6
+ },
+ "3085": {
+  "rank": 658,
+  "score": 3.3879,
+  "shami_hits": 58.3,
+  "fpm_pal": 33.8,
+  "fpm_lev": 79.2,
+  "fpm_da": 4.2
+ },
+ "5242": {
+  "rank": 659,
+  "score": 3.3855,
+  "shami_hits": 299.9,
+  "fpm_pal": 5.8,
+  "fpm_lev": 472.7,
+  "fpm_da": 23.1
+ },
+ "312": {
+  "rank": 660,
+  "score": 3.3768,
+  "shami_hits": 76.2,
+  "fpm_pal": 12.1,
+  "fpm_lev": 95.3,
+  "fpm_da": 4.4
+ },
+ "8984": {
+  "rank": 661,
+  "score": 3.3753,
+  "shami_hits": 54.2,
+  "fpm_pal": 8.6,
+  "fpm_lev": 70.0,
+  "fpm_da": 38.0
+ },
+ "6588": {
+  "rank": 662,
+  "score": 3.3742,
+  "shami_hits": 26.2,
+  "fpm_pal": 40.0,
+  "fpm_lev": 27.9,
+  "fpm_da": 28.8
+ },
+ "5161": {
+  "rank": 663,
+  "score": 3.3673,
+  "shami_hits": 31.4,
+  "fpm_pal": 49.0,
+  "fpm_lev": 34.8,
+  "fpm_da": 19.7
+ },
+ "booklet-29": {
+  "rank": 664,
+  "score": 3.363,
+  "shami_hits": 14.4,
+  "fpm_pal": 20.9,
+  "fpm_lev": 11.2,
+  "fpm_da": 225.8
+ },
+ "2666": {
+  "rank": 665,
+  "score": 3.3616,
+  "shami_hits": 47.9,
+  "fpm_pal": 8.6,
+  "fpm_lev": 49.1,
+  "fpm_da": 28.8
+ },
+ "5719": {
+  "rank": 666,
+  "score": 3.3552,
+  "shami_hits": 36.9,
+  "fpm_pal": 20.0,
+  "fpm_lev": 43.0,
+  "fpm_da": 12.8
+ },
+ "3266": {
+  "rank": 667,
+  "score": 3.3417,
+  "shami_hits": 39.9,
+  "fpm_pal": 43.0,
+  "fpm_lev": 49.6,
+  "fpm_da": 10.3
+ },
+ "6527": {
+  "rank": 668,
+  "score": 3.3413,
+  "shami_hits": 23.5,
+  "fpm_pal": 51.4,
+  "fpm_lev": 14.3,
+  "fpm_da": 6.9
+ },
+ "1037": {
+  "rank": 669,
+  "score": 3.3365,
+  "shami_hits": 23.2,
+  "fpm_pal": 14.1,
+  "fpm_lev": 16.0,
+  "fpm_da": 73.2
+ },
+ "5921": {
+  "rank": 670,
+  "score": 3.3361,
+  "shami_hits": 27.3,
+  "fpm_pal": 27.2,
+  "fpm_lev": 33.1,
+  "fpm_da": 44.1
+ },
+ "5134": {
+  "rank": 671,
+  "score": 3.331,
+  "shami_hits": 26.4,
+  "fpm_pal": 25.0,
+  "fpm_lev": 33.2,
+  "fpm_da": 86.6
+ },
+ "3876": {
+  "rank": 672,
+  "score": 3.3218,
+  "shami_hits": 19.2,
+  "fpm_pal": 32.1,
+  "fpm_lev": 17.0,
+  "fpm_da": 40.7
+ },
+ "7277": {
+  "rank": 673,
+  "score": 3.3162,
+  "shami_hits": 17.2,
+  "fpm_pal": 53.4,
+  "fpm_lev": 8.2,
+  "fpm_da": 34.2
+ },
+ "5564": {
+  "rank": 674,
+  "score": 3.3139,
+  "shami_hits": 33.3,
+  "fpm_pal": 25.3,
+  "fpm_lev": 12.8,
+  "fpm_da": 7.4
+ },
+ "3431": {
+  "rank": 675,
+  "score": 3.3129,
+  "shami_hits": 33.8,
+  "fpm_pal": 19.3,
+  "fpm_lev": 41.5,
+  "fpm_da": 19.2
+ },
+ "6020": {
+  "rank": 676,
+  "score": 3.3114,
+  "shami_hits": 28.9,
+  "fpm_pal": 16.2,
+  "fpm_lev": 38.6,
+  "fpm_da": 106.9
+ },
+ "6382": {
+  "rank": 677,
+  "score": 3.309,
+  "shami_hits": 19.0,
+  "fpm_pal": 48.3,
+  "fpm_lev": 13.9,
+  "fpm_da": 30.8
+ },
+ "booklet-27": {
+  "rank": 678,
+  "score": 3.3075,
+  "shami_hits": 29.5,
+  "fpm_pal": 18.3,
+  "fpm_lev": 36.4,
+  "fpm_da": 36.3
+ },
+ "5111": {
+  "rank": 679,
+  "score": 3.3042,
+  "shami_hits": 31.9,
+  "fpm_pal": 32.5,
+  "fpm_lev": 26.2,
+  "fpm_da": 2.7
+ },
+ "246": {
+  "rank": 680,
+  "score": 3.301,
+  "shami_hits": 54.8,
+  "fpm_pal": 14.7,
+  "fpm_lev": 79.4,
+  "fpm_da": 27.3
+ },
+ "8345": {
+  "rank": 681,
+  "score": 3.2991,
+  "shami_hits": 30.4,
+  "fpm_pal": 24.3,
+  "fpm_lev": 35.8,
+  "fpm_da": 15.4
+ },
+ "2204": {
+  "rank": 682,
+  "score": 3.298,
+  "shami_hits": 17.7,
+  "fpm_pal": 18.5,
+  "fpm_lev": 18.6,
+  "fpm_da": 128.6
+ },
+ "9048": {
+  "rank": 683,
+  "score": 3.2977,
+  "shami_hits": 31.0,
+  "fpm_pal": 21.3,
+  "fpm_lev": 29.8,
+  "fpm_da": 9.1
+ },
+ "5073": {
+  "rank": 684,
+  "score": 3.2938,
+  "shami_hits": 16.8,
+  "fpm_pal": 29.4,
+  "fpm_lev": 11.1,
+  "fpm_da": 44.0
+ },
+ "4963": {
+  "rank": 685,
+  "score": 3.2917,
+  "shami_hits": 19.8,
+  "fpm_pal": 9.0,
+  "fpm_lev": 21.9,
+  "fpm_da": 309.7
+ },
+ "8734": {
+  "rank": 686,
+  "score": 3.2907,
+  "shami_hits": 18.1,
+  "fpm_pal": 20.1,
+  "fpm_lev": 14.0,
+  "fpm_da": 60.1
+ },
+ "3164": {
+  "rank": 687,
+  "score": 3.2901,
+  "shami_hits": 46.6,
+  "fpm_pal": 16.4,
+  "fpm_lev": 65.4,
+  "fpm_da": 22.2
+ },
+ "9068": {
+  "rank": 688,
+  "score": 3.2836,
+  "shami_hits": 85.4,
+  "fpm_pal": 7.1,
+  "fpm_lev": 115.8,
+  "fpm_da": 9.1
+ },
+ "7555": {
+  "rank": 689,
+  "score": 3.2813,
+  "shami_hits": 52.6,
+  "fpm_pal": 40.0,
+  "fpm_lev": 71.8,
+  "fpm_da": 13.3
+ },
+ "8083": {
+  "rank": 690,
+  "score": 3.2808,
+  "shami_hits": 43.1,
+  "fpm_pal": 14.1,
+  "fpm_lev": 57.5,
+  "fpm_da": 18.7
+ },
+ "9076": {
+  "rank": 691,
+  "score": 3.2799,
+  "shami_hits": 17.7,
+  "fpm_pal": 25.9,
+  "fpm_lev": 11.4,
+  "fpm_da": 38.2
+ },
+ "5087": {
+  "rank": 692,
+  "score": 3.278,
+  "shami_hits": 21.9,
+  "fpm_pal": 21.9,
+  "fpm_lev": 26.5,
+  "fpm_da": 92.5
+ },
+ "5676": {
+  "rank": 693,
+  "score": 3.278,
+  "shami_hits": 21.9,
+  "fpm_pal": 21.9,
+  "fpm_lev": 26.5,
+  "fpm_da": 92.5
+ },
+ "4859": {
+  "rank": 694,
+  "score": 3.2695,
+  "shami_hits": 22.5,
+  "fpm_pal": 71.3,
+  "fpm_lev": 13.5,
+  "fpm_da": 10.9
+ },
+ "5757": {
+  "rank": 695,
+  "score": 3.2653,
+  "shami_hits": 26.4,
+  "fpm_pal": 22.3,
+  "fpm_lev": 34.8,
+  "fpm_da": 135.2
+ },
+ "1727": {
+  "rank": 696,
+  "score": 3.259,
+  "shami_hits": 18.7,
+  "fpm_pal": 29.1,
+  "fpm_lev": 12.4,
+  "fpm_da": 22.3
+ },
+ "8122": {
+  "rank": 697,
+  "score": 3.2587,
+  "shami_hits": 15.0,
+  "fpm_pal": 30.8,
+  "fpm_lev": 11.9,
+  "fpm_da": 75.6
+ },
+ "7912": {
+  "rank": 698,
+  "score": 3.2561,
+  "shami_hits": 28.3,
+  "fpm_pal": 19.2,
+  "fpm_lev": 34.1,
+  "fpm_da": 24.4
+ },
+ "corpus-18": {
+  "rank": 699,
+  "score": 3.2554,
+  "shami_hits": 22.6,
+  "fpm_pal": 90.3,
+  "fpm_lev": 8.9,
+  "fpm_da": 13.7
+ },
+ "4686": {
+  "rank": 700,
+  "score": 3.2527,
+  "shami_hits": 45.4,
+  "fpm_pal": 17.1,
+  "fpm_lev": 65.6,
+  "fpm_da": 40.0
+ },
+ "3802": {
+  "rank": 701,
+  "score": 3.2505,
+  "shami_hits": 31.6,
+  "fpm_pal": 74.1,
+  "fpm_lev": 7.0,
+  "fpm_da": 0.4
+ },
+ "9109": {
+  "rank": 702,
+  "score": 3.2477,
+  "shami_hits": 20.2,
+  "fpm_pal": 27.4,
+  "fpm_lev": 19.9,
+  "fpm_da": 28.7
+ },
+ "5929": {
+  "rank": 703,
+  "score": 3.2457,
+  "shami_hits": 19.4,
+  "fpm_pal": 51.1,
+  "fpm_lev": 15.0,
+  "fpm_da": 32.8
+ },
+ "7018": {
+  "rank": 704,
+  "score": 3.2306,
+  "shami_hits": 27.9,
+  "fpm_pal": 141.9,
+  "fpm_lev": 4.1,
+  "fpm_da": 28.9
+ },
+ "8565": {
+  "rank": 705,
+  "score": 3.2289,
+  "shami_hits": 27.2,
+  "fpm_pal": 48.9,
+  "fpm_lev": 7.6,
+  "fpm_da": 2.3
+ },
+ "6345": {
+  "rank": 706,
+  "score": 3.2282,
+  "shami_hits": 51.8,
+  "fpm_pal": 7.4,
+  "fpm_lev": 70.5,
+  "fpm_da": 30.2
+ },
+ "9598": {
+  "rank": 707,
+  "score": 3.2254,
+  "shami_hits": 45.4,
+  "fpm_pal": 18.6,
+  "fpm_lev": 63.7,
+  "fpm_da": 14.0
+ },
+ "8718": {
+  "rank": 708,
+  "score": 3.2154,
+  "shami_hits": 32.0,
+  "fpm_pal": 43.1,
+  "fpm_lev": 38.8,
+  "fpm_da": 55.5
+ },
+ "4835": {
+  "rank": 709,
+  "score": 3.212,
+  "shami_hits": 33.5,
+  "fpm_pal": 28.3,
+  "fpm_lev": 43.5,
+  "fpm_da": 15.6
+ },
+ "6685": {
+  "rank": 710,
+  "score": 3.202,
+  "shami_hits": 26.8,
+  "fpm_pal": 97.4,
+  "fpm_lev": 15.5,
+  "fpm_da": 83.7
+ },
+ "5444": {
+  "rank": 711,
+  "score": 3.2019,
+  "shami_hits": 23.8,
+  "fpm_pal": 28.0,
+  "fpm_lev": 23.9,
+  "fpm_da": 9.4
+ },
+ "8038": {
+  "rank": 712,
+  "score": 3.1995,
+  "shami_hits": 36.5,
+  "fpm_pal": 12.5,
+  "fpm_lev": 31.9,
+  "fpm_da": 8.1
+ },
+ "5914": {
+  "rank": 713,
+  "score": 3.1945,
+  "shami_hits": 54.3,
+  "fpm_pal": 29.6,
+  "fpm_lev": 78.3,
+  "fpm_da": 131.0
+ },
+ "8591": {
+  "rank": 714,
+  "score": 3.1883,
+  "shami_hits": 20.3,
+  "fpm_pal": 52.2,
+  "fpm_lev": 15.7,
+  "fpm_da": 14.4
+ },
+ "9059": {
+  "rank": 715,
+  "score": 3.1856,
+  "shami_hits": 13.7,
+  "fpm_pal": 44.0,
+  "fpm_lev": 5.6,
+  "fpm_da": 46.4
+ },
+ "5048": {
+  "rank": 716,
+  "score": 3.1799,
+  "shami_hits": 17.2,
+  "fpm_pal": 14.2,
+  "fpm_lev": 17.5,
+  "fpm_da": 88.7
+ },
+ "8709": {
+  "rank": 717,
+  "score": 3.1784,
+  "shami_hits": 33.9,
+  "fpm_pal": 38.4,
+  "fpm_lev": 42.5,
+  "fpm_da": 17.9
+ },
+ "8216": {
+  "rank": 718,
+  "score": 3.1769,
+  "shami_hits": 18.0,
+  "fpm_pal": 23.7,
+  "fpm_lev": 17.9,
+  "fpm_da": 35.1
+ },
+ "9506": {
+  "rank": 719,
+  "score": 3.1676,
+  "shami_hits": 22.1,
+  "fpm_pal": 13.9,
+  "fpm_lev": 26.6,
+  "fpm_da": 57.0
+ },
+ "7085": {
+  "rank": 720,
+  "score": 3.1603,
+  "shami_hits": 30.2,
+  "fpm_pal": 9.6,
+  "fpm_lev": 38.3,
+  "fpm_da": 43.6
+ },
+ "8463": {
+  "rank": 721,
+  "score": 3.1562,
+  "shami_hits": 13.8,
+  "fpm_pal": 37.5,
+  "fpm_lev": 10.0,
+  "fpm_da": 76.4
+ },
+ "corpus-28": {
+  "rank": 722,
+  "score": 3.1499,
+  "shami_hits": 19.9,
+  "fpm_pal": 65.8,
+  "fpm_lev": 11.7,
+  "fpm_da": 12.4
+ },
+ "6341": {
+  "rank": 723,
+  "score": 3.1456,
+  "shami_hits": 23.5,
+  "fpm_pal": 21.2,
+  "fpm_lev": 29.6,
+  "fpm_da": 43.0
+ },
+ "5609": {
+  "rank": 724,
+  "score": 3.1402,
+  "shami_hits": 41.9,
+  "fpm_pal": 6.9,
+  "fpm_lev": 60.6,
+  "fpm_da": 76.7
+ },
+ "6511": {
+  "rank": 725,
+  "score": 3.1368,
+  "shami_hits": 21.9,
+  "fpm_pal": 20.7,
+  "fpm_lev": 22.7,
+  "fpm_da": 14.3
+ },
+ "8516": {
+  "rank": 726,
+  "score": 3.1267,
+  "shami_hits": 13.3,
+  "fpm_pal": 29.4,
+  "fpm_lev": 7.4,
+  "fpm_da": 38.1
+ },
+ "9159": {
+  "rank": 727,
+  "score": 3.1248,
+  "shami_hits": 16.6,
+  "fpm_pal": 13.1,
+  "fpm_lev": 18.3,
+  "fpm_da": 98.2
+ },
+ "8598": {
+  "rank": 728,
+  "score": 3.1239,
+  "shami_hits": 16.8,
+  "fpm_pal": 25.5,
+  "fpm_lev": 17.4,
+  "fpm_da": 47.1
+ },
+ "6008": {
+  "rank": 729,
+  "score": 3.1102,
+  "shami_hits": 23.2,
+  "fpm_pal": 27.4,
+  "fpm_lev": 27.4,
+  "fpm_da": 19.3
+ },
+ "247": {
+  "rank": 730,
+  "score": 3.1054,
+  "shami_hits": 161.0,
+  "fpm_pal": 5.5,
+  "fpm_lev": 253.7,
+  "fpm_da": 34.8
+ },
+ "5671": {
+  "rank": 731,
+  "score": 3.1027,
+  "shami_hits": 25.8,
+  "fpm_pal": 27.5,
+  "fpm_lev": 8.9,
+  "fpm_da": 3.4
+ },
+ "7159": {
+  "rank": 732,
+  "score": 3.0986,
+  "shami_hits": 18.3,
+  "fpm_pal": 11.4,
+  "fpm_lev": 19.5,
+  "fpm_da": 64.3
+ },
+ "7268": {
+  "rank": 733,
+  "score": 3.0977,
+  "shami_hits": 15.5,
+  "fpm_pal": 24.6,
+  "fpm_lev": 12.6,
+  "fpm_da": 23.9
+ },
+ "6697": {
+  "rank": 734,
+  "score": 3.097,
+  "shami_hits": 19.6,
+  "fpm_pal": 29.3,
+  "fpm_lev": 21.0,
+  "fpm_da": 22.6
+ },
+ "7059": {
+  "rank": 735,
+  "score": 3.0946,
+  "shami_hits": 18.6,
+  "fpm_pal": 20.2,
+  "fpm_lev": 22.8,
+  "fpm_da": 91.9
+ },
+ "8566": {
+  "rank": 736,
+  "score": 3.0932,
+  "shami_hits": 15.2,
+  "fpm_pal": 30.3,
+  "fpm_lev": 12.8,
+  "fpm_da": 27.0
+ },
+ "1482": {
+  "rank": 737,
+  "score": 3.0904,
+  "shami_hits": 17.7,
+  "fpm_pal": 38.6,
+  "fpm_lev": 16.6,
+  "fpm_da": 45.7
+ },
+ "5041": {
+  "rank": 738,
+  "score": 3.0898,
+  "shami_hits": 21.2,
+  "fpm_pal": 26.6,
+  "fpm_lev": 19.3,
+  "fpm_da": 5.6
+ },
+ "2725": {
+  "rank": 739,
+  "score": 3.0819,
+  "shami_hits": 48.1,
+  "fpm_pal": 6.8,
+  "fpm_lev": 59.6,
+  "fpm_da": 10.1
+ },
+ "1358": {
+  "rank": 740,
+  "score": 3.0817,
+  "shami_hits": 27.1,
+  "fpm_pal": 8.6,
+  "fpm_lev": 33.5,
+  "fpm_da": 41.8
+ },
+ "corpus-09": {
+  "rank": 741,
+  "score": 3.0725,
+  "shami_hits": 12.9,
+  "fpm_pal": 41.1,
+  "fpm_lev": 9.2,
+  "fpm_da": 768.3
+ },
+ "2705": {
+  "rank": 742,
+  "score": 3.0725,
+  "shami_hits": 26.8,
+  "fpm_pal": 75.7,
+  "fpm_lev": 21.5,
+  "fpm_da": 40.1
+ },
+ "booklet-07": {
+  "rank": 743,
+  "score": 3.0719,
+  "shami_hits": 13.9,
+  "fpm_pal": 26.2,
+  "fpm_lev": 12.1,
+  "fpm_da": 43.7
+ },
+ "3285": {
+  "rank": 744,
+  "score": 3.0637,
+  "shami_hits": 13.3,
+  "fpm_pal": 29.4,
+  "fpm_lev": 10.6,
+  "fpm_da": 43.5
+ },
+ "5674": {
+  "rank": 745,
+  "score": 3.0578,
+  "shami_hits": 13.0,
+  "fpm_pal": 19.1,
+  "fpm_lev": 11.8,
+  "fpm_da": 63.1
+ },
+ "2756": {
+  "rank": 746,
+  "score": 3.0572,
+  "shami_hits": 16.7,
+  "fpm_pal": 20.0,
+  "fpm_lev": 17.9,
+  "fpm_da": 33.5
+ },
+ "8929": {
+  "rank": 747,
+  "score": 3.0571,
+  "shami_hits": 13.3,
+  "fpm_pal": 32.9,
+  "fpm_lev": 9.6,
+  "fpm_da": 35.9
+ },
+ "9342": {
+  "rank": 748,
+  "score": 3.0503,
+  "shami_hits": 24.8,
+  "fpm_pal": 25.8,
+  "fpm_lev": 20.4,
+  "fpm_da": 1.6
+ },
+ "5834": {
+  "rank": 749,
+  "score": 3.05,
+  "shami_hits": 23.5,
+  "fpm_pal": 14.8,
+  "fpm_lev": 18.6,
+  "fpm_da": 8.4
+ },
+ "3918": {
+  "rank": 750,
+  "score": 3.0484,
+  "shami_hits": 18.5,
+  "fpm_pal": 46.0,
+  "fpm_lev": 7.2,
+  "fpm_da": 2.9
+ },
+ "corpus-25": {
+  "rank": 751,
+  "score": 3.0415,
+  "shami_hits": 24.5,
+  "fpm_pal": 20.0,
+  "fpm_lev": 25.9,
+  "fpm_da": 4.8
+ },
+ "7946": {
+  "rank": 752,
+  "score": 3.0315,
+  "shami_hits": 18.2,
+  "fpm_pal": 19.3,
+  "fpm_lev": 9.5,
+  "fpm_da": 11.6
+ },
+ "6021": {
+  "rank": 753,
+  "score": 3.0305,
+  "shami_hits": 32.3,
+  "fpm_pal": 11.0,
+  "fpm_lev": 42.7,
+  "fpm_da": 14.4
+ },
+ "3488": {
+  "rank": 754,
+  "score": 3.025,
+  "shami_hits": 71.0,
+  "fpm_pal": 6.0,
+  "fpm_lev": 107.5,
+  "fpm_da": 21.3
+ },
+ "2810": {
+  "rank": 755,
+  "score": 3.0187,
+  "shami_hits": 34.2,
+  "fpm_pal": 7.1,
+  "fpm_lev": 46.5,
+  "fpm_da": 31.5
+ },
+ "3065": {
+  "rank": 756,
+  "score": 3.0128,
+  "shami_hits": 19.2,
+  "fpm_pal": 62.1,
+  "fpm_lev": 11.4,
+  "fpm_da": 4.4
+ },
+ "3708": {
+  "rank": 757,
+  "score": 3.0111,
+  "shami_hits": 13.1,
+  "fpm_pal": 24.6,
+  "fpm_lev": 4.7,
+  "fpm_da": 27.0
+ },
+ "8824": {
+  "rank": 758,
+  "score": 3.0086,
+  "shami_hits": 24.2,
+  "fpm_pal": 27.2,
+  "fpm_lev": 30.1,
+  "fpm_da": 20.5
+ },
+ "6049": {
+  "rank": 759,
+  "score": 3.0082,
+  "shami_hits": 9.9,
+  "fpm_pal": 25.0,
+  "fpm_lev": 5.4,
+  "fpm_da": 77.4
+ },
+ "9344": {
+  "rank": 760,
+  "score": 3.0055,
+  "shami_hits": 23.5,
+  "fpm_pal": 13.6,
+  "fpm_lev": 15.1,
+  "fpm_da": 7.8
+ },
+ "4349": {
+  "rank": 761,
+  "score": 3.0004,
+  "shami_hits": 17.8,
+  "fpm_pal": 13.6,
+  "fpm_lev": 20.0,
+  "fpm_da": 32.9
+ },
+ "9008": {
+  "rank": 762,
+  "score": 2.9999,
+  "shami_hits": 29.5,
+  "fpm_pal": 12.9,
+  "fpm_lev": 42.4,
+  "fpm_da": 67.2
+ },
+ "2934": {
+  "rank": 763,
+  "score": 2.9999,
+  "shami_hits": 34.0,
+  "fpm_pal": 15.9,
+  "fpm_lev": 48.9,
+  "fpm_da": 38.5
+ },
+ "6102": {
+  "rank": 764,
+  "score": 2.9988,
+  "shami_hits": 12.6,
+  "fpm_pal": 18.2,
+  "fpm_lev": 8.9,
+  "fpm_da": 37.4
+ },
+ "5379": {
+  "rank": 765,
+  "score": 2.9974,
+  "shami_hits": 18.5,
+  "fpm_pal": 7.3,
+  "fpm_lev": 24.0,
+  "fpm_da": 161.9
+ },
+ "6247": {
+  "rank": 766,
+  "score": 2.9968,
+  "shami_hits": 21.1,
+  "fpm_pal": 7.2,
+  "fpm_lev": 29.1,
+  "fpm_da": 176.6
+ },
+ "78": {
+  "rank": 767,
+  "score": 2.988,
+  "shami_hits": 16.4,
+  "fpm_pal": 27.2,
+  "fpm_lev": 17.7,
+  "fpm_da": 51.8
+ },
+ "4240": {
+  "rank": 768,
+  "score": 2.9867,
+  "shami_hits": 17.7,
+  "fpm_pal": 37.2,
+  "fpm_lev": 15.0,
+  "fpm_da": 6.0
+ },
+ "5778": {
+  "rank": 769,
+  "score": 2.9832,
+  "shami_hits": 13.6,
+  "fpm_pal": 19.3,
+  "fpm_lev": 13.5,
+  "fpm_da": 42.6
+ },
+ "8928": {
+  "rank": 770,
+  "score": 2.9826,
+  "shami_hits": 18.1,
+  "fpm_pal": 24.6,
+  "fpm_lev": 15.3,
+  "fpm_da": 5.3
+ },
+ "2809": {
+  "rank": 771,
+  "score": 2.9799,
+  "shami_hits": 18.0,
+  "fpm_pal": 55.9,
+  "fpm_lev": 13.0,
+  "fpm_da": 107.6
+ },
+ "5928": {
+  "rank": 772,
+  "score": 2.9751,
+  "shami_hits": 43.3,
+  "fpm_pal": 14.1,
+  "fpm_lev": 64.1,
+  "fpm_da": 24.1
+ },
+ "corpus-24": {
+  "rank": 773,
+  "score": 2.9751,
+  "shami_hits": 31.6,
+  "fpm_pal": 18.2,
+  "fpm_lev": 43.6,
+  "fpm_da": 13.2
+ },
+ "7158": {
+  "rank": 774,
+  "score": 2.9713,
+  "shami_hits": 87.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 111.7,
+  "fpm_da": 198.2
+ },
+ "4910": {
+  "rank": 775,
+  "score": 2.97,
+  "shami_hits": 39.7,
+  "fpm_pal": 2.9,
+  "fpm_lev": 45.5,
+  "fpm_da": 45.0
+ },
+ "6251": {
+  "rank": 776,
+  "score": 2.9623,
+  "shami_hits": 27.7,
+  "fpm_pal": 6.9,
+  "fpm_lev": 29.3,
+  "fpm_da": 18.3
+ },
+ "4514": {
+  "rank": 777,
+  "score": 2.9605,
+  "shami_hits": 24.1,
+  "fpm_pal": 22.6,
+  "fpm_lev": 26.7,
+  "fpm_da": 2.7
+ },
+ "4552": {
+  "rank": 778,
+  "score": 2.9573,
+  "shami_hits": 19.8,
+  "fpm_pal": 9.6,
+  "fpm_lev": 12.1,
+  "fpm_da": 23.0
+ },
+ "corpus-29": {
+  "rank": 779,
+  "score": 2.9548,
+  "shami_hits": 16.6,
+  "fpm_pal": 31.3,
+  "fpm_lev": 9.9,
+  "fpm_da": 3.4
+ },
+ "booklet-44": {
+  "rank": 780,
+  "score": 2.951,
+  "shami_hits": 21.9,
+  "fpm_pal": 24.7,
+  "fpm_lev": 26.1,
+  "fpm_da": 9.6
+ },
+ "5758": {
+  "rank": 781,
+  "score": 2.9499,
+  "shami_hits": 16.9,
+  "fpm_pal": 37.2,
+  "fpm_lev": 8.3,
+  "fpm_da": 2.4
+ },
+ "2346": {
+  "rank": 782,
+  "score": 2.9496,
+  "shami_hits": 28.0,
+  "fpm_pal": 54.8,
+  "fpm_lev": 29.3,
+  "fpm_da": 25.0
+ },
+ "406": {
+  "rank": 783,
+  "score": 2.9481,
+  "shami_hits": 28.8,
+  "fpm_pal": 10.4,
+  "fpm_lev": 23.7,
+  "fpm_da": 4.4
+ },
+ "5380": {
+  "rank": 784,
+  "score": 2.9448,
+  "shami_hits": 27.4,
+  "fpm_pal": 84.3,
+  "fpm_lev": 20.1,
+  "fpm_da": 13.7
+ },
+ "8983": {
+  "rank": 785,
+  "score": 2.9441,
+  "shami_hits": 76.4,
+  "fpm_pal": 33.9,
+  "fpm_lev": 112.3,
+  "fpm_da": 8.7
+ },
+ "8084": {
+  "rank": 786,
+  "score": 2.9415,
+  "shami_hits": 20.0,
+  "fpm_pal": 10.9,
+  "fpm_lev": 16.9,
+  "fpm_da": 13.7
+ },
+ "5893": {
+  "rank": 787,
+  "score": 2.93,
+  "shami_hits": 20.1,
+  "fpm_pal": 70.8,
+  "fpm_lev": 12.1,
+  "fpm_da": 15.6
+ },
+ "410": {
+  "rank": 788,
+  "score": 2.9104,
+  "shami_hits": 34.0,
+  "fpm_pal": 5.5,
+  "fpm_lev": 39.7,
+  "fpm_da": 12.8
+ },
+ "9546": {
+  "rank": 789,
+  "score": 2.9077,
+  "shami_hits": 12.8,
+  "fpm_pal": 19.6,
+  "fpm_lev": 11.6,
+  "fpm_da": 24.0
+ },
+ "2715": {
+  "rank": 790,
+  "score": 2.9064,
+  "shami_hits": 19.5,
+  "fpm_pal": 10.8,
+  "fpm_lev": 25.0,
+  "fpm_da": 36.3
+ },
+ "5016": {
+  "rank": 791,
+  "score": 2.9041,
+  "shami_hits": 29.1,
+  "fpm_pal": 19.3,
+  "fpm_lev": 35.8,
+  "fpm_da": 1.5
+ },
+ "5651": {
+  "rank": 792,
+  "score": 2.9012,
+  "shami_hits": 12.0,
+  "fpm_pal": 30.0,
+  "fpm_lev": 8.4,
+  "fpm_da": 19.9
+ },
+ "9665": {
+  "rank": 793,
+  "score": 2.9007,
+  "shami_hits": 22.7,
+  "fpm_pal": 55.0,
+  "fpm_lev": 20.8,
+  "fpm_da": 31.0
+ },
+ "9080": {
+  "rank": 794,
+  "score": 2.8987,
+  "shami_hits": 27.2,
+  "fpm_pal": 9.0,
+  "fpm_lev": 36.1,
+  "fpm_da": 16.1
+ },
+ "4993": {
+  "rank": 795,
+  "score": 2.8962,
+  "shami_hits": 11.9,
+  "fpm_pal": 20.3,
+  "fpm_lev": 3.5,
+  "fpm_da": 28.6
+ },
+ "7239": {
+  "rank": 796,
+  "score": 2.8923,
+  "shami_hits": 39.3,
+  "fpm_pal": 17.3,
+  "fpm_lev": 57.8,
+  "fpm_da": 112.7
+ },
+ "6158": {
+  "rank": 797,
+  "score": 2.8902,
+  "shami_hits": 20.8,
+  "fpm_pal": 11.5,
+  "fpm_lev": 23.3,
+  "fpm_da": 10.9
+ },
+ "9348": {
+  "rank": 798,
+  "score": 2.8873,
+  "shami_hits": 31.0,
+  "fpm_pal": 8.6,
+  "fpm_lev": 45.1,
+  "fpm_da": 35.4
+ },
+ "839": {
+  "rank": 799,
+  "score": 2.8853,
+  "shami_hits": 20.8,
+  "fpm_pal": 44.9,
+  "fpm_lev": 3.1,
+  "fpm_da": 1.0
+ },
+ "5166": {
+  "rank": 800,
+  "score": 2.8806,
+  "shami_hits": 25.2,
+  "fpm_pal": 31.7,
+  "fpm_lev": 27.7,
+  "fpm_da": 0.4
+ },
+ "7076": {
+  "rank": 801,
+  "score": 2.8688,
+  "shami_hits": 15.8,
+  "fpm_pal": 19.7,
+  "fpm_lev": 17.8,
+  "fpm_da": 19.0
+ },
+ "833": {
+  "rank": 802,
+  "score": 2.8682,
+  "shami_hits": 49.8,
+  "fpm_pal": 15.8,
+  "fpm_lev": 70.1,
+  "fpm_da": 0.2
+ },
+ "corpus-19": {
+  "rank": 803,
+  "score": 2.8663,
+  "shami_hits": 13.6,
+  "fpm_pal": 21.2,
+  "fpm_lev": 4.0,
+  "fpm_da": 13.7
+ },
+ "3332": {
+  "rank": 804,
+  "score": 2.8486,
+  "shami_hits": 18.2,
+  "fpm_pal": 46.1,
+  "fpm_lev": 16.1,
+  "fpm_da": 52.6
+ },
+ "5910": {
+  "rank": 805,
+  "score": 2.8427,
+  "shami_hits": 13.1,
+  "fpm_pal": 6.8,
+  "fpm_lev": 5.9,
+  "fpm_da": 101.2
+ },
+ "8152": {
+  "rank": 806,
+  "score": 2.836,
+  "shami_hits": 17.8,
+  "fpm_pal": 6.8,
+  "fpm_lev": 11.9,
+  "fpm_da": 29.1
+ },
+ "corpus-27": {
+  "rank": 807,
+  "score": 2.836,
+  "shami_hits": 12.0,
+  "fpm_pal": 44.7,
+  "fpm_lev": 2.5,
+  "fpm_da": 10.8
+ },
+ "6886": {
+  "rank": 808,
+  "score": 2.835,
+  "shami_hits": 21.6,
+  "fpm_pal": 5.1,
+  "fpm_lev": 27.1,
+  "fpm_da": 49.4
+ },
+ "4470": {
+  "rank": 809,
+  "score": 2.8324,
+  "shami_hits": 29.9,
+  "fpm_pal": 170.9,
+  "fpm_lev": 0.0,
+  "fpm_da": 172.6
+ },
+ "6235": {
+  "rank": 810,
+  "score": 2.831,
+  "shami_hits": 22.1,
+  "fpm_pal": 73.4,
+  "fpm_lev": 14.8,
+  "fpm_da": 15.2
+ },
+ "6749": {
+  "rank": 811,
+  "score": 2.8295,
+  "shami_hits": 14.3,
+  "fpm_pal": 14.2,
+  "fpm_lev": 16.8,
+  "fpm_da": 35.6
+ },
+ "5809": {
+  "rank": 812,
+  "score": 2.8234,
+  "shami_hits": 31.8,
+  "fpm_pal": 6.8,
+  "fpm_lev": 26.3,
+  "fpm_da": 3.5
+ },
+ "2811": {
+  "rank": 813,
+  "score": 2.8219,
+  "shami_hits": 48.7,
+  "fpm_pal": 7.2,
+  "fpm_lev": 74.6,
+  "fpm_da": 34.3
+ },
+ "8304": {
+  "rank": 814,
+  "score": 2.8131,
+  "shami_hits": 11.6,
+  "fpm_pal": 34.3,
+  "fpm_lev": 8.5,
+  "fpm_da": 47.3
+ },
+ "8716": {
+  "rank": 815,
+  "score": 2.8119,
+  "shami_hits": 10.3,
+  "fpm_pal": 26.9,
+  "fpm_lev": 6.6,
+  "fpm_da": 21.5
+ },
+ "6230": {
+  "rank": 816,
+  "score": 2.8067,
+  "shami_hits": 39.7,
+  "fpm_pal": 7.1,
+  "fpm_lev": 59.3,
+  "fpm_da": 21.1
+ },
+ "6625": {
+  "rank": 817,
+  "score": 2.8063,
+  "shami_hits": 17.6,
+  "fpm_pal": 57.8,
+  "fpm_lev": 12.0,
+  "fpm_da": 34.7
+ },
+ "booklet-16": {
+  "rank": 818,
+  "score": 2.7981,
+  "shami_hits": 13.6,
+  "fpm_pal": 26.8,
+  "fpm_lev": 8.4,
+  "fpm_da": 3.5
+ },
+ "6159": {
+  "rank": 819,
+  "score": 2.7968,
+  "shami_hits": 34.6,
+  "fpm_pal": 7.1,
+  "fpm_lev": 45.7,
+  "fpm_da": 4.8
+ },
+ "5852": {
+  "rank": 820,
+  "score": 2.7966,
+  "shami_hits": 10.8,
+  "fpm_pal": 21.6,
+  "fpm_lev": 9.3,
+  "fpm_da": 24.3
+ },
+ "3779": {
+  "rank": 821,
+  "score": 2.7892,
+  "shami_hits": 24.1,
+  "fpm_pal": 7.5,
+  "fpm_lev": 10.7,
+  "fpm_da": 8.6
+ },
+ "4737": {
+  "rank": 822,
+  "score": 2.7892,
+  "shami_hits": 60.1,
+  "fpm_pal": 5.5,
+  "fpm_lev": 79.4,
+  "fpm_da": 0.7
+ },
+ "6496": {
+  "rank": 823,
+  "score": 2.781,
+  "shami_hits": 29.1,
+  "fpm_pal": 8.4,
+  "fpm_lev": 31.8,
+  "fpm_da": 2.4
+ },
+ "8721": {
+  "rank": 824,
+  "score": 2.7734,
+  "shami_hits": 14.1,
+  "fpm_pal": 31.6,
+  "fpm_lev": 11.6,
+  "fpm_da": 4.7
+ },
+ "5153": {
+  "rank": 825,
+  "score": 2.7727,
+  "shami_hits": 19.9,
+  "fpm_pal": 5.7,
+  "fpm_lev": 20.7,
+  "fpm_da": 20.9
+ },
+ "5591": {
+  "rank": 826,
+  "score": 2.7677,
+  "shami_hits": 14.6,
+  "fpm_pal": 23.9,
+  "fpm_lev": 15.4,
+  "fpm_da": 11.6
+ },
+ "2487": {
+  "rank": 827,
+  "score": 2.767,
+  "shami_hits": 10.5,
+  "fpm_pal": 15.4,
+  "fpm_lev": 8.6,
+  "fpm_da": 23.0
+ },
+ "4694": {
+  "rank": 828,
+  "score": 2.7666,
+  "shami_hits": 11.0,
+  "fpm_pal": 25.4,
+  "fpm_lev": 8.5,
+  "fpm_da": 15.5
+ },
+ "2769": {
+  "rank": 829,
+  "score": 2.7637,
+  "shami_hits": 23.4,
+  "fpm_pal": 92.6,
+  "fpm_lev": 11.4,
+  "fpm_da": 7.4
+ },
+ "3293": {
+  "rank": 830,
+  "score": 2.7593,
+  "shami_hits": 17.4,
+  "fpm_pal": 20.7,
+  "fpm_lev": 10.3,
+  "fpm_da": 0.9
+ },
+ "8702": {
+  "rank": 831,
+  "score": 2.7592,
+  "shami_hits": 16.7,
+  "fpm_pal": 42.8,
+  "fpm_lev": 3.5,
+  "fpm_da": 0.5
+ },
+ "5724": {
+  "rank": 832,
+  "score": 2.749,
+  "shami_hits": 22.1,
+  "fpm_pal": 14.5,
+  "fpm_lev": 31.2,
+  "fpm_da": 185.2
+ },
+ "5922": {
+  "rank": 833,
+  "score": 2.7431,
+  "shami_hits": 13.7,
+  "fpm_pal": 12.0,
+  "fpm_lev": 16.2,
+  "fpm_da": 25.2
+ },
+ "6314": {
+  "rank": 834,
+  "score": 2.7383,
+  "shami_hits": 15.2,
+  "fpm_pal": 75.1,
+  "fpm_lev": 3.2,
+  "fpm_da": 73.5
+ },
+ "8854": {
+  "rank": 835,
+  "score": 2.7367,
+  "shami_hits": 31.0,
+  "fpm_pal": 7.8,
+  "fpm_lev": 46.3,
+  "fpm_da": 40.2
+ },
+ "9102": {
+  "rank": 836,
+  "score": 2.7355,
+  "shami_hits": 19.1,
+  "fpm_pal": 19.6,
+  "fpm_lev": 15.4,
+  "fpm_da": 0.3
+ },
+ "8278": {
+  "rank": 837,
+  "score": 2.7305,
+  "shami_hits": 19.9,
+  "fpm_pal": 6.8,
+  "fpm_lev": 24.2,
+  "fpm_da": 15.7
+ },
+ "5888": {
+  "rank": 838,
+  "score": 2.7293,
+  "shami_hits": 71.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 90.0,
+  "fpm_da": 69.5
+ },
+ "4120": {
+  "rank": 839,
+  "score": 2.7223,
+  "shami_hits": 21.6,
+  "fpm_pal": 26.1,
+  "fpm_lev": 25.6,
+  "fpm_da": 1.5
+ },
+ "7668": {
+  "rank": 840,
+  "score": 2.7214,
+  "shami_hits": 19.4,
+  "fpm_pal": 18.2,
+  "fpm_lev": 24.2,
+  "fpm_da": 5.9
+ },
+ "booklet-43": {
+  "rank": 841,
+  "score": 2.7167,
+  "shami_hits": 11.5,
+  "fpm_pal": 39.5,
+  "fpm_lev": 6.7,
+  "fpm_da": 15.6
+ },
+ "corpus-23": {
+  "rank": 842,
+  "score": 2.7162,
+  "shami_hits": 25.3,
+  "fpm_pal": 137.5,
+  "fpm_lev": 2.0,
+  "fpm_da": 22.2
+ },
+ "5904": {
+  "rank": 843,
+  "score": 2.7157,
+  "shami_hits": 12.6,
+  "fpm_pal": 12.9,
+  "fpm_lev": 14.9,
+  "fpm_da": 33.0
+ },
+ "3839": {
+  "rank": 844,
+  "score": 2.7071,
+  "shami_hits": 24.9,
+  "fpm_pal": 6.1,
+  "fpm_lev": 24.3,
+  "fpm_da": 4.8
+ },
+ "7816": {
+  "rank": 845,
+  "score": 2.7043,
+  "shami_hits": 30.1,
+  "fpm_pal": 7.1,
+  "fpm_lev": 45.1,
+  "fpm_da": 46.4
+ },
+ "4328": {
+  "rank": 846,
+  "score": 2.6983,
+  "shami_hits": 47.6,
+  "fpm_pal": 49.2,
+  "fpm_lev": 62.2,
+  "fpm_da": 0.9
+ },
+ "5475": {
+  "rank": 847,
+  "score": 2.6935,
+  "shami_hits": 11.8,
+  "fpm_pal": 20.7,
+  "fpm_lev": 7.2,
+  "fpm_da": 4.4
+ },
+ "3290": {
+  "rank": 848,
+  "score": 2.6918,
+  "shami_hits": 12.5,
+  "fpm_pal": 31.2,
+  "fpm_lev": 8.2,
+  "fpm_da": 2.5
+ },
+ "9069": {
+  "rank": 849,
+  "score": 2.6903,
+  "shami_hits": 8.1,
+  "fpm_pal": 15.8,
+  "fpm_lev": 4.3,
+  "fpm_da": 31.1
+ },
+ "5040": {
+  "rank": 850,
+  "score": 2.6851,
+  "shami_hits": 7.6,
+  "fpm_pal": 6.7,
+  "fpm_lev": 5.0,
+  "fpm_da": 148.1
+ },
+ "booklet-17": {
+  "rank": 851,
+  "score": 2.6838,
+  "shami_hits": 16.5,
+  "fpm_pal": 14.6,
+  "fpm_lev": 20.2,
+  "fpm_da": 7.8
+ },
+ "3033": {
+  "rank": 852,
+  "score": 2.6763,
+  "shami_hits": 15.9,
+  "fpm_pal": 42.8,
+  "fpm_lev": 13.4,
+  "fpm_da": 26.7
+ },
+ "8806": {
+  "rank": 853,
+  "score": 2.6756,
+  "shami_hits": 14.5,
+  "fpm_pal": 20.8,
+  "fpm_lev": 16.4,
+  "fpm_da": 11.4
+ },
+ "6333": {
+  "rank": 854,
+  "score": 2.6705,
+  "shami_hits": 19.7,
+  "fpm_pal": 8.6,
+  "fpm_lev": 26.6,
+  "fpm_da": 15.6
+ },
+ "booklet-14": {
+  "rank": 855,
+  "score": 2.666,
+  "shami_hits": 16.7,
+  "fpm_pal": 68.2,
+  "fpm_lev": 7.7,
+  "fpm_da": 16.8
+ },
+ "7885": {
+  "rank": 856,
+  "score": 2.6602,
+  "shami_hits": 15.0,
+  "fpm_pal": 7.3,
+  "fpm_lev": 14.3,
+  "fpm_da": 13.0
+ },
+ "8987": {
+  "rank": 857,
+  "score": 2.658,
+  "shami_hits": 21.7,
+  "fpm_pal": 8.2,
+  "fpm_lev": 14.4,
+  "fpm_da": 2.4
+ },
+ "5718": {
+  "rank": 858,
+  "score": 2.6567,
+  "shami_hits": 11.4,
+  "fpm_pal": 6.5,
+  "fpm_lev": 14.8,
+  "fpm_da": 122.3
+ },
+ "8173": {
+  "rank": 859,
+  "score": 2.6536,
+  "shami_hits": 33.1,
+  "fpm_pal": 2.7,
+  "fpm_lev": 34.5,
+  "fpm_da": 8.2
+ },
+ "7932": {
+  "rank": 860,
+  "score": 2.6499,
+  "shami_hits": 11.6,
+  "fpm_pal": 6.8,
+  "fpm_lev": 10.3,
+  "fpm_da": 31.6
+ },
+ "291": {
+  "rank": 861,
+  "score": 2.6485,
+  "shami_hits": 18.9,
+  "fpm_pal": 82.7,
+  "fpm_lev": 6.8,
+  "fpm_da": 3.3
+ },
+ "9094": {
+  "rank": 862,
+  "score": 2.6451,
+  "shami_hits": 15.2,
+  "fpm_pal": 13.2,
+  "fpm_lev": 20.1,
+  "fpm_da": 58.6
+ },
+ "booklet-49": {
+  "rank": 863,
+  "score": 2.6443,
+  "shami_hits": 53.8,
+  "fpm_pal": 14.5,
+  "fpm_lev": 81.7,
+  "fpm_da": 18.2
+ },
+ "booklet-18": {
+  "rank": 864,
+  "score": 2.6435,
+  "shami_hits": 12.5,
+  "fpm_pal": 5.7,
+  "fpm_lev": 7.3,
+  "fpm_da": 36.3
+ },
+ "6151": {
+  "rank": 865,
+  "score": 2.6428,
+  "shami_hits": 13.6,
+  "fpm_pal": 11.9,
+  "fpm_lev": 17.6,
+  "fpm_da": 39.9
+ },
+ "4995": {
+  "rank": 866,
+  "score": 2.6354,
+  "shami_hits": 53.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 72.4,
+  "fpm_da": 127.6
+ },
+ "7529": {
+  "rank": 867,
+  "score": 2.6284,
+  "shami_hits": 16.7,
+  "fpm_pal": 13.9,
+  "fpm_lev": 10.5,
+  "fpm_da": 1.0
+ },
+ "6149": {
+  "rank": 868,
+  "score": 2.6265,
+  "shami_hits": 14.0,
+  "fpm_pal": 13.5,
+  "fpm_lev": 15.0,
+  "fpm_da": 5.3
+ },
+ "booklet-26": {
+  "rank": 869,
+  "score": 2.623,
+  "shami_hits": 6.6,
+  "fpm_pal": 12.5,
+  "fpm_lev": 5.4,
+  "fpm_da": 87.1
+ },
+ "8841": {
+  "rank": 870,
+  "score": 2.6205,
+  "shami_hits": 8.8,
+  "fpm_pal": 26.8,
+  "fpm_lev": 4.2,
+  "fpm_da": 10.7
+ },
+ "3610": {
+  "rank": 871,
+  "score": 2.6158,
+  "shami_hits": 11.8,
+  "fpm_pal": 25.7,
+  "fpm_lev": 11.6,
+  "fpm_da": 85.2
+ },
+ "5909": {
+  "rank": 872,
+  "score": 2.6099,
+  "shami_hits": 9.1,
+  "fpm_pal": 13.6,
+  "fpm_lev": 8.9,
+  "fpm_da": 25.4
+ },
+ "8851": {
+  "rank": 873,
+  "score": 2.6076,
+  "shami_hits": 22.1,
+  "fpm_pal": 7.1,
+  "fpm_lev": 31.3,
+  "fpm_da": 15.6
+ },
+ "9653": {
+  "rank": 874,
+  "score": 2.6045,
+  "shami_hits": 16.0,
+  "fpm_pal": 24.3,
+  "fpm_lev": 2.4,
+  "fpm_da": 1.2
+ },
+ "5879": {
+  "rank": 875,
+  "score": 2.5991,
+  "shami_hits": 8.2,
+  "fpm_pal": 20.3,
+  "fpm_lev": 2.0,
+  "fpm_da": 16.6
+ },
+ "2933": {
+  "rank": 876,
+  "score": 2.5946,
+  "shami_hits": 11.9,
+  "fpm_pal": 13.3,
+  "fpm_lev": 12.8,
+  "fpm_da": 9.1
+ },
+ "5081": {
+  "rank": 877,
+  "score": 2.585,
+  "shami_hits": 16.3,
+  "fpm_pal": 8.6,
+  "fpm_lev": 9.6,
+  "fpm_da": 3.7
+ },
+ "3840": {
+  "rank": 878,
+  "score": 2.5823,
+  "shami_hits": 12.1,
+  "fpm_pal": 41.4,
+  "fpm_lev": 5.7,
+  "fpm_da": 1.3
+ },
+ "7276": {
+  "rank": 879,
+  "score": 2.5658,
+  "shami_hits": 13.1,
+  "fpm_pal": 42.8,
+  "fpm_lev": 9.0,
+  "fpm_da": 23.3
+ },
+ "3026": {
+  "rank": 880,
+  "score": 2.5654,
+  "shami_hits": 14.9,
+  "fpm_pal": 14.2,
+  "fpm_lev": 11.9,
+  "fpm_da": 0.9
+ },
+ "7122": {
+  "rank": 881,
+  "score": 2.562,
+  "shami_hits": 9.9,
+  "fpm_pal": 24.4,
+  "fpm_lev": 5.4,
+  "fpm_da": 3.1
+ },
+ "5860": {
+  "rank": 882,
+  "score": 2.561,
+  "shami_hits": 12.3,
+  "fpm_pal": 19.9,
+  "fpm_lev": 14.1,
+  "fpm_da": 83.5
+ },
+ "8595": {
+  "rank": 883,
+  "score": 2.5509,
+  "shami_hits": 6.9,
+  "fpm_pal": 12.1,
+  "fpm_lev": 5.9,
+  "fpm_da": 48.4
+ },
+ "7799": {
+  "rank": 884,
+  "score": 2.5479,
+  "shami_hits": 37.3,
+  "fpm_pal": 4.2,
+  "fpm_lev": 56.4,
+  "fpm_da": 13.2
+ },
+ "4847": {
+  "rank": 885,
+  "score": 2.5372,
+  "shami_hits": 7.2,
+  "fpm_pal": 14.3,
+  "fpm_lev": 3.8,
+  "fpm_da": 19.4
+ },
+ "9065": {
+  "rank": 886,
+  "score": 2.5334,
+  "shami_hits": 11.3,
+  "fpm_pal": 28.3,
+  "fpm_lev": 9.3,
+  "fpm_da": 5.0
+ },
+ "5861": {
+  "rank": 887,
+  "score": 2.5296,
+  "shami_hits": 14.4,
+  "fpm_pal": 11.4,
+  "fpm_lev": 18.2,
+  "fpm_da": 8.6
+ },
+ "7464": {
+  "rank": 888,
+  "score": 2.5267,
+  "shami_hits": 14.7,
+  "fpm_pal": 20.5,
+  "fpm_lev": 15.8,
+  "fpm_da": 1.1
+ },
+ "9589": {
+  "rank": 889,
+  "score": 2.5226,
+  "shami_hits": 17.5,
+  "fpm_pal": 77.2,
+  "fpm_lev": 6.3,
+  "fpm_da": 5.5
+ },
+ "9217": {
+  "rank": 890,
+  "score": 2.5223,
+  "shami_hits": 70.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 56.0,
+  "fpm_da": 11.5
+ },
+ "corpus-20": {
+  "rank": 891,
+  "score": 2.5161,
+  "shami_hits": 11.9,
+  "fpm_pal": 56.2,
+  "fpm_lev": 3.3,
+  "fpm_da": 33.2
+ },
+ "5783": {
+  "rank": 892,
+  "score": 2.5106,
+  "shami_hits": 9.1,
+  "fpm_pal": 6.8,
+  "fpm_lev": 10.7,
+  "fpm_da": 50.7
+ },
+ "8810": {
+  "rank": 893,
+  "score": 2.5093,
+  "shami_hits": 120.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 111.0,
+  "fpm_da": 1.3
+ },
+ "4977": {
+  "rank": 894,
+  "score": 2.5066,
+  "shami_hits": 7.8,
+  "fpm_pal": 12.9,
+  "fpm_lev": 7.0,
+  "fpm_da": 20.6
+ },
+ "857": {
+  "rank": 895,
+  "score": 2.5026,
+  "shami_hits": 7.5,
+  "fpm_pal": 8.6,
+  "fpm_lev": 4.8,
+  "fpm_da": 29.5
+ },
+ "3040": {
+  "rank": 896,
+  "score": 2.5006,
+  "shami_hits": 10.5,
+  "fpm_pal": 13.6,
+  "fpm_lev": 9.2,
+  "fpm_da": 4.2
+ },
+ "7945": {
+  "rank": 897,
+  "score": 2.5005,
+  "shami_hits": 9.9,
+  "fpm_pal": 28.3,
+  "fpm_lev": 0.0,
+  "fpm_da": 13.8
+ },
+ "6846": {
+  "rank": 898,
+  "score": 2.4997,
+  "shami_hits": 14.1,
+  "fpm_pal": 26.7,
+  "fpm_lev": 14.9,
+  "fpm_da": 23.2
+ },
+ "6482": {
+  "rank": 899,
+  "score": 2.4901,
+  "shami_hits": 7.1,
+  "fpm_pal": 14.3,
+  "fpm_lev": 5.4,
+  "fpm_da": 20.7
+ },
+ "9054": {
+  "rank": 900,
+  "score": 2.489,
+  "shami_hits": 38.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 42.4,
+  "fpm_da": 65.5
+ },
+ "9015": {
+  "rank": 901,
+  "score": 2.488,
+  "shami_hits": 13.8,
+  "fpm_pal": 21.7,
+  "fpm_lev": 15.9,
+  "fpm_da": 33.9
+ },
+ "9107": {
+  "rank": 902,
+  "score": 2.4874,
+  "shami_hits": 18.9,
+  "fpm_pal": 12.5,
+  "fpm_lev": 26.6,
+  "fpm_da": 60.2
+ },
+ "4992": {
+  "rank": 903,
+  "score": 2.4818,
+  "shami_hits": 14.4,
+  "fpm_pal": 8.1,
+  "fpm_lev": 18.4,
+  "fpm_da": 9.2
+ },
+ "5789": {
+  "rank": 904,
+  "score": 2.4751,
+  "shami_hits": 11.5,
+  "fpm_pal": 7.1,
+  "fpm_lev": 11.5,
+  "fpm_da": 9.8
+ },
+ "851": {
+  "rank": 905,
+  "score": 2.4749,
+  "shami_hits": 8.6,
+  "fpm_pal": 6.8,
+  "fpm_lev": 10.2,
+  "fpm_da": 56.5
+ },
+ "8790": {
+  "rank": 906,
+  "score": 2.4653,
+  "shami_hits": 9.1,
+  "fpm_pal": 30.5,
+  "fpm_lev": 0.8,
+  "fpm_da": 5.5
+ },
+ "5649": {
+  "rank": 907,
+  "score": 2.4634,
+  "shami_hits": 7.4,
+  "fpm_pal": 8.9,
+  "fpm_lev": 8.2,
+  "fpm_da": 54.4
+ },
+ "2114": {
+  "rank": 908,
+  "score": 2.4611,
+  "shami_hits": 7.2,
+  "fpm_pal": 16.2,
+  "fpm_lev": 6.1,
+  "fpm_da": 27.1
+ },
+ "3429": {
+  "rank": 909,
+  "score": 2.4606,
+  "shami_hits": 42.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 29.9,
+  "fpm_da": 37.3
+ },
+ "9203": {
+  "rank": 910,
+  "score": 2.4557,
+  "shami_hits": 9.9,
+  "fpm_pal": 41.0,
+  "fpm_lev": 3.4,
+  "fpm_da": 3.5
+ },
+ "7780": {
+  "rank": 911,
+  "score": 2.4555,
+  "shami_hits": 8.0,
+  "fpm_pal": 14.0,
+  "fpm_lev": 7.3,
+  "fpm_da": 13.2
+ },
+ "5927": {
+  "rank": 912,
+  "score": 2.4515,
+  "shami_hits": 14.8,
+  "fpm_pal": 9.8,
+  "fpm_lev": 20.6,
+  "fpm_da": 39.4
+ },
+ "booklet-40": {
+  "rank": 913,
+  "score": 2.449,
+  "shami_hits": 7.4,
+  "fpm_pal": 14.2,
+  "fpm_lev": 5.9,
+  "fpm_da": 13.0
+ },
+ "5738": {
+  "rank": 914,
+  "score": 2.4364,
+  "shami_hits": 7.6,
+  "fpm_pal": 12.0,
+  "fpm_lev": 7.0,
+  "fpm_da": 16.0
+ },
+ "8953": {
+  "rank": 915,
+  "score": 2.4237,
+  "shami_hits": 11.5,
+  "fpm_pal": 5.7,
+  "fpm_lev": 3.2,
+  "fpm_da": 19.3
+ },
+ "5439": {
+  "rank": 916,
+  "score": 2.423,
+  "shami_hits": 7.6,
+  "fpm_pal": 10.0,
+  "fpm_lev": 6.7,
+  "fpm_da": 14.9
+ },
+ "booklet-31": {
+  "rank": 917,
+  "score": 2.4227,
+  "shami_hits": 57.1,
+  "fpm_pal": 1.7,
+  "fpm_lev": 88.6,
+  "fpm_da": 15.4
+ },
+ "856": {
+  "rank": 918,
+  "score": 2.4199,
+  "shami_hits": 24.6,
+  "fpm_pal": 5.7,
+  "fpm_lev": 5.4,
+  "fpm_da": 2.2
+ },
+ "7938": {
+  "rank": 919,
+  "score": 2.4186,
+  "shami_hits": 13.1,
+  "fpm_pal": 4.4,
+  "fpm_lev": 15.3,
+  "fpm_da": 15.3
+ },
+ "6637": {
+  "rank": 920,
+  "score": 2.4067,
+  "shami_hits": 8.0,
+  "fpm_pal": 31.1,
+  "fpm_lev": 1.0,
+  "fpm_da": 5.6
+ },
+ "8270": {
+  "rank": 921,
+  "score": 2.4057,
+  "shami_hits": 6.0,
+  "fpm_pal": 17.1,
+  "fpm_lev": 3.2,
+  "fpm_da": 18.5
+ },
+ "9293": {
+  "rank": 922,
+  "score": 2.3975,
+  "shami_hits": 9.2,
+  "fpm_pal": 19.1,
+  "fpm_lev": 9.4,
+  "fpm_da": 58.1
+ },
+ "9218": {
+  "rank": 923,
+  "score": 2.3941,
+  "shami_hits": 37.6,
+  "fpm_pal": 6.8,
+  "fpm_lev": 58.1,
+  "fpm_da": 39.0
+ },
+ "2785": {
+  "rank": 924,
+  "score": 2.3853,
+  "shami_hits": 5.8,
+  "fpm_pal": 12.0,
+  "fpm_lev": 4.2,
+  "fpm_da": 26.0
+ },
+ "7482": {
+  "rank": 925,
+  "score": 2.3795,
+  "shami_hits": 9.5,
+  "fpm_pal": 12.9,
+  "fpm_lev": 11.6,
+  "fpm_da": 102.3
+ },
+ "45": {
+  "rank": 926,
+  "score": 2.3768,
+  "shami_hits": 7.5,
+  "fpm_pal": 15.5,
+  "fpm_lev": 5.6,
+  "fpm_da": 6.5
+ },
+ "7721": {
+  "rank": 927,
+  "score": 2.3709,
+  "shami_hits": 24.0,
+  "fpm_pal": 6.8,
+  "fpm_lev": 2.7,
+  "fpm_da": 2.6
+ },
+ "5913": {
+  "rank": 928,
+  "score": 2.3682,
+  "shami_hits": 7.5,
+  "fpm_pal": 15.1,
+  "fpm_lev": 6.8,
+  "fpm_da": 11.5
+ },
+ "8503": {
+  "rank": 929,
+  "score": 2.3637,
+  "shami_hits": 7.8,
+  "fpm_pal": 7.1,
+  "fpm_lev": 8.6,
+  "fpm_da": 24.4
+ },
+ "8992": {
+  "rank": 930,
+  "score": 2.3604,
+  "shami_hits": 11.3,
+  "fpm_pal": 6.8,
+  "fpm_lev": 12.6,
+  "fpm_da": 6.2
+ },
+ "7805": {
+  "rank": 931,
+  "score": 2.3597,
+  "shami_hits": 86.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 136.2,
+  "fpm_da": 96.0
+ },
+ "3288": {
+  "rank": 932,
+  "score": 2.3571,
+  "shami_hits": 14.2,
+  "fpm_pal": 7.0,
+  "fpm_lev": 18.7,
+  "fpm_da": 5.8
+ },
+ "8408": {
+  "rank": 933,
+  "score": 2.3542,
+  "shami_hits": 8.1,
+  "fpm_pal": 11.1,
+  "fpm_lev": 7.9,
+  "fpm_da": 8.0
+ },
+ "6923": {
+  "rank": 934,
+  "score": 2.3472,
+  "shami_hits": 10.5,
+  "fpm_pal": 2.9,
+  "fpm_lev": 12.0,
+  "fpm_da": 38.9
+ },
+ "5332": {
+  "rank": 935,
+  "score": 2.339,
+  "shami_hits": 6.5,
+  "fpm_pal": 16.8,
+  "fpm_lev": 5.7,
+  "fpm_da": 115.0
+ },
+ "8322": {
+  "rank": 936,
+  "score": 2.3383,
+  "shami_hits": 8.2,
+  "fpm_pal": 15.4,
+  "fpm_lev": 5.6,
+  "fpm_da": 2.3
+ },
+ "8342": {
+  "rank": 937,
+  "score": 2.3372,
+  "shami_hits": 9.9,
+  "fpm_pal": 51.5,
+  "fpm_lev": 1.4,
+  "fpm_da": 34.3
+ },
+ "9126": {
+  "rank": 938,
+  "score": 2.3305,
+  "shami_hits": 16.1,
+  "fpm_pal": 7.1,
+  "fpm_lev": 17.8,
+  "fpm_da": 0.6
+ },
+ "6411": {
+  "rank": 939,
+  "score": 2.3191,
+  "shami_hits": 17.0,
+  "fpm_pal": 14.8,
+  "fpm_lev": 23.0,
+  "fpm_da": 15.5
+ },
+ "6933": {
+  "rank": 940,
+  "score": 2.3168,
+  "shami_hits": 7.3,
+  "fpm_pal": 17.9,
+  "fpm_lev": 5.5,
+  "fpm_da": 6.7
+ },
+ "2724": {
+  "rank": 941,
+  "score": 2.3146,
+  "shami_hits": 9.2,
+  "fpm_pal": 40.0,
+  "fpm_lev": 3.5,
+  "fpm_da": 19.5
+ },
+ "3081": {
+  "rank": 942,
+  "score": 2.3144,
+  "shami_hits": 15.0,
+  "fpm_pal": 8.1,
+  "fpm_lev": 18.4,
+  "fpm_da": 1.1
+ },
+ "2799": {
+  "rank": 943,
+  "score": 2.3115,
+  "shami_hits": 14.5,
+  "fpm_pal": 3.6,
+  "fpm_lev": 18.8,
+  "fpm_da": 10.9
+ },
+ "5884": {
+  "rank": 944,
+  "score": 2.3046,
+  "shami_hits": 10.7,
+  "fpm_pal": 8.6,
+  "fpm_lev": 2.4,
+  "fpm_da": 4.8
+ },
+ "7958": {
+  "rank": 945,
+  "score": 2.2999,
+  "shami_hits": 6.8,
+  "fpm_pal": 22.8,
+  "fpm_lev": 4.1,
+  "fpm_da": 17.6
+ },
+ "6484": {
+  "rank": 946,
+  "score": 2.297,
+  "shami_hits": 10.6,
+  "fpm_pal": 30.7,
+  "fpm_lev": 8.4,
+  "fpm_da": 9.6
+ },
+ "5546": {
+  "rank": 947,
+  "score": 2.2901,
+  "shami_hits": 16.2,
+  "fpm_pal": 6.8,
+  "fpm_lev": 22.1,
+  "fpm_da": 3.1
+ },
+ "9524": {
+  "rank": 948,
+  "score": 2.2793,
+  "shami_hits": 5.8,
+  "fpm_pal": 5.7,
+  "fpm_lev": 5.7,
+  "fpm_da": 43.4
+ },
+ "6395": {
+  "rank": 949,
+  "score": 2.2781,
+  "shami_hits": 11.6,
+  "fpm_pal": 3.6,
+  "fpm_lev": 12.6,
+  "fpm_da": 10.2
+ },
+ "corpus-05": {
+  "rank": 950,
+  "score": 2.2697,
+  "shami_hits": 64.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 79.7,
+  "fpm_da": 3.4
+ },
+ "9564": {
+  "rank": 951,
+  "score": 2.2689,
+  "shami_hits": 9.2,
+  "fpm_pal": 46.7,
+  "fpm_lev": 0.0,
+  "fpm_da": 5.3
+ },
+ "5043": {
+  "rank": 952,
+  "score": 2.2659,
+  "shami_hits": 8.3,
+  "fpm_pal": 13.0,
+  "fpm_lev": 9.6,
+  "fpm_da": 61.3
+ },
+ "2970": {
+  "rank": 953,
+  "score": 2.2601,
+  "shami_hits": 32.6,
+  "fpm_pal": 0.0,
+  "fpm_lev": 37.6,
+  "fpm_da": 24.3
+ },
+ "6010": {
+  "rank": 954,
+  "score": 2.259,
+  "shami_hits": 4.8,
+  "fpm_pal": 16.4,
+  "fpm_lev": 0.8,
+  "fpm_da": 21.3
+ },
+ "8093": {
+  "rank": 955,
+  "score": 2.2463,
+  "shami_hits": 11.2,
+  "fpm_pal": 7.4,
+  "fpm_lev": 13.8,
+  "fpm_da": 3.8
+ },
+ "booklet-23": {
+  "rank": 956,
+  "score": 2.243,
+  "shami_hits": 6.4,
+  "fpm_pal": 11.0,
+  "fpm_lev": 5.9,
+  "fpm_da": 10.3
+ },
+ "1405": {
+  "rank": 957,
+  "score": 2.2426,
+  "shami_hits": 9.5,
+  "fpm_pal": 13.1,
+  "fpm_lev": 11.6,
+  "fpm_da": 38.5
+ },
+ "5302": {
+  "rank": 958,
+  "score": 2.2339,
+  "shami_hits": 7.4,
+  "fpm_pal": 13.5,
+  "fpm_lev": 8.0,
+  "fpm_da": 59.6
+ },
+ "2579": {
+  "rank": 959,
+  "score": 2.2301,
+  "shami_hits": 10.4,
+  "fpm_pal": 26.2,
+  "fpm_lev": 9.3,
+  "fpm_da": 7.8
+ },
+ "518": {
+  "rank": 960,
+  "score": 2.2165,
+  "shami_hits": 9.1,
+  "fpm_pal": 43.8,
+  "fpm_lev": 2.2,
+  "fpm_da": 13.8
+ },
+ "8032": {
+  "rank": 961,
+  "score": 2.2149,
+  "shami_hits": 4.2,
+  "fpm_pal": 14.2,
+  "fpm_lev": 0.8,
+  "fpm_da": 26.0
+ },
+ "8882": {
+  "rank": 962,
+  "score": 2.2149,
+  "shami_hits": 20.1,
+  "fpm_pal": 11.0,
+  "fpm_lev": 28.9,
+  "fpm_da": 11.0
+ },
+ "2999": {
+  "rank": 963,
+  "score": 2.2112,
+  "shami_hits": 3.2,
+  "fpm_pal": 9.3,
+  "fpm_lev": 1.8,
+  "fpm_da": 107.1
+ },
+ "5303": {
+  "rank": 964,
+  "score": 2.2103,
+  "shami_hits": 8.1,
+  "fpm_pal": 7.1,
+  "fpm_lev": 10.2,
+  "fpm_da": 19.2
+ },
+ "7131": {
+  "rank": 965,
+  "score": 2.2074,
+  "shami_hits": 5.0,
+  "fpm_pal": 7.2,
+  "fpm_lev": 4.2,
+  "fpm_da": 25.4
+ },
+ "6883": {
+  "rank": 966,
+  "score": 2.2044,
+  "shami_hits": 6.5,
+  "fpm_pal": 18.8,
+  "fpm_lev": 5.2,
+  "fpm_da": 39.3
+ },
+ "3031": {
+  "rank": 967,
+  "score": 2.201,
+  "shami_hits": 13.6,
+  "fpm_pal": 14.2,
+  "fpm_lev": 17.8,
+  "fpm_da": 11.6
+ },
+ "7000": {
+  "rank": 968,
+  "score": 2.2007,
+  "shami_hits": 5.4,
+  "fpm_pal": 6.0,
+  "fpm_lev": 1.7,
+  "fpm_da": 29.4
+ },
+ "3021": {
+  "rank": 969,
+  "score": 2.1997,
+  "shami_hits": 9.3,
+  "fpm_pal": 5.7,
+  "fpm_lev": 7.9,
+  "fpm_da": 3.4
+ },
+ "5014": {
+  "rank": 970,
+  "score": 2.1972,
+  "shami_hits": 10.6,
+  "fpm_pal": 23.2,
+  "fpm_lev": 10.5,
+  "fpm_da": 7.1
+ },
+ "6105": {
+  "rank": 971,
+  "score": 2.1945,
+  "shami_hits": 28.2,
+  "fpm_pal": 6.8,
+  "fpm_lev": 2.0,
+  "fpm_da": 0.2
+ },
+ "3528": {
+  "rank": 972,
+  "score": 2.193,
+  "shami_hits": 43.2,
+  "fpm_pal": 3.3,
+  "fpm_lev": 66.8,
+  "fpm_da": 2.1
+ },
+ "2273": {
+  "rank": 973,
+  "score": 2.1773,
+  "shami_hits": 13.0,
+  "fpm_pal": 2.7,
+  "fpm_lev": 12.2,
+  "fpm_da": 4.7
+ },
+ "booklet-10": {
+  "rank": 974,
+  "score": 2.1727,
+  "shami_hits": 34.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 17.9,
+  "fpm_da": 12.1
+ },
+ "7379": {
+  "rank": 975,
+  "score": 2.1697,
+  "shami_hits": 30.0,
+  "fpm_pal": 1.6,
+  "fpm_lev": 45.5,
+  "fpm_da": 9.4
+ },
+ "4334": {
+  "rank": 976,
+  "score": 2.1602,
+  "shami_hits": 32.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 44.7,
+  "fpm_da": 25.1
+ },
+ "6676": {
+  "rank": 977,
+  "score": 2.1586,
+  "shami_hits": 15.2,
+  "fpm_pal": 8.6,
+  "fpm_lev": 2.5,
+  "fpm_da": 0.1
+ },
+ "2726": {
+  "rank": 978,
+  "score": 2.1536,
+  "shami_hits": 6.8,
+  "fpm_pal": 15.5,
+  "fpm_lev": 4.3,
+  "fpm_da": 1.2
+ },
+ "5268": {
+  "rank": 979,
+  "score": 2.1433,
+  "shami_hits": 14.1,
+  "fpm_pal": 7.1,
+  "fpm_lev": 20.5,
+  "fpm_da": 35.6
+ },
+ "booklet-48": {
+  "rank": 980,
+  "score": 2.1402,
+  "shami_hits": 19.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 24.6,
+  "fpm_da": 70.3
+ },
+ "7692": {
+  "rank": 981,
+  "score": 2.1359,
+  "shami_hits": 4.9,
+  "fpm_pal": 15.4,
+  "fpm_lev": 2.5,
+  "fpm_da": 8.4
+ },
+ "6249": {
+  "rank": 982,
+  "score": 2.1352,
+  "shami_hits": 11.7,
+  "fpm_pal": 7.1,
+  "fpm_lev": 16.7,
+  "fpm_da": 47.4
+ },
+ "5924": {
+  "rank": 983,
+  "score": 2.1304,
+  "shami_hits": 4.4,
+  "fpm_pal": 13.1,
+  "fpm_lev": 1.7,
+  "fpm_da": 11.2
+ },
+ "7403": {
+  "rank": 984,
+  "score": 2.1198,
+  "shami_hits": 5.5,
+  "fpm_pal": 14.2,
+  "fpm_lev": 2.0,
+  "fpm_da": 3.1
+ },
+ "3677": {
+  "rank": 985,
+  "score": 2.1076,
+  "shami_hits": 8.1,
+  "fpm_pal": 30.4,
+  "fpm_lev": 4.4,
+  "fpm_da": 6.8
+ },
+ "3546": {
+  "rank": 986,
+  "score": 2.0988,
+  "shami_hits": 28.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 40.5,
+  "fpm_da": 30.9
+ },
+ "8138": {
+  "rank": 987,
+  "score": 2.087,
+  "shami_hits": 6.9,
+  "fpm_pal": 22.1,
+  "fpm_lev": 4.8,
+  "fpm_da": 12.6
+ },
+ "9275": {
+  "rank": 988,
+  "score": 2.0869,
+  "shami_hits": 6.0,
+  "fpm_pal": 20.2,
+  "fpm_lev": 4.0,
+  "fpm_da": 21.3
+ },
+ "6114": {
+  "rank": 989,
+  "score": 2.0792,
+  "shami_hits": 29.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 43.8,
+  "fpm_da": 46.4
+ },
+ "6148": {
+  "rank": 990,
+  "score": 2.0773,
+  "shami_hits": 8.7,
+  "fpm_pal": 7.1,
+  "fpm_lev": 9.9,
+  "fpm_da": 2.0
+ },
+ "5655": {
+  "rank": 991,
+  "score": 2.0682,
+  "shami_hits": 6.0,
+  "fpm_pal": 25.7,
+  "fpm_lev": 2.4,
+  "fpm_da": 19.0
+ },
+ "8063": {
+  "rank": 992,
+  "score": 2.0658,
+  "shami_hits": 6.8,
+  "fpm_pal": 19.6,
+  "fpm_lev": 5.4,
+  "fpm_da": 12.7
+ },
+ "4355": {
+  "rank": 993,
+  "score": 2.0641,
+  "shami_hits": 7.8,
+  "fpm_pal": 7.4,
+  "fpm_lev": 4.5,
+  "fpm_da": 0.9
+ },
+ "7814": {
+  "rank": 994,
+  "score": 2.0629,
+  "shami_hits": 36.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 52.8,
+  "fpm_da": 12.1
+ },
+ "6534": {
+  "rank": 995,
+  "score": 2.0586,
+  "shami_hits": 12.4,
+  "fpm_pal": 3.6,
+  "fpm_lev": 10.9,
+  "fpm_da": 0.7
+ },
+ "5067": {
+  "rank": 996,
+  "score": 2.058,
+  "shami_hits": 9.0,
+  "fpm_pal": 44.5,
+  "fpm_lev": 2.0,
+  "fpm_da": 4.6
+ },
+ "booklet-09": {
+  "rank": 997,
+  "score": 2.056,
+  "shami_hits": 6.9,
+  "fpm_pal": 2.4,
+  "fpm_lev": 7.0,
+  "fpm_da": 22.5
+ },
+ "8114": {
+  "rank": 998,
+  "score": 2.054,
+  "shami_hits": 4.1,
+  "fpm_pal": 11.8,
+  "fpm_lev": 1.9,
+  "fpm_da": 9.1
+ },
+ "6546": {
+  "rank": 999,
+  "score": 2.0533,
+  "shami_hits": 6.9,
+  "fpm_pal": 14.0,
+  "fpm_lev": 7.0,
+  "fpm_da": 8.4
+ },
+ "6155": {
+  "rank": 1000,
+  "score": 2.0531,
+  "shami_hits": 7.0,
+  "fpm_pal": 4.2,
+  "fpm_lev": 9.6,
+  "fpm_da": 46.6
+ },
+ "1233": {
+  "rank": 1001,
+  "score": 2.0448,
+  "shami_hits": 175.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 279.4,
+  "fpm_da": 68.3
+ },
+ "1445": {
+  "rank": 1002,
+  "score": 2.0447,
+  "shami_hits": 3.8,
+  "fpm_pal": 7.1,
+  "fpm_lev": 2.0,
+  "fpm_da": 18.5
+ },
+ "2986": {
+  "rank": 1003,
+  "score": 2.0417,
+  "shami_hits": 7.0,
+  "fpm_pal": 29.8,
+  "fpm_lev": 2.7,
+  "fpm_da": 2.9
+ },
+ "5229": {
+  "rank": 1004,
+  "score": 2.0413,
+  "shami_hits": 4.3,
+  "fpm_pal": 7.3,
+  "fpm_lev": 3.6,
+  "fpm_da": 14.3
+ },
+ "booklet-28": {
+  "rank": 1005,
+  "score": 2.0328,
+  "shami_hits": 9.4,
+  "fpm_pal": 13.4,
+  "fpm_lev": 11.2,
+  "fpm_da": 8.6
+ },
+ "6631": {
+  "rank": 1006,
+  "score": 2.0287,
+  "shami_hits": 7.6,
+  "fpm_pal": 25.2,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.5
+ },
+ "7795": {
+  "rank": 1007,
+  "score": 2.0278,
+  "shami_hits": 11.2,
+  "fpm_pal": 63.9,
+  "fpm_lev": 0.0,
+  "fpm_da": 9.9
+ },
+ "7118": {
+  "rank": 1008,
+  "score": 2.0244,
+  "shami_hits": 6.2,
+  "fpm_pal": 15.4,
+  "fpm_lev": 1.6,
+  "fpm_da": 0.4
+ },
+ "booklet-22": {
+  "rank": 1009,
+  "score": 2.0241,
+  "shami_hits": 5.8,
+  "fpm_pal": 7.2,
+  "fpm_lev": 2.5,
+  "fpm_da": 3.3
+ },
+ "9031": {
+  "rank": 1010,
+  "score": 2.0211,
+  "shami_hits": 6.0,
+  "fpm_pal": 5.7,
+  "fpm_lev": 3.2,
+  "fpm_da": 4.4
+ },
+ "9028": {
+  "rank": 1011,
+  "score": 2.013,
+  "shami_hits": 12.5,
+  "fpm_pal": 1.5,
+  "fpm_lev": 13.7,
+  "fpm_da": 6.3
+ },
+ "4104": {
+  "rank": 1012,
+  "score": 2.0115,
+  "shami_hits": 4.6,
+  "fpm_pal": 5.6,
+  "fpm_lev": 3.6,
+  "fpm_da": 11.1
+ },
+ "9151": {
+  "rank": 1013,
+  "score": 2.0103,
+  "shami_hits": 7.8,
+  "fpm_pal": 30.2,
+  "fpm_lev": 4.0,
+  "fpm_da": 3.6
+ },
+ "4209": {
+  "rank": 1014,
+  "score": 2.0034,
+  "shami_hits": 6.0,
+  "fpm_pal": 17.1,
+  "fpm_lev": 4.8,
+  "fpm_da": 13.9
+ },
+ "2984": {
+  "rank": 1015,
+  "score": 1.9971,
+  "shami_hits": 8.7,
+  "fpm_pal": 7.4,
+  "fpm_lev": 9.9,
+  "fpm_da": 0.5
+ },
+ "4247": {
+  "rank": 1016,
+  "score": 1.9969,
+  "shami_hits": 21.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 32.0,
+  "fpm_da": 45.5
+ },
+ "8710": {
+  "rank": 1017,
+  "score": 1.9952,
+  "shami_hits": 7.7,
+  "fpm_pal": 12.2,
+  "fpm_lev": 8.8,
+  "fpm_da": 12.7
+ },
+ "8007": {
+  "rank": 1018,
+  "score": 1.9933,
+  "shami_hits": 6.9,
+  "fpm_pal": 5.8,
+  "fpm_lev": 7.0,
+  "fpm_da": 2.6
+ },
+ "5908": {
+  "rank": 1019,
+  "score": 1.992,
+  "shami_hits": 12.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 15.5,
+  "fpm_da": 72.0
+ },
+ "4509": {
+  "rank": 1020,
+  "score": 1.9871,
+  "shami_hits": 9.9,
+  "fpm_pal": 6.4,
+  "fpm_lev": 12.1,
+  "fpm_da": 0.6
+ },
+ "2277": {
+  "rank": 1021,
+  "score": 1.987,
+  "shami_hits": 6.8,
+  "fpm_pal": 6.5,
+  "fpm_lev": 7.3,
+  "fpm_da": 2.4
+ },
+ "2783": {
+  "rank": 1022,
+  "score": 1.9868,
+  "shami_hits": 4.1,
+  "fpm_pal": 8.4,
+  "fpm_lev": 3.4,
+  "fpm_da": 13.7
+ },
+ "6712": {
+  "rank": 1023,
+  "score": 1.9816,
+  "shami_hits": 5.7,
+  "fpm_pal": 11.5,
+  "fpm_lev": 4.3,
+  "fpm_da": 1.1
+ },
+ "5039": {
+  "rank": 1024,
+  "score": 1.9725,
+  "shami_hits": 7.0,
+  "fpm_pal": 1.8,
+  "fpm_lev": 3.8,
+  "fpm_da": 19.4
+ },
+ "5673": {
+  "rank": 1025,
+  "score": 1.9687,
+  "shami_hits": 4.4,
+  "fpm_pal": 5.7,
+  "fpm_lev": 4.2,
+  "fpm_da": 14.2
+ },
+ "7503": {
+  "rank": 1026,
+  "score": 1.952,
+  "shami_hits": 17.8,
+  "fpm_pal": 6.8,
+  "fpm_lev": 26.4,
+  "fpm_da": 6.6
+ },
+ "6612": {
+  "rank": 1027,
+  "score": 1.9504,
+  "shami_hits": 12.0,
+  "fpm_pal": 20.7,
+  "fpm_lev": 13.4,
+  "fpm_da": 0.4
+ },
+ "6389": {
+  "rank": 1028,
+  "score": 1.9438,
+  "shami_hits": 6.2,
+  "fpm_pal": 7.1,
+  "fpm_lev": 4.1,
+  "fpm_da": 0.9
+ },
+ "5723": {
+  "rank": 1029,
+  "score": 1.9426,
+  "shami_hits": 8.0,
+  "fpm_pal": 7.1,
+  "fpm_lev": 1.9,
+  "fpm_da": 0.6
+ },
+ "9453": {
+  "rank": 1030,
+  "score": 1.9413,
+  "shami_hits": 4.2,
+  "fpm_pal": 5.8,
+  "fpm_lev": 3.2,
+  "fpm_da": 8.8
+ },
+ "4946": {
+  "rank": 1031,
+  "score": 1.9374,
+  "shami_hits": 4.4,
+  "fpm_pal": 6.8,
+  "fpm_lev": 3.6,
+  "fpm_da": 6.0
+ },
+ "3078": {
+  "rank": 1032,
+  "score": 1.9275,
+  "shami_hits": 5.8,
+  "fpm_pal": 9.6,
+  "fpm_lev": 6.6,
+  "fpm_da": 22.8
+ },
+ "5590": {
+  "rank": 1033,
+  "score": 1.9237,
+  "shami_hits": 4.7,
+  "fpm_pal": 6.8,
+  "fpm_lev": 1.6,
+  "fpm_da": 4.4
+ },
+ "6320": {
+  "rank": 1034,
+  "score": 1.9145,
+  "shami_hits": 18.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 16.4,
+  "fpm_da": 9.1
+ },
+ "6728": {
+  "rank": 1035,
+  "score": 1.9129,
+  "shami_hits": 62.6,
+  "fpm_pal": 0.0,
+  "fpm_lev": 97.4,
+  "fpm_da": 4.3
+ },
+ "5942": {
+  "rank": 1036,
+  "score": 1.9104,
+  "shami_hits": 10.1,
+  "fpm_pal": 6.4,
+  "fpm_lev": 14.3,
+  "fpm_da": 16.5
+ },
+ "booklet-45": {
+  "rank": 1037,
+  "score": 1.9009,
+  "shami_hits": 20.0,
+  "fpm_pal": 0.7,
+  "fpm_lev": 29.6,
+  "fpm_da": 9.1
+ },
+ "8923": {
+  "rank": 1038,
+  "score": 1.8939,
+  "shami_hits": 6.2,
+  "fpm_pal": 12.5,
+  "fpm_lev": 6.4,
+  "fpm_da": 9.5
+ },
+ "7448": {
+  "rank": 1039,
+  "score": 1.8906,
+  "shami_hits": 8.5,
+  "fpm_pal": 13.5,
+  "fpm_lev": 9.8,
+  "fpm_da": 3.2
+ },
+ "3101": {
+  "rank": 1040,
+  "score": 1.885,
+  "shami_hits": 8.7,
+  "fpm_pal": 21.2,
+  "fpm_lev": 7.9,
+  "fpm_da": 0.9
+ },
+ "7687": {
+  "rank": 1041,
+  "score": 1.882,
+  "shami_hits": 4.4,
+  "fpm_pal": 6.8,
+  "fpm_lev": 3.5,
+  "fpm_da": 4.0
+ },
+ "8060": {
+  "rank": 1042,
+  "score": 1.878,
+  "shami_hits": 9.4,
+  "fpm_pal": 6.8,
+  "fpm_lev": 13.0,
+  "fpm_da": 13.1
+ },
+ "5890": {
+  "rank": 1043,
+  "score": 1.8777,
+  "shami_hits": 6.6,
+  "fpm_pal": 8.6,
+  "fpm_lev": 8.2,
+  "fpm_da": 15.4
+ },
+ "7446": {
+  "rank": 1044,
+  "score": 1.8697,
+  "shami_hits": 4.6,
+  "fpm_pal": 7.1,
+  "fpm_lev": 0.8,
+  "fpm_da": 4.2
+ },
+ "6894": {
+  "rank": 1045,
+  "score": 1.8606,
+  "shami_hits": 5.8,
+  "fpm_pal": 6.8,
+  "fpm_lev": 7.3,
+  "fpm_da": 29.2
+ },
+ "7143": {
+  "rank": 1046,
+  "score": 1.8566,
+  "shami_hits": 22.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 35.1,
+  "fpm_da": 34.5
+ },
+ "3422": {
+  "rank": 1047,
+  "score": 1.8428,
+  "shami_hits": 3.0,
+  "fpm_pal": 8.6,
+  "fpm_lev": 0.0,
+  "fpm_da": 15.7
+ },
+ "2973": {
+  "rank": 1048,
+  "score": 1.8411,
+  "shami_hits": 5.3,
+  "fpm_pal": 7.8,
+  "fpm_lev": 2.2,
+  "fpm_da": 0.5
+ },
+ "8640": {
+  "rank": 1049,
+  "score": 1.8402,
+  "shami_hits": 33.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 52.0,
+  "fpm_da": 9.9
+ },
+ "3880": {
+  "rank": 1050,
+  "score": 1.8384,
+  "shami_hits": 7.0,
+  "fpm_pal": 8.6,
+  "fpm_lev": 8.8,
+  "fpm_da": 10.3
+ },
+ "9155": {
+  "rank": 1051,
+  "score": 1.8378,
+  "shami_hits": 32.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 44.0,
+  "fpm_da": 1.7
+ },
+ "7164": {
+  "rank": 1052,
+  "score": 1.8319,
+  "shami_hits": 7.9,
+  "fpm_pal": 12.5,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "9672": {
+  "rank": 1053,
+  "score": 1.8318,
+  "shami_hits": 6.1,
+  "fpm_pal": 7.1,
+  "fpm_lev": 7.8,
+  "fpm_da": 19.1
+ },
+ "1948": {
+  "rank": 1054,
+  "score": 1.8241,
+  "shami_hits": 1.9,
+  "fpm_pal": 5.5,
+  "fpm_lev": 0.8,
+  "fpm_da": 58.9
+ },
+ "5894": {
+  "rank": 1055,
+  "score": 1.8215,
+  "shami_hits": 15.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 16.7,
+  "fpm_da": 11.3
+ },
+ "7249": {
+  "rank": 1056,
+  "score": 1.8106,
+  "shami_hits": 5.2,
+  "fpm_pal": 6.3,
+  "fpm_lev": 4.3,
+  "fpm_da": 0.9
+ },
+ "6078": {
+  "rank": 1057,
+  "score": 1.8023,
+  "shami_hits": 19.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 28.7,
+  "fpm_da": 22.3
+ },
+ "8654": {
+  "rank": 1058,
+  "score": 1.8002,
+  "shami_hits": 7.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.7,
+  "fpm_da": 72.4
+ },
+ "9357": {
+  "rank": 1059,
+  "score": 1.7995,
+  "shami_hits": 24.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 34.8,
+  "fpm_da": 6.0
+ },
+ "3120": {
+  "rank": 1060,
+  "score": 1.7916,
+  "shami_hits": 11.2,
+  "fpm_pal": 7.1,
+  "fpm_lev": 15.9,
+  "fpm_da": 4.3
+ },
+ "7954": {
+  "rank": 1061,
+  "score": 1.7906,
+  "shami_hits": 9.0,
+  "fpm_pal": 8.6,
+  "fpm_lev": 12.0,
+  "fpm_da": 4.2
+ },
+ "2767": {
+  "rank": 1062,
+  "score": 1.7859,
+  "shami_hits": 6.7,
+  "fpm_pal": 7.3,
+  "fpm_lev": 8.7,
+  "fpm_da": 8.5
+ },
+ "9457": {
+  "rank": 1063,
+  "score": 1.7856,
+  "shami_hits": 3.7,
+  "fpm_pal": 10.2,
+  "fpm_lev": 3.1,
+  "fpm_da": 21.2
+ },
+ "8486": {
+  "rank": 1064,
+  "score": 1.784,
+  "shami_hits": 12.2,
+  "fpm_pal": 0.3,
+  "fpm_lev": 15.6,
+  "fpm_da": 10.7
+ },
+ "3783": {
+  "rank": 1065,
+  "score": 1.7837,
+  "shami_hits": 10.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 12.1,
+  "fpm_da": 34.0
+ },
+ "5887": {
+  "rank": 1066,
+  "score": 1.7799,
+  "shami_hits": 4.2,
+  "fpm_pal": 23.9,
+  "fpm_lev": 0.0,
+  "fpm_da": 25.9
+ },
+ "3428": {
+  "rank": 1067,
+  "score": 1.7753,
+  "shami_hits": 3.8,
+  "fpm_pal": 20.3,
+  "fpm_lev": 0.5,
+  "fpm_da": 20.0
+ },
+ "7293": {
+  "rank": 1068,
+  "score": 1.7751,
+  "shami_hits": 7.1,
+  "fpm_pal": 3.7,
+  "fpm_lev": 5.4,
+  "fpm_da": 0.3
+ },
+ "7117": {
+  "rank": 1069,
+  "score": 1.7569,
+  "shami_hits": 22.8,
+  "fpm_pal": 0.9,
+  "fpm_lev": 32.5,
+  "fpm_da": 0.2
+ },
+ "7385": {
+  "rank": 1070,
+  "score": 1.7491,
+  "shami_hits": 2.6,
+  "fpm_pal": 11.9,
+  "fpm_lev": 0.0,
+  "fpm_da": 12.8
+ },
+ "3826": {
+  "rank": 1071,
+  "score": 1.7467,
+  "shami_hits": 5.2,
+  "fpm_pal": 5.7,
+  "fpm_lev": 5.1,
+  "fpm_da": 0.8
+ },
+ "7801": {
+  "rank": 1072,
+  "score": 1.7349,
+  "shami_hits": 15.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 13.3,
+  "fpm_da": 4.0
+ },
+ "booklet-33": {
+  "rank": 1073,
+  "score": 1.7293,
+  "shami_hits": 4.7,
+  "fpm_pal": 20.7,
+  "fpm_lev": 1.7,
+  "fpm_da": 4.3
+ },
+ "7501": {
+  "rank": 1074,
+  "score": 1.7279,
+  "shami_hits": 11.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 14.3,
+  "fpm_da": 14.6
+ },
+ "4471": {
+  "rank": 1075,
+  "score": 1.7234,
+  "shami_hits": 4.7,
+  "fpm_pal": 5.6,
+  "fpm_lev": 5.2,
+  "fpm_da": 2.8
+ },
+ "5360": {
+  "rank": 1076,
+  "score": 1.7219,
+  "shami_hits": 15.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 22.2,
+  "fpm_da": 17.1
+ },
+ "2466": {
+  "rank": 1077,
+  "score": 1.7179,
+  "shami_hits": 5.1,
+  "fpm_pal": 6.8,
+  "fpm_lev": 1.9,
+  "fpm_da": 0.0
+ },
+ "9073": {
+  "rank": 1078,
+  "score": 1.7073,
+  "shami_hits": 19.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 30.7,
+  "fpm_da": 275.5
+ },
+ "3759": {
+  "rank": 1079,
+  "score": 1.7065,
+  "shami_hits": 74.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 116.8,
+  "fpm_da": 0.3
+ },
+ "5769": {
+  "rank": 1080,
+  "score": 1.6936,
+  "shami_hits": 11.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 13.6,
+  "fpm_da": 9.5
+ },
+ "7745": {
+  "rank": 1081,
+  "score": 1.6884,
+  "shami_hits": 3.9,
+  "fpm_pal": 14.3,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.9
+ },
+ "5886": {
+  "rank": 1082,
+  "score": 1.6818,
+  "shami_hits": 4.5,
+  "fpm_pal": 5.7,
+  "fpm_lev": 5.6,
+  "fpm_da": 19.0
+ },
+ "5668": {
+  "rank": 1083,
+  "score": 1.6808,
+  "shami_hits": 4.6,
+  "fpm_pal": 13.6,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.2
+ },
+ "5355": {
+  "rank": 1084,
+  "score": 1.6798,
+  "shami_hits": 2.8,
+  "fpm_pal": 8.6,
+  "fpm_lev": 0.0,
+  "fpm_da": 6.0
+ },
+ "5912": {
+  "rank": 1085,
+  "score": 1.6676,
+  "shami_hits": 6.4,
+  "fpm_pal": 8.6,
+  "fpm_lev": 7.8,
+  "fpm_da": 3.3
+ },
+ "6012": {
+  "rank": 1086,
+  "score": 1.6668,
+  "shami_hits": 4.8,
+  "fpm_pal": 14.3,
+  "fpm_lev": 3.6,
+  "fpm_da": 2.7
+ },
+ "8022": {
+  "rank": 1087,
+  "score": 1.6642,
+  "shami_hits": 5.4,
+  "fpm_pal": 6.8,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.4
+ },
+ "9471": {
+  "rank": 1088,
+  "score": 1.6639,
+  "shami_hits": 3.7,
+  "fpm_pal": 7.1,
+  "fpm_lev": 4.0,
+  "fpm_da": 16.4
+ },
+ "3043": {
+  "rank": 1089,
+  "score": 1.6615,
+  "shami_hits": 8.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 10.1,
+  "fpm_da": 20.1
+ },
+ "5133": {
+  "rank": 1090,
+  "score": 1.6606,
+  "shami_hits": 4.8,
+  "fpm_pal": 13.0,
+  "fpm_lev": 4.0,
+  "fpm_da": 2.9
+ },
+ "4259": {
+  "rank": 1091,
+  "score": 1.6596,
+  "shami_hits": 5.4,
+  "fpm_pal": 16.0,
+  "fpm_lev": 4.2,
+  "fpm_da": 1.2
+ },
+ "4348": {
+  "rank": 1092,
+  "score": 1.6461,
+  "shami_hits": 12.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 11.5,
+  "fpm_da": 4.3
+ },
+ "9172": {
+  "rank": 1093,
+  "score": 1.6449,
+  "shami_hits": 5.0,
+  "fpm_pal": 14.5,
+  "fpm_lev": 4.0,
+  "fpm_da": 1.7
+ },
+ "2723": {
+  "rank": 1094,
+  "score": 1.6448,
+  "shami_hits": 2.8,
+  "fpm_pal": 5.1,
+  "fpm_lev": 0.8,
+  "fpm_da": 4.8
+ },
+ "8922": {
+  "rank": 1095,
+  "score": 1.6351,
+  "shami_hits": 22.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 12.7,
+  "fpm_da": 0.1
+ },
+ "3000": {
+  "rank": 1096,
+  "score": 1.626,
+  "shami_hits": 9.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 12.2,
+  "fpm_da": 15.7
+ },
+ "8641": {
+  "rank": 1097,
+  "score": 1.6214,
+  "shami_hits": 2.9,
+  "fpm_pal": 7.4,
+  "fpm_lev": 2.1,
+  "fpm_da": 3.5
+ },
+ "7327": {
+  "rank": 1098,
+  "score": 1.6148,
+  "shami_hits": 2.4,
+  "fpm_pal": 6.1,
+  "fpm_lev": 0.1,
+  "fpm_da": 7.6
+ },
+ "6321": {
+  "rank": 1099,
+  "score": 1.6109,
+  "shami_hits": 9.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 11.1,
+  "fpm_da": 12.0
+ },
+ "7853": {
+  "rank": 1100,
+  "score": 1.6025,
+  "shami_hits": 3.8,
+  "fpm_pal": 7.1,
+  "fpm_lev": 4.1,
+  "fpm_da": 10.2
+ },
+ "7238": {
+  "rank": 1101,
+  "score": 1.6016,
+  "shami_hits": 8.6,
+  "fpm_pal": 1.6,
+  "fpm_lev": 12.3,
+  "fpm_da": 3.4
+ },
+ "4871": {
+  "rank": 1102,
+  "score": 1.6013,
+  "shami_hits": 11.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.9,
+  "fpm_da": 9.3
+ },
+ "8150": {
+  "rank": 1103,
+  "score": 1.5929,
+  "shami_hits": 7.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 10.3,
+  "fpm_da": 26.3
+ },
+ "6014": {
+  "rank": 1104,
+  "score": 1.5914,
+  "shami_hits": 3.6,
+  "fpm_pal": 13.6,
+  "fpm_lev": 2.0,
+  "fpm_da": 4.2
+ },
+ "6410": {
+  "rank": 1105,
+  "score": 1.5885,
+  "shami_hits": 3.0,
+  "fpm_pal": 10.7,
+  "fpm_lev": 1.8,
+  "fpm_da": 8.8
+ },
+ "8132": {
+  "rank": 1106,
+  "score": 1.5877,
+  "shami_hits": 7.1,
+  "fpm_pal": 40.7,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.9
+ },
+ "5937": {
+  "rank": 1107,
+  "score": 1.5834,
+  "shami_hits": 5.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.7,
+  "fpm_da": 49.1
+ },
+ "9492": {
+  "rank": 1108,
+  "score": 1.5759,
+  "shami_hits": 3.8,
+  "fpm_pal": 7.4,
+  "fpm_lev": 4.1,
+  "fpm_da": 7.3
+ },
+ "4860": {
+  "rank": 1109,
+  "score": 1.5694,
+  "shami_hits": 5.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.9,
+  "fpm_da": 30.3
+ },
+ "4246": {
+  "rank": 1110,
+  "score": 1.5679,
+  "shami_hits": 8.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 11.4,
+  "fpm_da": 19.9
+ },
+ "2247": {
+  "rank": 1111,
+  "score": 1.5565,
+  "shami_hits": 3.6,
+  "fpm_pal": 8.6,
+  "fpm_lev": 3.4,
+  "fpm_da": 5.6
+ },
+ "2640": {
+  "rank": 1112,
+  "score": 1.5409,
+  "shami_hits": 7.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 6.7,
+  "fpm_da": 11.9
+ },
+ "6891": {
+  "rank": 1113,
+  "score": 1.5322,
+  "shami_hits": 3.7,
+  "fpm_pal": 7.1,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.8
+ },
+ "8713": {
+  "rank": 1114,
+  "score": 1.5289,
+  "shami_hits": 4.4,
+  "fpm_pal": 7.6,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "4166": {
+  "rank": 1115,
+  "score": 1.5279,
+  "shami_hits": 3.4,
+  "fpm_pal": 7.1,
+  "fpm_lev": 3.4,
+  "fpm_da": 7.4
+ },
+ "3055": {
+  "rank": 1116,
+  "score": 1.5132,
+  "shami_hits": 3.0,
+  "fpm_pal": 14.3,
+  "fpm_lev": 0.4,
+  "fpm_da": 1.1
+ },
+ "booklet-41": {
+  "rank": 1117,
+  "score": 1.5126,
+  "shami_hits": 2.4,
+  "fpm_pal": 6.8,
+  "fpm_lev": 1.9,
+  "fpm_da": 16.1
+ },
+ "4219": {
+  "rank": 1118,
+  "score": 1.4991,
+  "shami_hits": 4.0,
+  "fpm_pal": 5.7,
+  "fpm_lev": 4.8,
+  "fpm_da": 6.3
+ },
+ "7926": {
+  "rank": 1119,
+  "score": 1.4949,
+  "shami_hits": 3.3,
+  "fpm_pal": 1.3,
+  "fpm_lev": 2.6,
+  "fpm_da": 8.5
+ },
+ "3907": {
+  "rank": 1120,
+  "score": 1.494,
+  "shami_hits": 2.0,
+  "fpm_pal": 5.7,
+  "fpm_lev": 1.6,
+  "fpm_da": 26.0
+ },
+ "7405": {
+  "rank": 1121,
+  "score": 1.4921,
+  "shami_hits": 3.7,
+  "fpm_pal": 3.8,
+  "fpm_lev": 3.8,
+  "fpm_da": 1.0
+ },
+ "6026": {
+  "rank": 1122,
+  "score": 1.4656,
+  "shami_hits": 6.3,
+  "fpm_pal": 5.8,
+  "fpm_lev": 8.4,
+  "fpm_da": 1.0
+ },
+ "6739": {
+  "rank": 1123,
+  "score": 1.4617,
+  "shami_hits": 5.1,
+  "fpm_pal": 0.4,
+  "fpm_lev": 7.3,
+  "fpm_da": 24.0
+ },
+ "5915": {
+  "rank": 1124,
+  "score": 1.4519,
+  "shami_hits": 28.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 45.9,
+  "fpm_da": 25.2
+ },
+ "5466": {
+  "rank": 1125,
+  "score": 1.4499,
+  "shami_hits": 6.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 8.4,
+  "fpm_da": 14.9
+ },
+ "7325": {
+  "rank": 1126,
+  "score": 1.4454,
+  "shami_hits": 3.4,
+  "fpm_pal": 6.8,
+  "fpm_lev": 3.5,
+  "fpm_da": 4.3
+ },
+ "7147": {
+  "rank": 1127,
+  "score": 1.4395,
+  "shami_hits": 4.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.8,
+  "fpm_da": 23.1
+ },
+ "corpus-26": {
+  "rank": 1128,
+  "score": 1.4335,
+  "shami_hits": 6.1,
+  "fpm_pal": 34.6,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "3108": {
+  "rank": 1129,
+  "score": 1.4242,
+  "shami_hits": 11.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 9.9,
+  "fpm_da": 0.7
+ },
+ "9550": {
+  "rank": 1130,
+  "score": 1.4233,
+  "shami_hits": 5.4,
+  "fpm_pal": 3.0,
+  "fpm_lev": 7.8,
+  "fpm_da": 7.9
+ },
+ "3389": {
+  "rank": 1131,
+  "score": 1.4128,
+  "shami_hits": 2.4,
+  "fpm_pal": 6.8,
+  "fpm_lev": 1.9,
+  "fpm_da": 7.8
+ },
+ "4230": {
+  "rank": 1132,
+  "score": 1.4061,
+  "shami_hits": 2.0,
+  "fpm_pal": 2.8,
+  "fpm_lev": 1.6,
+  "fpm_da": 7.4
+ },
+ "1352": {
+  "rank": 1133,
+  "score": 1.3772,
+  "shami_hits": 2.3,
+  "fpm_pal": 6.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.2
+ },
+ "7524": {
+  "rank": 1134,
+  "score": 1.3739,
+  "shami_hits": 12.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.8,
+  "fpm_da": 1.0
+ },
+ "6935": {
+  "rank": 1135,
+  "score": 1.372,
+  "shami_hits": 17.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 27.7,
+  "fpm_da": 34.0
+ },
+ "6930": {
+  "rank": 1136,
+  "score": 1.3679,
+  "shami_hits": 7.5,
+  "fpm_pal": 0.1,
+  "fpm_lev": 4.0,
+  "fpm_da": 2.7
+ },
+ "4029": {
+  "rank": 1137,
+  "score": 1.3659,
+  "shami_hits": 5.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.2,
+  "fpm_da": 6.1
+ },
+ "9116": {
+  "rank": 1138,
+  "score": 1.3633,
+  "shami_hits": 6.4,
+  "fpm_pal": 5.7,
+  "fpm_lev": 8.6,
+  "fpm_da": 0.3
+ },
+ "6522": {
+  "rank": 1139,
+  "score": 1.3621,
+  "shami_hits": 6.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.7,
+  "fpm_da": 5.4
+ },
+ "8949": {
+  "rank": 1140,
+  "score": 1.3612,
+  "shami_hits": 8.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 11.4,
+  "fpm_da": 4.3
+ },
+ "8687": {
+  "rank": 1141,
+  "score": 1.3611,
+  "shami_hits": 10.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 9.5,
+  "fpm_da": 0.4
+ },
+ "8946": {
+  "rank": 1142,
+  "score": 1.3519,
+  "shami_hits": 2.4,
+  "fpm_pal": 6.8,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.4
+ },
+ "booklet-35": {
+  "rank": 1143,
+  "score": 1.348,
+  "shami_hits": 2.9,
+  "fpm_pal": 16.4,
+  "fpm_lev": 0.0,
+  "fpm_da": 2.9
+ },
+ "5709": {
+  "rank": 1144,
+  "score": 1.3475,
+  "shami_hits": 2.7,
+  "fpm_pal": 6.8,
+  "fpm_lev": 2.4,
+  "fpm_da": 3.4
+ },
+ "booklet-36": {
+  "rank": 1145,
+  "score": 1.3233,
+  "shami_hits": 21.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 33.8,
+  "fpm_da": 17.3
+ },
+ "5650": {
+  "rank": 1146,
+  "score": 1.3225,
+  "shami_hits": 2.2,
+  "fpm_pal": 5.3,
+  "fpm_lev": 1.2,
+  "fpm_da": 0.3
+ },
+ "6790": {
+  "rank": 1147,
+  "score": 1.3136,
+  "shami_hits": 3.6,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.8,
+  "fpm_da": 18.8
+ },
+ "9132": {
+  "rank": 1148,
+  "score": 1.312,
+  "shami_hits": 2.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.9,
+  "fpm_da": 41.7
+ },
+ "8353": {
+  "rank": 1149,
+  "score": 1.3102,
+  "shami_hits": 7.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 9.3,
+  "fpm_da": 4.1
+ },
+ "3083": {
+  "rank": 1150,
+  "score": 1.3076,
+  "shami_hits": 2.5,
+  "fpm_pal": 11.4,
+  "fpm_lev": 0.8,
+  "fpm_da": 1.8
+ },
+ "8872": {
+  "rank": 1151,
+  "score": 1.2966,
+  "shami_hits": 4.8,
+  "fpm_pal": 6.0,
+  "fpm_lev": 5.9,
+  "fpm_da": 0.3
+ },
+ "5611": {
+  "rank": 1152,
+  "score": 1.2861,
+  "shami_hits": 9.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.0,
+  "fpm_da": 2.2
+ },
+ "6897": {
+  "rank": 1153,
+  "score": 1.2716,
+  "shami_hits": 6.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.9,
+  "fpm_da": 4.7
+ },
+ "8680": {
+  "rank": 1154,
+  "score": 1.2682,
+  "shami_hits": 2.6,
+  "fpm_pal": 2.6,
+  "fpm_lev": 3.3,
+  "fpm_da": 5.4
+ },
+ "7483": {
+  "rank": 1155,
+  "score": 1.2627,
+  "shami_hits": 7.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 8.0,
+  "fpm_da": 1.6
+ },
+ "2798": {
+  "rank": 1156,
+  "score": 1.2615,
+  "shami_hits": 2.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.8,
+  "fpm_da": 29.3
+ },
+ "6710": {
+  "rank": 1157,
+  "score": 1.2562,
+  "shami_hits": 30.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 48.5,
+  "fpm_da": 5.5
+ },
+ "8582": {
+  "rank": 1158,
+  "score": 1.251,
+  "shami_hits": 16.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 4.9
+ },
+ "7633": {
+  "rank": 1159,
+  "score": 1.2495,
+  "shami_hits": 1.9,
+  "fpm_pal": 6.4,
+  "fpm_lev": 1.3,
+  "fpm_da": 3.9
+ },
+ "6408": {
+  "rank": 1160,
+  "score": 1.2439,
+  "shami_hits": 5.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 4.5,
+  "fpm_da": 2.1
+ },
+ "9049": {
+  "rank": 1161,
+  "score": 1.2262,
+  "shami_hits": 1.3,
+  "fpm_pal": 7.4,
+  "fpm_lev": 0.0,
+  "fpm_da": 11.0
+ },
+ "8873": {
+  "rank": 1162,
+  "score": 1.2212,
+  "shami_hits": 2.5,
+  "fpm_pal": 7.1,
+  "fpm_lev": 2.0,
+  "fpm_da": 1.1
+ },
+ "7124": {
+  "rank": 1163,
+  "score": 1.2169,
+  "shami_hits": 8.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 7.6,
+  "fpm_da": 0.1
+ },
+ "8744": {
+  "rank": 1164,
+  "score": 1.2075,
+  "shami_hits": 3.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.4,
+  "fpm_da": 12.0
+ },
+ "5065": {
+  "rank": 1165,
+  "score": 1.201,
+  "shami_hits": 4.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.9,
+  "fpm_da": 4.6
+ },
+ "4814": {
+  "rank": 1166,
+  "score": 1.2008,
+  "shami_hits": 2.2,
+  "fpm_pal": 12.5,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.9
+ },
+ "3986": {
+  "rank": 1167,
+  "score": 1.2007,
+  "shami_hits": 8.6,
+  "fpm_pal": 0.0,
+  "fpm_lev": 13.8,
+  "fpm_da": 32.7
+ },
+ "3028": {
+  "rank": 1168,
+  "score": 1.2003,
+  "shami_hits": 4.9,
+  "fpm_pal": 2.5,
+  "fpm_lev": 7.2,
+  "fpm_da": 2.3
+ },
+ "5318": {
+  "rank": 1169,
+  "score": 1.1938,
+  "shami_hits": 7.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 12.6,
+  "fpm_da": 35.8
+ },
+ "8367": {
+  "rank": 1170,
+  "score": 1.1815,
+  "shami_hits": 2.1,
+  "fpm_pal": 7.8,
+  "fpm_lev": 1.2,
+  "fpm_da": 1.1
+ },
+ "7217": {
+  "rank": 1171,
+  "score": 1.1787,
+  "shami_hits": 6.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 9.6,
+  "fpm_da": 49.7
+ },
+ "5899": {
+  "rank": 1172,
+  "score": 1.1723,
+  "shami_hits": 3.6,
+  "fpm_pal": 0.0,
+  "fpm_lev": 4.9,
+  "fpm_da": 13.1
+ },
+ "5037": {
+  "rank": 1173,
+  "score": 1.1648,
+  "shami_hits": 7.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 8.8
+ },
+ "8236": {
+  "rank": 1174,
+  "score": 1.1523,
+  "shami_hits": 9.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 14.5,
+  "fpm_da": 21.6
+ },
+ "new-9463": {
+  "rank": 1175,
+  "score": 1.1454,
+  "shami_hits": 7.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 9.9,
+  "fpm_da": 0.2
+ },
+ "2336": {
+  "rank": 1176,
+  "score": 1.1411,
+  "shami_hits": 4.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.4,
+  "fpm_da": 2.1
+ },
+ "4918": {
+  "rank": 1177,
+  "score": 1.1393,
+  "shami_hits": 1.5,
+  "fpm_pal": 8.7,
+  "fpm_lev": 0.0,
+  "fpm_da": 3.7
+ },
+ "8878": {
+  "rank": 1178,
+  "score": 1.1392,
+  "shami_hits": 5.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.9,
+  "fpm_da": 2.2
+ },
+ "4088": {
+  "rank": 1179,
+  "score": 1.1297,
+  "shami_hits": 1.6,
+  "fpm_pal": 3.8,
+  "fpm_lev": 1.3,
+  "fpm_da": 2.4
+ },
+ "1031": {
+  "rank": 1180,
+  "score": 1.1293,
+  "shami_hits": 7.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 11.4,
+  "fpm_da": 27.2
+ },
+ "9050": {
+  "rank": 1181,
+  "score": 1.1283,
+  "shami_hits": 3.8,
+  "fpm_pal": 1.5,
+  "fpm_lev": 5.5,
+  "fpm_da": 2.2
+ },
+ "booklet-12": {
+  "rank": 1182,
+  "score": 1.1251,
+  "shami_hits": 4.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 6.1,
+  "fpm_da": 2.2
+ },
+ "4850": {
+  "rank": 1183,
+  "score": 1.1217,
+  "shami_hits": 6.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.6,
+  "fpm_da": 1.3
+ },
+ "6547": {
+  "rank": 1184,
+  "score": 1.1197,
+  "shami_hits": 4.6,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.6,
+  "fpm_da": 2.7
+ },
+ "9105": {
+  "rank": 1185,
+  "score": 1.1083,
+  "shami_hits": 7.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 9.3,
+  "fpm_da": 0.4
+ },
+ "8860": {
+  "rank": 1186,
+  "score": 1.1006,
+  "shami_hits": 3.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.1,
+  "fpm_da": 3.0
+ },
+ "4145": {
+  "rank": 1187,
+  "score": 1.0991,
+  "shami_hits": 5.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 9.5,
+  "fpm_da": 29.4
+ },
+ "7126": {
+  "rank": 1188,
+  "score": 1.0896,
+  "shami_hits": 13.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 21.5,
+  "fpm_da": 6.9
+ },
+ "2909": {
+  "rank": 1189,
+  "score": 1.0869,
+  "shami_hits": 4.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.8,
+  "fpm_da": 4.2
+ },
+ "6602": {
+  "rank": 1190,
+  "score": 1.0745,
+  "shami_hits": 5.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 4.8,
+  "fpm_da": 0.4
+ },
+ "8746": {
+  "rank": 1191,
+  "score": 1.0736,
+  "shami_hits": 1.6,
+  "fpm_pal": 2.4,
+  "fpm_lev": 1.6,
+  "fpm_da": 3.0
+ },
+ "8948": {
+  "rank": 1192,
+  "score": 1.066,
+  "shami_hits": 1.2,
+  "fpm_pal": 6.8,
+  "fpm_lev": 0.0,
+  "fpm_da": 4.1
+ },
+ "7415": {
+  "rank": 1193,
+  "score": 1.0616,
+  "shami_hits": 11.6,
+  "fpm_pal": 0.0,
+  "fpm_lev": 17.7,
+  "fpm_da": 0.0
+ },
+ "5422": {
+  "rank": 1194,
+  "score": 1.0593,
+  "shami_hits": 2.0,
+  "fpm_pal": 5.7,
+  "fpm_lev": 1.6,
+  "fpm_da": 0.5
+ },
+ "8225": {
+  "rank": 1195,
+  "score": 1.0583,
+  "shami_hits": 2.2,
+  "fpm_pal": 12.6,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "8300": {
+  "rank": 1196,
+  "score": 1.0564,
+  "shami_hits": 5.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 9.1,
+  "fpm_da": 23.4
+ },
+ "7386": {
+  "rank": 1197,
+  "score": 1.0481,
+  "shami_hits": 1.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.8,
+  "fpm_da": 45.6
+ },
+ "3268": {
+  "rank": 1198,
+  "score": 1.0464,
+  "shami_hits": 2.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.9,
+  "fpm_da": 6.7
+ },
+ "4728": {
+  "rank": 1199,
+  "score": 1.0458,
+  "shami_hits": 3.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.9,
+  "fpm_da": 41.4
+ },
+ "8348": {
+  "rank": 1200,
+  "score": 1.0344,
+  "shami_hits": 3.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.5,
+  "fpm_da": 2.2
+ },
+ "8850": {
+  "rank": 1201,
+  "score": 1.0256,
+  "shami_hits": 8.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 13.8,
+  "fpm_da": 9.4
+ },
+ "6998": {
+  "rank": 1202,
+  "score": 1.0249,
+  "shami_hits": 2.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.4,
+  "fpm_da": 3.7
+ },
+ "2066": {
+  "rank": 1203,
+  "score": 1.0221,
+  "shami_hits": 1.2,
+  "fpm_pal": 7.1,
+  "fpm_lev": 0.0,
+  "fpm_da": 2.5
+ },
+ "8056": {
+  "rank": 1204,
+  "score": 1.0215,
+  "shami_hits": 4.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 6.9,
+  "fpm_da": 28.0
+ },
+ "3248": {
+  "rank": 1205,
+  "score": 1.013,
+  "shami_hits": 6.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 10.4,
+  "fpm_da": 13.9
+ },
+ "7048": {
+  "rank": 1206,
+  "score": 1.0098,
+  "shami_hits": 2.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.6,
+  "fpm_da": 6.3
+ },
+ "7431": {
+  "rank": 1207,
+  "score": 1.0073,
+  "shami_hits": 3.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.8,
+  "fpm_da": 3.6
+ },
+ "6017": {
+  "rank": 1208,
+  "score": 1.0057,
+  "shami_hits": 1.6,
+  "fpm_pal": 1.4,
+  "fpm_lev": 0.1,
+  "fpm_da": 1.6
+ },
+ "7182": {
+  "rank": 1209,
+  "score": 0.9982,
+  "shami_hits": 9.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 15.1,
+  "fpm_da": 6.6
+ },
+ "5665": {
+  "rank": 1210,
+  "score": 0.9939,
+  "shami_hits": 2.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.5,
+  "fpm_da": 5.7
+ },
+ "2779": {
+  "rank": 1211,
+  "score": 0.9831,
+  "shami_hits": 1.5,
+  "fpm_pal": 1.7,
+  "fpm_lev": 2.0,
+  "fpm_da": 7.3
+ },
+ "8951": {
+  "rank": 1212,
+  "score": 0.9826,
+  "shami_hits": 2.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.4,
+  "fpm_da": 9.5
+ },
+ "5018": {
+  "rank": 1213,
+  "score": 0.9764,
+  "shami_hits": 3.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 4.8,
+  "fpm_da": 35.0
+ },
+ "3109": {
+  "rank": 1214,
+  "score": 0.9722,
+  "shami_hits": 1.5,
+  "fpm_pal": 7.9,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "8003": {
+  "rank": 1215,
+  "score": 0.9721,
+  "shami_hits": 6.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 10.7,
+  "fpm_da": 9.8
+ },
+ "6538": {
+  "rank": 1216,
+  "score": 0.9701,
+  "shami_hits": 2.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 4.0,
+  "fpm_da": 43.3
+ },
+ "5682": {
+  "rank": 1217,
+  "score": 0.9675,
+  "shami_hits": 3.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.3,
+  "fpm_da": 28.4
+ },
+ "6663": {
+  "rank": 1218,
+  "score": 0.9654,
+  "shami_hits": 3.6,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.7,
+  "fpm_da": 25.3
+ },
+ "9383": {
+  "rank": 1219,
+  "score": 0.9577,
+  "shami_hits": 3.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.4,
+  "fpm_da": 25.7
+ },
+ "7226": {
+  "rank": 1220,
+  "score": 0.9447,
+  "shami_hits": 2.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.1,
+  "fpm_da": 2.4
+ },
+ "5010": {
+  "rank": 1221,
+  "score": 0.9439,
+  "shami_hits": 7.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 11.5,
+  "fpm_da": 7.0
+ },
+ "3269": {
+  "rank": 1222,
+  "score": 0.9402,
+  "shami_hits": 5.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 9.5,
+  "fpm_da": 9.5
+ },
+ "9509": {
+  "rank": 1223,
+  "score": 0.939,
+  "shami_hits": 6.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 10.0,
+  "fpm_da": 3.0
+ },
+ "3063": {
+  "rank": 1224,
+  "score": 0.9364,
+  "shami_hits": 6.5,
+  "fpm_pal": 0.2,
+  "fpm_lev": 10.3,
+  "fpm_da": 4.0
+ },
+ "9522": {
+  "rank": 1225,
+  "score": 0.9325,
+  "shami_hits": 4.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 6.8,
+  "fpm_da": 15.5
+ },
+ "6896": {
+  "rank": 1226,
+  "score": 0.9296,
+  "shami_hits": 4.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.9,
+  "fpm_da": 0.0
+ },
+ "4911": {
+  "rank": 1227,
+  "score": 0.9189,
+  "shami_hits": 1.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 22.6
+ },
+ "5785": {
+  "rank": 1228,
+  "score": 0.9064,
+  "shami_hits": 5.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 9.3,
+  "fpm_da": 7.6
+ },
+ "7662": {
+  "rank": 1229,
+  "score": 0.906,
+  "shami_hits": 2.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.4,
+  "fpm_da": 34.6
+ },
+ "8839": {
+  "rank": 1230,
+  "score": 0.8959,
+  "shami_hits": 3.6,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.4,
+  "fpm_da": 0.1
+ },
+ "3538": {
+  "rank": 1231,
+  "score": 0.894,
+  "shami_hits": 4.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 7.2,
+  "fpm_da": 10.7
+ },
+ "6911": {
+  "rank": 1232,
+  "score": 0.8929,
+  "shami_hits": 4.6,
+  "fpm_pal": 0.0,
+  "fpm_lev": 7.4,
+  "fpm_da": 10.1
+ },
+ "9214": {
+  "rank": 1233,
+  "score": 0.8814,
+  "shami_hits": 4.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 6.8,
+  "fpm_da": 10.6
+ },
+ "8924": {
+  "rank": 1234,
+  "score": 0.8783,
+  "shami_hits": 3.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.2,
+  "fpm_da": 0.3
+ },
+ "2908": {
+  "rank": 1235,
+  "score": 0.8703,
+  "shami_hits": 3.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.4,
+  "fpm_da": 0.1
+ },
+ "5071": {
+  "rank": 1236,
+  "score": 0.8586,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 305.1
+ },
+ "7181": {
+  "rank": 1237,
+  "score": 0.8565,
+  "shami_hits": 1.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 10.5
+ },
+ "8921": {
+  "rank": 1238,
+  "score": 0.8509,
+  "shami_hits": 8.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "5450": {
+  "rank": 1239,
+  "score": 0.8433,
+  "shami_hits": 2.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.1,
+  "fpm_da": 4.0
+ },
+ "3844": {
+  "rank": 1240,
+  "score": 0.8358,
+  "shami_hits": 2.0,
+  "fpm_pal": 0.5,
+  "fpm_lev": 3.0,
+  "fpm_da": 3.6
+ },
+ "6523": {
+  "rank": 1241,
+  "score": 0.8306,
+  "shami_hits": 2.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.3,
+  "fpm_da": 1.3
+ },
+ "7127": {
+  "rank": 1242,
+  "score": 0.8253,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.0,
+  "fpm_da": 38.8
+ },
+ "7906": {
+  "rank": 1243,
+  "score": 0.8248,
+  "shami_hits": 1.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.7,
+  "fpm_da": 26.7
+ },
+ "8703": {
+  "rank": 1244,
+  "score": 0.8217,
+  "shami_hits": 1.2,
+  "fpm_pal": 6.8,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "2605": {
+  "rank": 1245,
+  "score": 0.7904,
+  "shami_hits": 1.0,
+  "fpm_pal": 5.7,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.2
+ },
+ "2489": {
+  "rank": 1246,
+  "score": 0.7885,
+  "shami_hits": 5.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "booklet-42": {
+  "rank": 1247,
+  "score": 0.783,
+  "shami_hits": 1.6,
+  "fpm_pal": 1.8,
+  "fpm_lev": 2.1,
+  "fpm_da": 0.9
+ },
+ "booklet-06": {
+  "rank": 1248,
+  "score": 0.7821,
+  "shami_hits": 2.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 4.3,
+  "fpm_da": 10.4
+ },
+ "9212": {
+  "rank": 1249,
+  "score": 0.7776,
+  "shami_hits": 4.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 7.2,
+  "fpm_da": 4.4
+ },
+ "3001": {
+  "rank": 1250,
+  "score": 0.7714,
+  "shami_hits": 1.8,
+  "fpm_pal": 0.8,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "8876": {
+  "rank": 1251,
+  "score": 0.7705,
+  "shami_hits": 1.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.4,
+  "fpm_da": 21.2
+ },
+ "9458": {
+  "rank": 1252,
+  "score": 0.7537,
+  "shami_hits": 0.7,
+  "fpm_pal": 1.9,
+  "fpm_lev": 0.6,
+  "fpm_da": 3.1
+ },
+ "3869": {
+  "rank": 1253,
+  "score": 0.7439,
+  "shami_hits": 1.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 6.3
+ },
+ "8161": {
+  "rank": 1254,
+  "score": 0.7372,
+  "shami_hits": 7.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 11.4,
+  "fpm_da": 1.1
+ },
+ "8140": {
+  "rank": 1255,
+  "score": 0.7368,
+  "shami_hits": 4.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "8151": {
+  "rank": 1256,
+  "score": 0.7364,
+  "shami_hits": 3.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.7
+ },
+ "9327": {
+  "rank": 1257,
+  "score": 0.736,
+  "shami_hits": 2.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.9,
+  "fpm_da": 8.6
+ },
+ "5622": {
+  "rank": 1258,
+  "score": 0.7306,
+  "shami_hits": 0.4,
+  "fpm_pal": 0.8,
+  "fpm_lev": 0.4,
+  "fpm_da": 14.5
+ },
+ "5447": {
+  "rank": 1259,
+  "score": 0.7242,
+  "shami_hits": 2.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.8,
+  "fpm_da": 8.2
+ },
+ "5535": {
+  "rank": 1260,
+  "score": 0.7156,
+  "shami_hits": 4.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 7.2,
+  "fpm_da": 2.6
+ },
+ "3091": {
+  "rank": 1261,
+  "score": 0.7111,
+  "shami_hits": 4.8,
+  "fpm_pal": 0.1,
+  "fpm_lev": 7.7,
+  "fpm_da": 0.9
+ },
+ "6025": {
+  "rank": 1262,
+  "score": 0.7054,
+  "shami_hits": 0.6,
+  "fpm_pal": 3.6,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.9
+ },
+ "5900": {
+  "rank": 1263,
+  "score": 0.7028,
+  "shami_hits": 1.4,
+  "fpm_pal": 0.5,
+  "fpm_lev": 2.1,
+  "fpm_da": 3.9
+ },
+ "booklet-03": {
+  "rank": 1264,
+  "score": 0.7019,
+  "shami_hits": 4.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 7.4,
+  "fpm_da": 2.1
+ },
+ "7747": {
+  "rank": 1265,
+  "score": 0.7003,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.9,
+  "fpm_da": 17.1
+ },
+ "2560": {
+  "rank": 1266,
+  "score": 0.6974,
+  "shami_hits": 4.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 7.0,
+  "fpm_da": 2.3
+ },
+ "8656": {
+  "rank": 1267,
+  "score": 0.6901,
+  "shami_hits": 3.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 5.6,
+  "fpm_da": 3.3
+ },
+ "booklet-24": {
+  "rank": 1268,
+  "score": 0.6887,
+  "shami_hits": 0.6,
+  "fpm_pal": 2.6,
+  "fpm_lev": 0.2,
+  "fpm_da": 1.4
+ },
+ "8125": {
+  "rank": 1269,
+  "score": 0.6833,
+  "shami_hits": 8.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 12.9,
+  "fpm_da": 0.2
+ },
+ "3070": {
+  "rank": 1270,
+  "score": 0.683,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.0,
+  "fpm_da": 14.4
+ },
+ "2657": {
+  "rank": 1271,
+  "score": 0.6766,
+  "shami_hits": 2.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.4,
+  "fpm_da": 6.7
+ },
+ "8349": {
+  "rank": 1272,
+  "score": 0.6748,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 88.9
+ },
+ "4672": {
+  "rank": 1273,
+  "score": 0.6555,
+  "shami_hits": 0.9,
+  "fpm_pal": 0.5,
+  "fpm_lev": 0.9,
+  "fpm_da": 1.4
+ },
+ "booklet-37": {
+  "rank": 1274,
+  "score": 0.6545,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.0,
+  "fpm_da": 11.6
+ },
+ "8908": {
+  "rank": 1275,
+  "score": 0.6407,
+  "shami_hits": 2.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.8,
+  "fpm_da": 4.3
+ },
+ "3030": {
+  "rank": 1276,
+  "score": 0.6371,
+  "shami_hits": 2.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.4,
+  "fpm_da": 0.0
+ },
+ "5930": {
+  "rank": 1277,
+  "score": 0.6328,
+  "shami_hits": 0.6,
+  "fpm_pal": 3.6,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.2
+ },
+ "2490": {
+  "rank": 1278,
+  "score": 0.631,
+  "shami_hits": 2.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 4.3,
+  "fpm_da": 3.2
+ },
+ "5656": {
+  "rank": 1279,
+  "score": 0.6082,
+  "shami_hits": 1.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 2.0
+ },
+ "5200": {
+  "rank": 1280,
+  "score": 0.6038,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.0,
+  "fpm_da": 7.3
+ },
+ "5640": {
+  "rank": 1281,
+  "score": 0.5944,
+  "shami_hits": 5.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 8.0,
+  "fpm_da": 0.4
+ },
+ "8978": {
+  "rank": 1282,
+  "score": 0.5943,
+  "shami_hits": 6.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 9.6,
+  "fpm_da": 0.0
+ },
+ "6577": {
+  "rank": 1283,
+  "score": 0.5847,
+  "shami_hits": 1.3,
+  "fpm_pal": 0.1,
+  "fpm_lev": 2.0,
+  "fpm_da": 4.5
+ },
+ "5898": {
+  "rank": 1284,
+  "score": 0.5832,
+  "shami_hits": 1.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.6
+ },
+ "2997": {
+  "rank": 1285,
+  "score": 0.5741,
+  "shami_hits": 1.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.3
+ },
+ "6234": {
+  "rank": 1286,
+  "score": 0.5658,
+  "shami_hits": 0.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.8,
+  "fpm_da": 14.9
+ },
+ "3149": {
+  "rank": 1287,
+  "score": 0.5501,
+  "shami_hits": 0.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.8,
+  "fpm_da": 13.7
+ },
+ "6099": {
+  "rank": 1288,
+  "score": 0.5448,
+  "shami_hits": 4.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 7.6,
+  "fpm_da": 0.1
+ },
+ "6024": {
+  "rank": 1289,
+  "score": 0.5361,
+  "shami_hits": 1.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "6276": {
+  "rank": 1290,
+  "score": 0.5292,
+  "shami_hits": 1.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "4629": {
+  "rank": 1291,
+  "score": 0.5078,
+  "shami_hits": 1.7,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.7,
+  "fpm_da": 2.4
+ },
+ "7510": {
+  "rank": 1292,
+  "score": 0.5066,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 28.3
+ },
+ "7928": {
+  "rank": 1293,
+  "score": 0.5039,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 27.8
+ },
+ "8159": {
+  "rank": 1294,
+  "score": 0.5009,
+  "shami_hits": 0.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.8
+ },
+ "2303": {
+  "rank": 1295,
+  "score": 0.4958,
+  "shami_hits": 0.9,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.5,
+  "fpm_da": 5.0
+ },
+ "3098": {
+  "rank": 1296,
+  "score": 0.4906,
+  "shami_hits": 1.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.4
+ },
+ "8543": {
+  "rank": 1297,
+  "score": 0.4757,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "6350": {
+  "rank": 1298,
+  "score": 0.4747,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "8187": {
+  "rank": 1299,
+  "score": 0.4742,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.0,
+  "fpm_da": 2.8
+ },
+ "6391": {
+  "rank": 1300,
+  "score": 0.4732,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.0,
+  "fpm_da": 2.8
+ },
+ "7921": {
+  "rank": 1301,
+  "score": 0.4598,
+  "shami_hits": 1.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.7,
+  "fpm_da": 3.1
+ },
+ "6530": {
+  "rank": 1302,
+  "score": 0.4568,
+  "shami_hits": 0.6,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.9
+ },
+ "8888": {
+  "rank": 1303,
+  "score": 0.4562,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 19.9
+ },
+ "8540": {
+  "rank": 1304,
+  "score": 0.4562,
+  "shami_hits": 2.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.6,
+  "fpm_da": 0.7
+ },
+ "4819": {
+  "rank": 1305,
+  "score": 0.456,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 19.9
+ },
+ "booklet-34": {
+  "rank": 1306,
+  "score": 0.4442,
+  "shami_hits": 0.2,
+  "fpm_pal": 0.5,
+  "fpm_lev": 0.1,
+  "fpm_da": 4.4
+ },
+ "6788": {
+  "rank": 1307,
+  "score": 0.4418,
+  "shami_hits": 0.3,
+  "fpm_pal": 0.8,
+  "fpm_lev": 0.2,
+  "fpm_da": 1.7
+ },
+ "6727": {
+  "rank": 1308,
+  "score": 0.4383,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.9,
+  "fpm_da": 2.2
+ },
+ "5896": {
+  "rank": 1309,
+  "score": 0.4381,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 17.6
+ },
+ "8927": {
+  "rank": 1310,
+  "score": 0.4241,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 15.9
+ },
+ "2975": {
+  "rank": 1311,
+  "score": 0.4231,
+  "shami_hits": 1.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.7,
+  "fpm_da": 2.3
+ },
+ "booklet-46": {
+  "rank": 1312,
+  "score": 0.4227,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.0,
+  "fpm_da": 1.7
+ },
+ "8442": {
+  "rank": 1313,
+  "score": 0.4204,
+  "shami_hits": 1.8,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.8,
+  "fpm_da": 0.8
+ },
+ "4399": {
+  "rank": 1314,
+  "score": 0.4199,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 15.4
+ },
+ "5768": {
+  "rank": 1315,
+  "score": 0.4119,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 14.6
+ },
+ "3292": {
+  "rank": 1316,
+  "score": 0.3954,
+  "shami_hits": 0.5,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.6
+ },
+ "3058": {
+  "rank": 1317,
+  "score": 0.3939,
+  "shami_hits": 1.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.7,
+  "fpm_da": 1.3
+ },
+ "5233": {
+  "rank": 1318,
+  "score": 0.3936,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 12.8
+ },
+ "6559": {
+  "rank": 1319,
+  "score": 0.3933,
+  "shami_hits": 2.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.8,
+  "fpm_da": 0.0
+ },
+ "7996": {
+  "rank": 1320,
+  "score": 0.3927,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 12.7
+ },
+ "new-9449": {
+  "rank": 1321,
+  "score": 0.3894,
+  "shami_hits": 1.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.1,
+  "fpm_da": 1.1
+ },
+ "7595": {
+  "rank": 1322,
+  "score": 0.3811,
+  "shami_hits": 2.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 3.5,
+  "fpm_da": 0.0
+ },
+ "7700": {
+  "rank": 1323,
+  "score": 0.3681,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 10.6
+ },
+ "4617": {
+  "rank": 1324,
+  "score": 0.368,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 10.6
+ },
+ "6574": {
+  "rank": 1325,
+  "score": 0.3675,
+  "shami_hits": 0.1,
+  "fpm_pal": 0.5,
+  "fpm_lev": 0.0,
+  "fpm_da": 3.2
+ },
+ "5905": {
+  "rank": 1326,
+  "score": 0.3651,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.9,
+  "fpm_da": 0.9
+ },
+ "6152": {
+  "rank": 1327,
+  "score": 0.3613,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 10.1
+ },
+ "9559": {
+  "rank": 1328,
+  "score": 0.3612,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 10.1
+ },
+ "7392": {
+  "rank": 1329,
+  "score": 0.3591,
+  "shami_hits": 1.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.6,
+  "fpm_da": 1.2
+ },
+ "5361": {
+  "rank": 1330,
+  "score": 0.3434,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 8.9
+ },
+ "booklet-05": {
+  "rank": 1331,
+  "score": 0.3368,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 8.4
+ },
+ "2243": {
+  "rank": 1332,
+  "score": 0.3202,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.9,
+  "fpm_da": 0.4
+ },
+ "6528": {
+  "rank": 1333,
+  "score": 0.3186,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.9,
+  "fpm_da": 0.4
+ },
+ "6486": {
+  "rank": 1334,
+  "score": 0.3183,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 7.3
+ },
+ "3032": {
+  "rank": 1335,
+  "score": 0.3173,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 7.3
+ },
+ "8378": {
+  "rank": 1336,
+  "score": 0.3044,
+  "shami_hits": 0.3,
+  "fpm_pal": 0.5,
+  "fpm_lev": 0.3,
+  "fpm_da": 0.5
+ },
+ "8583": {
+  "rank": 1337,
+  "score": 0.2942,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 6.1
+ },
+ "7835": {
+  "rank": 1338,
+  "score": 0.2915,
+  "shami_hits": 0.4,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "7997": {
+  "rank": 1339,
+  "score": 0.29,
+  "shami_hits": 1.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.7,
+  "fpm_da": 0.4
+ },
+ "2728": {
+  "rank": 1340,
+  "score": 0.2843,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 5.7
+ },
+ "8012": {
+  "rank": 1341,
+  "score": 0.2815,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 5.5
+ },
+ "3054": {
+  "rank": 1342,
+  "score": 0.2783,
+  "shami_hits": 1.2,
+  "fpm_pal": 0.0,
+  "fpm_lev": 2.0,
+  "fpm_da": 0.0
+ },
+ "8962": {
+  "rank": 1343,
+  "score": 0.2742,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 5.2
+ },
+ "6404": {
+  "rank": 1344,
+  "score": 0.2737,
+  "shami_hits": 1.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.6,
+  "fpm_da": 0.3
+ },
+ "6440": {
+  "rank": 1345,
+  "score": 0.2692,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 5.0
+ },
+ "2981": {
+  "rank": 1346,
+  "score": 0.2566,
+  "shami_hits": 0.4,
+  "fpm_pal": 0.2,
+  "fpm_lev": 0.5,
+  "fpm_da": 0.1
+ },
+ "5667": {
+  "rank": 1347,
+  "score": 0.2544,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 4.5
+ },
+ "5901": {
+  "rank": 1348,
+  "score": 0.2539,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 4.4
+ },
+ "1426": {
+  "rank": 1349,
+  "score": 0.2497,
+  "shami_hits": 0.3,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.2,
+  "fpm_da": 0.2
+ },
+ "5154": {
+  "rank": 1350,
+  "score": 0.2475,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 4.2
+ },
+ "3291": {
+  "rank": 1351,
+  "score": 0.2462,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 4.2
+ },
+ "7376": {
+  "rank": 1352,
+  "score": 0.2389,
+  "shami_hits": 1.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 1.6,
+  "fpm_da": 0.0
+ },
+ "6409": {
+  "rank": 1353,
+  "score": 0.2325,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 3.7
+ },
+ "5889": {
+  "rank": 1354,
+  "score": 0.2219,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 3.4
+ },
+ "5064": {
+  "rank": 1355,
+  "score": 0.2175,
+  "shami_hits": 0.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.7
+ },
+ "2226": {
+  "rank": 1356,
+  "score": 0.2021,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 2.8
+ },
+ "8200": {
+  "rank": 1357,
+  "score": 0.1989,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 2.5
+ },
+ "3825": {
+  "rank": 1358,
+  "score": 0.1873,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 2.5
+ },
+ "7621": {
+  "rank": 1359,
+  "score": 0.1862,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 2.5
+ },
+ "9014": {
+  "rank": 1360,
+  "score": 0.1796,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 2.3
+ },
+ "7941": {
+  "rank": 1361,
+  "score": 0.1779,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 2.3
+ },
+ "2784": {
+  "rank": 1362,
+  "score": 0.175,
+  "shami_hits": 0.2,
+  "fpm_pal": 0.1,
+  "fpm_lev": 0.2,
+  "fpm_da": 0.4
+ },
+ "5438": {
+  "rank": 1363,
+  "score": 0.1645,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 2.0
+ },
+ "3603": {
+  "rank": 1364,
+  "score": 0.1645,
+  "shami_hits": 0.1,
+  "fpm_pal": 0.1,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.0
+ },
+ "5045": {
+  "rank": 1365,
+  "score": 0.1611,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.9
+ },
+ "7735": {
+  "rank": 1366,
+  "score": 0.1508,
+  "shami_hits": 0.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.8
+ },
+ "5664": {
+  "rank": 1367,
+  "score": 0.1456,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.6
+ },
+ "8775": {
+  "rank": 1368,
+  "score": 0.1416,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.6
+ },
+ "5639": {
+  "rank": 1369,
+  "score": 0.1371,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.5
+ },
+ "6518": {
+  "rank": 1370,
+  "score": 0.1358,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.5
+ },
+ "7433": {
+  "rank": 1371,
+  "score": 0.1289,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.4
+ },
+ "5781": {
+  "rank": 1372,
+  "score": 0.1284,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.3
+ },
+ "6830": {
+  "rank": 1373,
+  "score": 0.1167,
+  "shami_hits": 0.1,
+  "fpm_pal": 0.1,
+  "fpm_lev": 0.1,
+  "fpm_da": 0.2
+ },
+ "6501": {
+  "rank": 1374,
+  "score": 0.1127,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.1
+ },
+ "3095": {
+  "rank": 1375,
+  "score": 0.1123,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 1.1
+ },
+ "1202": {
+  "rank": 1376,
+  "score": 0.1005,
+  "shami_hits": 0.1,
+  "fpm_pal": 0.1,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.2
+ },
+ "8947": {
+  "rank": 1377,
+  "score": 0.0901,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.8
+ },
+ "8874": {
+  "rank": 1378,
+  "score": 0.0823,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.7
+ },
+ "8405": {
+  "rank": 1379,
+  "score": 0.0817,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.7
+ },
+ "6418": {
+  "rank": 1380,
+  "score": 0.0738,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.6
+ },
+ "6876": {
+  "rank": 1381,
+  "score": 0.0717,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.6
+ },
+ "8069": {
+  "rank": 1382,
+  "score": 0.0683,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.6
+ },
+ "5903": {
+  "rank": 1383,
+  "score": 0.0646,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.5
+ },
+ "7190": {
+  "rank": 1384,
+  "score": 0.0635,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.5
+ },
+ "9047": {
+  "rank": 1385,
+  "score": 0.053,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.4
+ },
+ "8545": {
+  "rank": 1386,
+  "score": 0.0512,
+  "shami_hits": 0.1,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.2,
+  "fpm_da": 0.1
+ },
+ "4802": {
+  "rank": 1387,
+  "score": 0.0473,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.4
+ },
+ "3127": {
+  "rank": 1388,
+  "score": 0.0398,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.3
+ },
+ "6591": {
+  "rank": 1389,
+  "score": 0.0345,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.3
+ },
+ "8331": {
+  "rank": 1390,
+  "score": 0.0338,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "4652": {
+  "rank": 1391,
+  "score": 0.029,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.1,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "5565": {
+  "rank": 1392,
+  "score": 0.0175,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "8885": {
+  "rank": 1393,
+  "score": 0.01,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "8148": {
+  "rank": 1394,
+  "score": 0.0079,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "7119": {
+  "rank": 1395,
+  "score": 0.0075,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.1
+ },
+ "5630": {
+  "rank": 1396,
+  "score": 0.0066,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "7075": {
+  "rank": 1397,
+  "score": 0.006,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "4517": {
+  "rank": 1398,
+  "score": 0.0053,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "4714": {
+  "rank": 1399,
+  "score": 0.0052,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "8369": {
+  "rank": 1400,
+  "score": 0.0049,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "8076": {
+  "rank": 1401,
+  "score": 0.0036,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "8546": {
+  "rank": 1402,
+  "score": 0.0032,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "2297": {
+  "rank": 1403,
+  "score": 0.0029,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "8849": {
+  "rank": 1404,
+  "score": 0.0027,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "1518": {
+  "rank": 1405,
+  "score": 0.0026,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "9343": {
+  "rank": 1406,
+  "score": 0.0014,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "5122": {
+  "rank": 1407,
+  "score": 0.0013,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "5287": {
+  "rank": 1408,
+  "score": 0.0008,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "5708": {
+  "rank": 1409,
+  "score": 0.0005,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "8082": {
+  "rank": 1410,
+  "score": 0.0003,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ },
+ "6057": {
+  "rank": 1411,
+  "score": 0.0001,
+  "shami_hits": 0.0,
+  "fpm_pal": 0.0,
+  "fpm_lev": 0.0,
+  "fpm_da": 0.0
+ }
+}

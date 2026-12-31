@@ -1,0 +1,114 @@
+# Architecture & Data Pipeline
+
+This repository builds a completely static, zero-runtime-dependency website (`site/`) from structured JSON verb data, a rule-based Palestinian Arabic conjugation engine, and Markdown grammar guides.
+
+## High-Level Pipeline
+
+```mermaid
+flowchart TD
+    D1["data/all_verbs.json<br/>(1,411 canonical 3ms lemmas)"] --> B2["scripts/enrich_verbs.py"]
+    C1["scripts/conjugate.py<br/>+ scripts/derivations.py"] --> B2
+    S3["data/source/curated_*.json<br/>+ verb_frequencies.json"] --> B2
+    B2 --> D2["data/enriched_verbs.json<br/>(full paradigms, roots, ranks)"]
+
+    D2 --> B3["scripts/build_site.py"]
+    G1["content/guides/*.md + about.md<br/>+ assets/*"] --> B3
+    B3 --> OUT["site/<br/>(1,435 HTML pages + sitemap.xml + search-data.js)"]
+    OUT --> CI[".github/workflows/pages.yml<br/>→ GitHub Pages"]
+```
+
+## Build Stages
+
+### 1. Canonical Verb Table (`data/all_verbs.json`)
+- Holds the 1,411 deduplicated **past 3rd-person masculine singular (`הוּא`)** Spoken Palestinian Arabic lemmas (`id`, `binyan`, `arabic`, `present`, `transliteration`, `hebrew`, `grammar`), preserving distinct homographs with different meanings and conjugations (e.g., `دار / بِدور` vs. `دار / بِدير`; `قام / بِقوم` vs. `قام / بِقيم`).
+- Kept cleanly synchronized with `data/form1_verbs.json` (516 Form 1 verbs) and UTF-8 CSV exports.
+
+### 2. Conjugation, Derivation & Ranking Enrichment (`scripts/enrich_verbs.py`)
+- Runs `scripts/conjugate.py` on every canonical verb to generate:
+  - 10-pronoun `past`, `neg_past`, `present`, `neg_present`, and `subjunctive` tables (Arabic with diacritics + safe Hebrew transliteration).
+  - 4-form `imperative` and `neg_imperative` (`إنتَ`, `إنتِ`, `إنتو`, `إنتن`).
+  - 4-form active `participle` (`ms`, `fs`, `pl`, `fp`), optional Form 1 feeling participle (`فَعْلان`), and optional 4-form `passive_participle` where semantically valid.
+- Extracts normalized triliteral or quadriliteral roots (`root`) and computes `related_verbs` linking sibling verbs that share the same root across different Binyanim.
+- Merges semantically verified `masdar` (verbal nouns) and `derived_words` from `data/source/curated_derivations.json` using category metadata from `scripts/derivations.py`.
+- Merges structured senses, valency patterns, vocalized Palestinian examples, active participle notes, auxiliary chains, and Hebrew usage notes for all 1,411 verbs from `data/source/curated_senses.json`.
+- Applies concise, uniform 3ms past-tense Hebrew headline glosses for all 1,411 verbs from `data/source/curated_glosses.json`.
+- Merges structured spoken Palestinian pronunciation, spelling, and conjugation variants from `data/source/curated_variants.json` (`350` verbs / `395` entries).
+- Builds the symmetric synonym & antonym graph (`syn_ant`) exclusively from `data/source/curated_relations.json` (`1,050` verbs / `1,858` syn + `1,240` ant links), making `enrich_verbs.py` 100% self-contained inside `Verbs/`.
+- Applies corpus frequency rankings from `data/source/verb_frequencies.json` and sorts `data/enriched_verbs.json` from most frequent (`#1 كان`) to least frequent (`#1411`).
+- Generates clean phonetic ASCII `past-present` URL slugs with doubled consonants on shadda (`slug`, e.g., `shirib-bishrab`, `khallas-bikhallis`, `dar-bidur` vs. `dar-bidir`).
+
+### 3. Static Site Generation (`scripts/build_site.py`)
+- Reads `data/enriched_verbs.json` and `content/guides/01-intro.md` .. `07-modals-and-auxiliaries.md` (parsed with a lightweight built-in Markdown renderer supporting headings/TOC, tables, blockquotes, lists, and inline `{{tr:...}}` toggleable transliteration tokens).
+- Copies `assets/style.css`, `assets/app.js`, and `assets/favicon.svg`, computing 8-character SHA-256 cache-busting query strings (`?v=<hash>`) for CSS, JS, and `search-data.js`.
+- Generates **1,434 HTML pages** into `site/`:
+  - `site/index.html` — Home page with grammar guide cards and triliteral + quadriliteral Binyan grids.
+  - `site/about.html` — About page explaining the site's purpose, usage guide, and credits.
+  - `site/guides/*.html` (7 pages) — Structured Hebrew grammar guides with automatic table of contents and prev/next navigation.
+  - `site/binyan/*.html` (13 pages: `1.html`–`10.html`, `q1.html`, `q2.html`, `q4.html`) — Binyan overview, 10-pronoun model paradigm, and interactive filterable verb list.
+  - `site/verbs/index.html` (1 page) — Full frequency-ranked master dictionary of all 1,411 verbs.
+  - `site/verbs/<slug>.html` (1,411 pages) — Dedicated page for every verb with collapsible persisted sections: structured senses & examples, combined 10-pronoun conjugations + imperative & participles, verbal noun & derived words, same-root sibling verbs, and symmetric synonyms/antonyms (plus structured pronunciation/conjugation variants under the hero when applicable).
+- Writes `site/assets/search-data.js` powering instant global search across all guides, Binyanim, and verbs.
+- Writes `site/.nojekyll` so GitHub Pages serves static files directly without Jekyll processing.
+
+## Key Data Schemas
+
+### `data/all_verbs.json`
+```json
+{
+  "id": "3283",
+  "binyan": 1,
+  "arabic": "شِرِب",
+  "present": "بِشْرَب",
+  "transliteration": "שִׁרִבּ",
+  "hebrew": "שתה, עישן",
+  "grammar": ["פועל", "זכר", "יחיד", "בניין 1", "שלמים", "פִעִל / בִּפְעַל"]
+}
+```
+
+### `data/source/curated_derivations.json`
+Keyed by string verb ID (`str(verb["id"])`):
+```json
+{
+  "1110": {
+    "masdar": [
+      { "ar": "كِتابَة", "he": "כְּתִיבָה" }
+    ],
+    "derived": [
+      { "ar": "مَكْتَب", "he": "מִשְׂרָד, שׁוּלְחַן כְּתִיבָה", "cat": "place_time" },
+      { "ar": "مَكْتَبَة", "he": "סִפְרִיָּה, חֲנוּת סְפָרִים", "cat": "place_time" },
+      { "ar": "كِتاب", "he": "סֵפֶר", "cat": "other" }
+    ]
+  }
+}
+```
+Supported `"cat"` values (defined in `scripts/derivations.py`): `place_time`, `instrument`, `elative`, `intensive`, `adjective`, `instance`, `other`.
+
+### `data/source/verb_frequencies.json`
+Keyed by string verb ID:
+```json
+{
+  "431": {
+    "rank": 1,
+    "score": 9.6985,
+    "shami_hits": 20269.9,
+    "fpm_pal": 16591.1,
+    "fpm_lev": 24477.8,
+    "fpm_da": 7787.1
+  }
+}
+```
+
+## Frontend Design (`assets/app.js` & `assets/style.css`)
+
+- **Diacritic-insensitive search:** Normalizes Hebrew niqqud (`U+0591–U+05C7`), Arabic harakat (`U+064B–U+065F`), alif variants (`أ إ آ ٱ → ا`), and alif maqsura (`ى → ي`) on both query and index. Pressing `/` focuses global search from anywhere.
+- **Interactive verb tables:** Rendered client-side from compact `window.PAGE_VERBS` JSON embedded in `verbs/index.html` and `binyan/*.html`. Dropdown filters compute live cross-filtered counts; selecting any non-Form-1 Binyan automatically clears and hides the Form 1 pattern dropdown.
+- **Unified transliteration toggle:** Toggling `תעתיק: מוצג / מוסתר` sets `body.hide-tr` (persisted in `localStorage`) and controls every `.tr` element across verb lists, conjugation cells, derived cards, example sentences, and grammar guides.
+- **Cache busting:** Every asset link includes `?v=<sha256[:8]>` so mobile and desktop browsers pick up CSS/JS/data updates immediately after deployment.
+
+## CI/CD & Verification
+
+On every push to `main`, `.github/workflows/pages.yml` runs:
+1. `python -m unittest tests/test_conjugate.py -v` — verifies all 21 core paradigm models, edge cases, passive participle rules, and full conjugation sanity across all 1,411 verbs (including non-empty Hebrew glosses and zero Arabic shadda `U+0651` on Hebrew characters).
+2. `python scripts/build_site.py` — generates all 1,434 pages into `site/`.
+3. `python -m unittest tests/test_site.py -v` — verifies exact page count (`1,434`), search index integrity, zero broken internal links across all 1,434 pages, rich content spot-checks, and zero Arabic shadda characters in generated HTML.
+4. Deploys `site/` to GitHub Pages.
