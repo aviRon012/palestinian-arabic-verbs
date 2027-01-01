@@ -182,9 +182,93 @@ def render_inline_md(text: str) -> str:
     s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", s)
     # Toggleable transliteration stacked under Arabic: {{tr:...}}
     s = re.sub(r"\{\{tr:([^}]+)\}\}", r'<span class="tr">\1</span>', s)
-    # Restore code spans
+    # Keep paired `Arabic`{{tr:...}} together as an inline-flex column so surrounding text stays on one baseline
+    s = re.sub(
+        r"\x00CODE(\d+)\x00<span class=\"tr\">([^<]+)</span>",
+        lambda m: f'<span class="ar-tr-pair">{code_slots[int(m.group(1))]}<span class="tr">{m.group(2)}</span></span>',
+        s,
+    )
+    # Restore remaining code spans
     s = re.sub(r"\x00CODE(\d+)\x00", lambda m: code_slots[int(m.group(1))], s)
     return s
+
+
+def render_toc_label(title: str) -> str:
+    """Render inline Markdown for TOC links without emitting nested <a> tags."""
+    no_links = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", title)
+    return render_inline_md(no_links)
+
+
+_OL_ITEM_RE = re.compile(r"^\d+\.\s+")
+
+
+def _is_list_item(stripped: str) -> bool:
+    return stripped.startswith("- ") or bool(_OL_ITEM_RE.match(stripped))
+
+
+def _parse_md_list(lines: list[str], start: int) -> tuple[str, int]:
+    """Parse an ordered or unordered Markdown list, nesting indented sub-lists inside their parent <li>."""
+    n = len(lines)
+    base_indent = len(lines[start]) - len(lines[start].lstrip(" "))
+    is_ordered = bool(_OL_ITEM_RE.match(lines[start].strip()))
+    tag = "ol" if is_ordered else "ul"
+    items: list[str] = []
+    i = start
+
+    while i < n:
+        stripped = lines[i].strip()
+        if not stripped:
+            break
+        indent = len(lines[i]) - len(lines[i].lstrip(" "))
+        if indent != base_indent:
+            break
+        if is_ordered:
+            if not _OL_ITEM_RE.match(stripped):
+                break
+            item_text = _OL_ITEM_RE.sub("", stripped, count=1)
+        else:
+            if not stripped.startswith("- "):
+                break
+            item_text = stripped[2:].strip()
+
+        i += 1
+        nested_blocks: list[str] = []
+        while i < n:
+            nxt_stripped = lines[i].strip()
+            if not nxt_stripped:
+                break
+            nxt_indent = len(lines[i]) - len(lines[i].lstrip(" "))
+            if nxt_indent > base_indent and _is_list_item(nxt_stripped):
+                sub_html, i = _parse_md_list(lines, i)
+                nested_blocks.append(sub_html)
+            else:
+                break
+
+        items.append(f"<li>{render_inline_md(item_text)}{''.join(nested_blocks)}</li>")
+
+    return f"<{tag}>{''.join(items)}</{tag}>", i
+
+
+def _render_blockquote_lines(q_lines: list[str]) -> str:
+    """Render blockquote inner lines, converting '- ' lines into nested <ul> lists."""
+    blocks: list[str] = []
+    i = 0
+    n = len(q_lines)
+    while i < n:
+        ql = q_lines[i].strip()
+        if not ql:
+            i += 1
+            continue
+        if ql.startswith("- "):
+            bullets = []
+            while i < n and q_lines[i].strip().startswith("- "):
+                bullets.append(q_lines[i].strip()[2:].strip())
+                i += 1
+            blocks.append("<ul>" + "".join(f"<li>{render_inline_md(b)}</li>" for b in bullets) + "</ul>")
+            continue
+        blocks.append(f"<p>{render_inline_md(ql)}</p>")
+        i += 1
+    return "<blockquote>" + "".join(blocks) + "</blockquote>"
 
 
 def parse_markdown_file(path: Path) -> tuple[dict[str, str], str, list[tuple[str, str]]]:
@@ -233,7 +317,7 @@ def parse_markdown_file(path: Path) -> tuple[dict[str, str], str, list[tuple[str
             while i < n and lines[i].strip().startswith(">"):
                 q_lines.append(lines[i].strip().lstrip(">").strip())
                 i += 1
-            out.append("<blockquote>" + "".join(f"<p>{render_inline_md(ql)}</p>" for ql in q_lines if ql) + "</blockquote>")
+            out.append(_render_blockquote_lines(q_lines))
             continue
 
         # Markdown table
@@ -252,22 +336,10 @@ def parse_markdown_file(path: Path) -> tuple[dict[str, str], str, list[tuple[str
             out.append(f'<div class="table-scroll"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
             continue
 
-        # Unordered list
-        if stripped.startswith("- "):
-            items = []
-            while i < n and lines[i].strip().startswith("- "):
-                items.append(lines[i].strip()[2:].strip())
-                i += 1
-            out.append("<ul>" + "".join(f"<li>{render_inline_md(it)}</li>" for it in items) + "</ul>")
-            continue
-
-        # Ordered list
-        if re.match(r"^\d+\.\s+", stripped):
-            items = []
-            while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
-                items.append(re.sub(r"^\d+\.\s+", "", lines[i].strip()))
-                i += 1
-            out.append("<ol>" + "".join(f"<li>{render_inline_md(it)}</li>" for it in items) + "</ol>")
+        # Unordered / Ordered list (supports nested indented sub-lists)
+        if _is_list_item(stripped):
+            list_html, i = _parse_md_list(lines, i)
+            out.append(list_html)
             continue
 
         # Paragraph
@@ -766,7 +838,7 @@ def build_site() -> None:
             "slug": md_path.stem,
             "order": int(meta.get("order", "99")),
             "title": meta.get("title", md_path.stem),
-            "short_title": meta.get("title", md_path.stem).split("—")[0].strip(),
+            "short_title": meta.get("short_title") or meta.get("title", md_path.stem).split("—")[0].strip(),
             "subtitle": meta.get("subtitle", ""),
             "html": body_html,
             "toc": toc,
@@ -911,7 +983,7 @@ def build_site() -> None:
     # -----------------------------------------------------------------------
     about_toc_html = ""
     if about_toc:
-        about_toc_items = "".join(f'<li><a href="#{hid}">{e(htitle)}</a></li>' for hid, htitle in about_toc)
+        about_toc_items = "".join(f'<li><a href="#{hid}">{render_toc_label(htitle)}</a></li>' for hid, htitle in about_toc)
         about_toc_html = f'<nav class="toc-box" aria-label="תוכן העמוד"><strong>בעמוד זה</strong><ul>{about_toc_items}</ul></nav>'
 
     about_body = f"""<nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">דף הבית</a> <span aria-hidden="true">›</span> <span>{e(about_meta.get('title', 'אודות האתר'))}</span></nav>
@@ -972,7 +1044,7 @@ def build_site() -> None:
     for idx, g in enumerate(guides_raw):
         toc_html = ""
         if g["toc"]:
-            toc_items = "".join(f'<li><a href="#{hid}">{e(htitle)}</a></li>' for hid, htitle in g["toc"])
+            toc_items = "".join(f'<li><a href="#{hid}">{render_toc_label(htitle)}</a></li>' for hid, htitle in g["toc"])
             toc_html = f'<nav class="toc-box" aria-label="תוכן העמוד"><strong>בעמוד זה</strong><ul>{toc_items}</ul></nav>'
 
         prev_link = (

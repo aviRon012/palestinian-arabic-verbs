@@ -280,16 +280,43 @@ class TestGeneratedSite(unittest.TestCase):
             self.assertEqual(len(parts), expected_len, f"Bad root {v['root']!r} for binyan {v['binyan']} id={v['id']}")
             self.assertTrue(all(len(p) == 1 for p in parts), f"Malformed root radical in {v['root']!r} id={v['id']}")
 
-        # Verify Markdown inline renderer & JS JSON escaping
+        # Verify Markdown inline renderer, TOC, nested lists & JS JSON escaping
         ext = build_site.render_inline_md("[GitHub](https://example.com)")
         self.assertIn('target="_blank" rel="noopener noreferrer"', ext)
         internal = build_site.render_inline_md("[מדריך](01-intro.html)")
         self.assertNotIn('target="_blank"', internal)
-        self.assertIn('<span class="tr">שִׁרִבּ</span>', build_site.render_inline_md("`شِرِب`{{tr:שִׁרִבּ}}"))
+        paired = build_site.render_inline_md("`شِرِب`{{tr:שִׁרִבּ}}")
+        self.assertIn('<span class="ar-tr-pair">', paired)
+        self.assertIn('<span class="tr">שִׁרִבּ</span>', paired)
+        self.assertNotIn("`", build_site.render_toc_label("זמן הווה (`بِـ`)"))
+        self.assertIn('<code class="ar-code"', build_site.render_toc_label("זמן הווה (`بِـ`)"))
         escaped = build_site._js_json({"s": "</script>\u2028\u2029"})
         self.assertNotIn("</script>", escaped)
         self.assertNotIn("\u2028", escaped)
         self.assertNotIn("\u2029", escaped)
+
+        # Verify generated guides have zero raw backticks in TOC and properly nested lists/blockquotes
+        for gpage in sorted((SITE / "guides").glob("*.html")):
+            gtxt = gpage.read_text(encoding="utf-8")
+            m_toc = re.search(r'<nav class="toc-box"[^>]*>(.*?)</nav>', gtxt, re.S)
+            if m_toc:
+                self.assertNotIn("`", m_toc.group(1), f"Raw backtick leaked into TOC of {gpage.name}")
+        g2_txt = (SITE / "guides" / "02-conjugation-basics.html").read_text(encoding="utf-8")
+        self.assertEqual(g2_txt.count("<ol>"), 1, "Ordered list in Guide 2 should stay unified when items have sub-bullets")
+        g3_txt = (SITE / "guides" / "03-form1-guide.html").read_text(encoding="utf-8")
+        self.assertNotIn("<p>- ", g3_txt, "Blockquote bullets in Guide 3 should render as <ul><li>, not raw '- '")
+        g6_txt = (SITE / "guides" / "06-participles.html").read_text(encoding="utf-8")
+        self.assertEqual(g6_txt.count("<ol>"), 1, "Ordered list in Guide 6 should stay unified when items have sub-bullets")
+
+        # Verify colloquial active participles on أَكَل / أَخَذ and fixed إِجا forms on generated pages
+        p_akal = (SITE / "verbs" / f"{self.by_id['2376']['slug']}.html").read_text(encoding="utf-8")
+        self.assertIn("ماكِل", p_akal)
+        p_akhadh = (SITE / "verbs" / f"{self.by_id['413']['slug']}.html").read_text(encoding="utf-8")
+        self.assertIn("ماخِذ", p_akhadh)
+        p_ija = (SITE / "verbs" / f"{self.by_id['1781']['slug']}.html").read_text(encoding="utf-8")
+        self.assertIn("مَجاش", p_ija)
+        self.assertIn("ييجي", p_ija)
+        self.assertNotIn("مَإِجاش", p_ija)
 
     def test_css_variables_and_themes_complete(self):
         css = (REPO / "assets" / "style.css").read_text(encoding="utf-8")

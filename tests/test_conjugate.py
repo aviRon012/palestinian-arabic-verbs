@@ -101,8 +101,12 @@ class TestBookletParadigms(unittest.TestCase):
             pres_exp={"1s": "بُوكِل", "2ms": "بْتُوكِل", "2fs": "بْتُوكِلي", "3ms": "بُوكِل", "1p": "بْنُوكِل", "3mp": "بُوكِلوا"},
             subj_exp={"1s": "أُوكِل", "3ms": "يُوكِل", "2mp": "تُوكِلوا"},
             imp_exp={"2ms": "كُل", "2fs": "كُلي", "2mp": "كُلوا", "2fp": "كُلِن"},
-            part_exp="آكِل",
+            part_exp="ماكِل",
         )
+        akhadh = conj.conjugate_verb(BY_ID["413"])
+        self.assertEqual(akhadh["participle"]["ms"]["ar"], "ماخِذ")
+        self.assertEqual(akhadh["participle"]["fs"]["ar"], "ماخْذِة")
+        self.assertEqual(akhadh["participle"]["pl"]["ar"], "ماخْذين")
 
     def test_f1_saal_S_aa(self):
         self.check_verb(
@@ -170,10 +174,17 @@ class TestBookletParadigms(unittest.TestCase):
             "1781",
             past_exp={"1s": "إِجيت", "3ms": "إِجا", "3fs": "إِجَت", "1p": "إِجينا", "3mp": "إِجوا"},
             pres_exp={"1s": "باجي", "2ms": "بْتيجي", "3ms": "بيجي", "1p": "بْنيجي", "3mp": "بيجوا"},
-            subj_exp={"1s": "آجي", "2ms": "تيجي", "3ms": "يجي", "3mp": "يجوا"},
+            subj_exp={"1s": "آجي", "2ms": "تيجي", "3ms": "ييجي", "3mp": "ييجوا", "3fp": "ييجِن"},
             imp_exp={"2ms": "تَعال", "2fs": "تَعالي", "2mp": "تَعالوا", "2fp": "تَعالِن"},
+            neg_past_exp={"1s": "مَجيتِش", "2fs": "مَجيتيش", "3ms": "مَجاش", "3fs": "مَجَتِش", "1p": "مَجيناش", "3mp": "مَجوش"},
             part_exp="جاي",
         )
+        res = conj.conjugate_verb(BY_ID["1781"])
+        self.assertEqual(res["subjunctive"]["3ms"]["tr"], "יִיגִ׳י")
+        self.assertEqual(res["neg_imperative"]["2ms"]["ar"], "لا تيجي")
+        self.assertEqual(res["neg_imperative"]["2fs"]["ar"], "لا تيجي")
+        self.assertEqual(res["neg_imperative"]["2mp"]["ar"], "لا تيجوا")
+        self.assertEqual(res["neg_imperative"]["2fp"]["ar"], "لا تيجِن")
 
     def test_f1_habb_G_i(self):
         self.check_verb(

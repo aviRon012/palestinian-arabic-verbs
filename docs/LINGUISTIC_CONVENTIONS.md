@@ -7,7 +7,7 @@ This document describes the Spoken Palestinian Arabic grammatical conventions im
 - **Variety:** Urban/Central & Galilean Spoken Palestinian Arabic (Levantine).
 - **10-pronoun system:** Includes distinct feminine plural forms `إنتن` (*intin*, "you f.pl.") and `هن` (*hin*, "they f.pl."), widely used in the Galilee and rural Palestinian dialects, alongside the shared urban forms `إنتو` (*intu*) and `هم` (*hum*).
 - **Present-tense prefix:** `بِـ` (with `بَـ` for 1s `أنا`, e.g., `بَشْرَب`, `بِشْرَب`, `بِتِشْرَب`).
-- **Negation:** Circumfix `مَـ...ـش` on past and present (`مَشِرِبْتِش`, `مَبَشْرَبِش`); `لا +` subjunctive for negated imperative (`لا تِشْرَب`).
+- **Negation:** Circumfix `مَـ...ـش` on past and present (`مَشِرِبْتِش`, `مَبَشْرَبِش`); drops prosthetic `اِ`/`إِ` on Forms 7–10/Q4 and irregular `إِجا` (`مَشْتَغَلِش`, `مَجاش`, `مَجيتِش`); `لا +` subjunctive for negated imperative (`لا تِشْرَب`, `لا تيجي`).
 - **Future / Subjunctive:** Prefixless subjunctive (`أَشْرَب`, `تِشْرَب`, `يِشْرَب`, ...) used after `رَح` (future) and modal/auxiliary words (`بِدّي`, `لازِم`, `مُمْكِن`).
 
 ## Binyan Numbering (13 Binyanim)
@@ -56,7 +56,7 @@ Every Form 1 verb is assigned to one of 18 deterministic patterns, displayed in 
 
 ## Participles & Derived Words
 
-- **Active Participle (`בינוני פועל`):** Generated for all verbs across 4 forms (`ms`, `fs`, `pl`, `fp`). Stative/feeling Form 1 verbs also display their colloquial `فَعْلان` column (`تَعْبان`, `زَعْلان`, `فَرْحان`, etc.).
+- **Active Participle (`בינוני פועל`):** Generated for all verbs across 4 forms (`ms`, `fs`, `pl`, `fp`), including colloquial `مـ`-prefixed forms for `أَكَل / أَخَذ` (`ماكِل`, `ماخِذ`). Stative/feeling Form 1 verbs also display their colloquial `فَعْلان` column (`تَعْبان`, `زَعْلان`, `فَرْحان`, etc.).
 - **Passive Participle (`בינוני פעול`):** Generated for transitive verbs in Forms 1, 2, 3, 4, 8, 10, and Q1 (`مَفْعول` in Form 1; `مُـ...ـَـ` in derived forms). Intransitive/reflexive Binyanim (Forms 5, 6, 7, 9, Q2, Q4) and explicitly curated intransitive verbs in Forms 1–4/8/10 do not display a passive participle.
 - **Verbal Nouns (`שם פעולה / מַצְדַר`) & Derived Words:** Curated semantically per verb in `data/source/curated_derivations.json` (never blindly matched by root regex), excluding participles already shown in the participle table. Derived nouns/adjectives are tagged into 7 morphological categories:
   1. `place_time` — Noun of place/time (`اسم مكان/زمان`, e.g., `مَكْتَب`)

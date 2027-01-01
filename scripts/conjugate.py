@@ -513,13 +513,13 @@ def conjugate_present_and_subjunctive(verb: dict[str, Any]) -> tuple[dict[str, s
             "1s":  "آجي",
             "2ms": "تيجي",
             "2fs": "تيجي",
-            "3ms": "يجي",
+            "3ms": "ييجي",
             "3fs": "تيجي",
             "1p":  "نيجي",
             "2mp": "تيجوا",
             "2fp": "تيجِن",
-            "3mp": "يجوا",
-            "3fp": "يجِن",
+            "3mp": "ييجوا",
+            "3fp": "ييجِن",
         }
         return pres, subj
 
@@ -651,8 +651,8 @@ def conjugate_present_and_subjunctive(verb: dict[str, Any]) -> tuple[dict[str, s
 def negate_form(word: str, binyan: int = 1) -> str:
     """Apply Spoken Palestinian circumfix negation مَـ...ـش to a past or present verb."""
     w = word
-    # Drop prosthetic alif on past F7/F8/F9/F10/Q4 (اِشْتَغَل -> مَشْتَغَلِش)
-    if binyan in (7, 8, 9, 10, 14):
+    # Drop prosthetic alif on past F7/F8/F9/F10/Q4 (اِشْتَغَل -> مَشْتَغَلِش) and irregular إِجا (إِجا -> مَجاش)
+    if binyan in (7, 8, 9, 10, 14) or w.startswith("إِ"):
         if w.startswith(("اِ", "إِ")):
             w = w[2:]
         elif w.startswith(("ا", "إ")):
@@ -789,13 +789,14 @@ def generate_participle(verb: dict[str, Any]) -> dict[str, Any]:
                 "falan": extra_falan,
             }
         if pat == "HAMZA":
+            # Spoken Palestinian active participles of أَكَل and أَخَذ take مـ: ماكِل / ماخِذ
             c = list(bare)
             c2, c3 = c[1], c[2]
             return {
-                "ms": f"آ{c2}{KASRA}{c3}",
-                "fs": f"آ{c2}{SUKUN}{c3}ِة",
-                "pl": f"آ{c2}{SUKUN}{c3}ين",
-                "fp": f"آ{c2}{SUKUN}{c3}ات",
+                "ms": f"ما{c2}{KASRA}{c3}",
+                "fs": f"ما{c2}{SUKUN}{c3}ِة",
+                "pl": f"ما{c2}{SUKUN}{c3}ين",
+                "fp": f"ما{c2}{SUKUN}{c3}ات",
                 "falan": extra_falan,
             }
         # Sound & Initial-Waw

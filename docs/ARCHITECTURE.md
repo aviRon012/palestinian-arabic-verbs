@@ -39,7 +39,7 @@ flowchart TD
 
 ### 3. Static Site Generation (`scripts/build_site.py`)
 - Automatically runs `scripts/enrich_verbs.py` first if `data/enriched_verbs.json` (gitignored build artifact) is missing or older than any source file.
-- Reads `data/enriched_verbs.json`, `content/about.md`, and `content/guides/01-intro.md` .. `07-modals-and-auxiliaries.md` (parsed with a lightweight built-in Markdown renderer supporting headings/TOC, tables, blockquotes, lists, and inline `{{tr:...}}` toggleable transliteration tokens).
+- Reads `data/enriched_verbs.json`, `content/about.md`, and `content/guides/01-intro.md` .. `07-modals-and-auxiliaries.md` (parsed with a lightweight built-in Markdown renderer supporting optional `short_title` frontmatter, formatted TOC headings, tables, blockquotes with nested lists, indented sub-lists, and inline `{{tr:...}}` toggleable transliteration pairs).
 - Copies `assets/style.css`, `assets/app.js`, `assets/favicon.svg`, and `assets/og-card.png`, computing 8-character SHA-256 cache-busting query strings (`?v=<hash>`) for CSS, JS, and `search-data.js`.
 - Generates **1,435 HTML pages** into `site/`:
   - `site/index.html` — Home page with grammar guide cards and triliteral + quadriliteral Binyan grids.
