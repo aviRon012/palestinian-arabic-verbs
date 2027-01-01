@@ -365,15 +365,18 @@ body.hide-tr .tr { display: none !important; }
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
   min-height: calc(100vh - var(--header-h));
+  min-height: calc(100dvh - var(--header-h));
 }
 .sidebar {
   position: sticky;
   top: var(--header-h);
   height: calc(100vh - var(--header-h));
+  height: calc(100dvh - var(--header-h));
   overflow-y: auto;
+  overscroll-behavior: contain;
   border-inline-end: 1px solid var(--line);
   background: var(--bg-soft);
-  padding: 16px 14px 32px;
+  padding: 16px 14px calc(32px + env(safe-area-inset-bottom, 0px));
 }
 .nav-section { margin-bottom: 18px; }
 .nav-title {
@@ -1056,6 +1059,7 @@ tbody tr:hover { background: var(--bg-hover); }
   position: fixed;
   inset: 0;
   background: rgb(0 0 0 / .45);
+  touch-action: none;
   z-index: 55;
 }
 .backdrop.open { display: block; }
@@ -1066,6 +1070,9 @@ tbody tr:hover { background: var(--bg-hover); }
   .sidebar {
     position: fixed;
     top: var(--header-h);
+    bottom: 0;
+    height: auto;
+    max-height: calc(100dvh - var(--header-h));
     inset-inline-start: 0;
     width: min(82vw, 300px);
     z-index: 60;
