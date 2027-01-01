@@ -4,7 +4,7 @@
 Tests:
   1. All 21 paradigm model verbs from the course booklet (Forms 1-10)
   2. Weak, hollow, geminate, initial-waw, initial-hamza, quadriliteral, and irregular edge cases
-  3. Exhaustive sanity & diacritic-hygiene checks across all 1,402 verbs in data/all_verbs.json
+  3. Exhaustive sanity & diacritic-hygiene checks across all 1,411 verbs in data/all_verbs.json
 """
 import json
 import re
@@ -400,7 +400,7 @@ class TestEdgeCases(unittest.TestCase):
             self.assertIsNone(pp, f"Intransitive/passive verb {vid} ({BY_ID[vid]['arabic']}) should NOT have passive participle")
 
 
-class TestAll1402VerbsSanity(unittest.TestCase):
+class TestAllVerbsSanity(unittest.TestCase):
     """Run the conjugator across EVERY SINGLE verb in data/all_verbs.json."""
 
     def test_all_verbs_conjugate_cleanly(self):

@@ -118,9 +118,11 @@
   // 4. Text normalization for Hebrew + Arabic diacritic-insensitive search
   const norm = (s) => (s || "")
     .normalize("NFC")
+    .replace(/\u05BE(?=\S)(?![,;:])/g, " ")
     .replace(/[\u0591-\u05C7\u064B-\u065F\u0670\u0640׳'״".]/g, "")
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ى/g, "ي")
+    .replace(/\s+/g, " ")
     .toLowerCase()
     .trim();
 

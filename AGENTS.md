@@ -17,7 +17,7 @@ This file is the authoritative project guide for AI coding agents working on thi
 
 1. **Stay strictly inside `Verbs/`:** Never read, depend on, or modify any files outside `Verbs/` (this repository is 100% self-contained).
 2. **Zero third-party copyrighted prose:** Never commit raw scraped third-party dictionary snapshots, external URLs (`madrasafree`), or unused legacy prose fields (`definition`, `usage`, `phrases`, `note`, `url`, `urls`, `source_ids`) into `data/`. Enforced automatically by `test_zero_legacy_third_party_prose_in_public_datasets`.
-3. **Never commit `site/`:** `site/` is gitignored and built fresh by GitHub Actions on push to `main`.
+3. **Never commit generated outputs (`site/` or `data/enriched_verbs.json`):** Both are gitignored and rebuilt fresh by GitHub Actions on push to `main`.
 4. **Python standard library only:** All scripts and tests require only Python 3.10+ (zero `pip` or Node runtime dependencies).
 5. **Windows PowerShell 5.1:** Do not use `&&`/`||` chaining in PowerShell 5.1 (use `;` and check `$LASTEXITCODE`). For non-trivial Python one-offs, write a `.py` file rather than fighting inline shell quoting.
 
@@ -27,7 +27,7 @@ This file is the authoritative project guide for AI coding agents working on thi
 
 ```text
 Verbs/
-├── .github/workflows/pages.yml        # CI: build_site.py -> unittest discover -> GitHub Pages deploy
+├── .github/workflows/pages.yml        # CI: enrich_verbs.py -> build_site.py -> unittest discover -> Pages deploy
 ├── assets/
 │   ├── style.css                      # RTL theme system (6 themes), responsive tables, slot chips
 │   ├── app.js                         # Instant ARIA search, URL-synced filters, toggles, persistence
@@ -39,7 +39,7 @@ Verbs/
 ├── data/
 │   ├── all_verbs.{json,csv}           # 1,411 canonical 3ms lemmas (clean factual schema)
 │   ├── form1_verbs.{json,csv}         # 516 Form 1 canonical lemmas
-│   ├── enriched_verbs.json            # Full precomputed dataset consumed by build_site.py
+│   ├── enriched_verbs.json            # Generated precomputed dataset (gitignored; auto-rebuilt if stale)
 │   └── source/
 │       ├── curated_glosses.json       # 1,411 concise 3ms past-tense Hebrew headline glosses
 │       ├── curated_senses.json        # 1,411 verbs: senses, Option-B patterns, examples, notes
@@ -56,7 +56,7 @@ Verbs/
 └── tests/
     ├── test_conjugate.py              # 24 tests: paradigm models, edge cases, passive participles
     ├── test_senses.py                 # 8 tests: senses, slots, glosses, variants, symmetric relations
-    └── test_site.py                   # 5 tests: page count, zero broken links, a11y, zero legacy leaks
+    └── test_site.py                   # 6 tests: page count, zero broken links, a11y, sync & zero leaks
 ```
 
 ### Build & Test Commands
@@ -64,17 +64,18 @@ Verbs/
 Run from `Verbs/`:
 
 ```powershell
-# Only when editing data/all_verbs.json, data/source/*.json, scripts/conjugate.py, or scripts/derivations.py:
+# Recomputes data/enriched_verbs.json explicitly (also auto-triggered by build_site.py when source inputs change):
 python scripts/enrich_verbs.py
 
 # Always run after any data, script, guide, CSS, or JS edit:
 python scripts/build_site.py
 
-# Full verification suite (37 tests — must be 100% green before committing/pushing):
+# Full verification suite (38 tests — must be 100% green before committing/pushing):
 python -m unittest discover -s tests -v
 ```
 
-- Editing only `assets/*`, `content/*`, or `scripts/build_site.py` does **not** require re-running `enrich_verbs.py`.
+- `build_site.py` automatically runs `enrich_verbs.py` whenever `data/enriched_verbs.json` is missing or older than any source input (`data/all_verbs.json`, `data/source/*.json`, `scripts/conjugate.py`, `scripts/derivations.py`, `scripts/enrich_verbs.py`).
+- Editing only `assets/*`, `content/*`, or `scripts/build_site.py` reuses the existing `data/enriched_verbs.json`.
 - Total generated HTML pages in `site/`: **1,435** (`1` home + `1` about + `1` 404 + `7` guides + `13` Binyan pages + `1` master verb index + `1,411` verb pages), plus `sitemap.xml`, `robots.txt`, `.nojekyll`, and `assets/search-data.js` (`1,432` search entries).
 
 ---
@@ -90,7 +91,7 @@ python -m unittest discover -s tests -v
 ### Conjugation & Participles (`scripts/conjugate.py`)
 - **10 pronouns:** `أنا`, `إنتَ`, `إنتِ`, `هو`, `هي`, `إحنا`, `إنتو`, `إنتن`, `هم`, `هن` across `past`, `neg_past` (`مَـ...ـش`), `present` (`بِـ`), `neg_present`, and `subjunctive` (`رَح / بِدّي +`).
 - **4-form imperative & neg_imperative:** `إنتَ`, `إنتِ`, `إنتو`, `إنتن`.
-- **4-form participles:** `ms`, `fs`, `pl`, `fp` for active participle (`בינוני פועל`), Form 1 feeling adjective (`فَعْلان`) where applicable, and passive participle (`בינוני פעול`) where semantically valid (intransitive exclusions live in `NO_PASSIVE_PARTICIPLE_IDS`). Rendered in transposed layout (rows = gender/number, columns = participle types).
+- **4-form participles:** `ms`, `fs`, `pl`, `fp` for active participle (`בינוני פועל`), Form 1 feeling adjective (`فَعْلان`) where applicable, and passive participle (`בינוני פעול`) where semantically valid (eligibility lives in `PASSIVE_EXCLUDE_F1`–`PASSIVE_EXCLUDE_F4` and `PASSIVE_ALLOW_F5_F6` / `PASSIVE_ALLOW_F8` / `PASSIVE_ALLOW_F10` in `scripts/conjugate.py`). Rendered in transposed layout (rows = gender/number, columns = participle types).
 
 ### Hebrew Transliteration Safety (Strictly Tested!)
 1. **Zero Arabic combining marks (`U+064B–U+065F`, especially shadda `U+0651`) on Hebrew letters** — breaks mobile fonts with tofu boxes. Always run `conj.clean_hebrew_tr(...)`.
@@ -137,7 +138,6 @@ python -m unittest discover -s tests -v
 
 ## 6. Definition of Done Before Pushing
 
-1. Rebuild `enriched_verbs.json` if any source data or engine script changed (`python scripts/enrich_verbs.py`).
-2. Rebuild static output (`python scripts/build_site.py`).
-3. Run the entire test suite (`python -m unittest discover -s tests -v`) and verify all tests pass with 0 failures.
-4. Commit cleanly inside `Verbs/` (confirm `site/` is untracked/ignored) and push to `origin main`.
+1. Rebuild static output (`python scripts/build_site.py`, which automatically re-runs `enrich_verbs.py` whenever source data or engine scripts changed).
+2. Run the entire test suite (`python -m unittest discover -s tests -v`) and verify all tests pass with 0 failures.
+3. Commit cleanly inside `Verbs/` (confirm `site/` and `data/enriched_verbs.json` remain gitignored) and push to `origin main`.

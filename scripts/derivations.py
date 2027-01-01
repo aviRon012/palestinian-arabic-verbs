@@ -64,8 +64,6 @@ def generate_masdar_f2_10(v: dict[str, Any]) -> str | None:
     if b == 1:
         return None
     if b == 2:
-        if "מרובע" in gz:
-            return None if 'ל"י/ל"א' in gz else (ar + "ِة")
         if 'ל"י/ל"א' in gz:
             return f"تَ{bare[0]}ْ{bare[1]}ِيِة" if len(bare) == 3 else None
         if len(bare) == 3:
@@ -91,8 +89,6 @@ def generate_masdar_f2_10(v: dict[str, Any]) -> str | None:
     if b == 5:
         stem = re.sub(r"^ت[\u064B-\u065F]*", "", ar)
         sb = strip_d(stem)
-        if "מרובע" in gz and len(sb) == 4:
-            return f"تَ{sb[0]}َ{sb[1]}ْ{sb[2]}ُ{sb[3]}"
         if 'ל"י/ל"א' in gz and len(sb) == 3:
             return f"تَ{sb[0]}َ{sb[1]}ِّي"
         if len(sb) == 3:

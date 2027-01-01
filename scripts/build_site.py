@@ -2,18 +2,19 @@
 """Static documentation website generator for Spoken Palestinian Arabic Verbs.
 
 Reads (self-contained inside Verbs/, works identically locally and on GitHub Actions):
-  - data/enriched_verbs.json
-  - content/guides/*.md
-  - assets/style.css, assets/app.js
+  - data/enriched_verbs.json (auto-rebuilt via enrich_verbs.py if missing or stale)
+  - content/guides/*.md + content/about.md
+  - assets/style.css, assets/app.js, assets/favicon.svg, assets/og-card.png
 
-Produces into site/:
+Produces into site/ (1,435 HTML pages + sitemap.xml + robots.txt + search-data.js):
   - index.html                      (Landing page with Binyan grid & guide cards)
   - about.html                      (About page: purpose, usage guide & credits)
+  - 404.html                        (Custom Hebrew 404 page)
   - guides/<slug>.html              (7 structured Hebrew grammar guides)
   - binyan/<1..10|q1|q2|q4>.html    (13 Binyan overview pages + model tables + interactive verb lists)
   - verbs/index.html                (Master searchable 1,411-verb dictionary)
   - verbs/<slug>.html               (1,411 dedicated verb conjugation pages)
-  - assets/style.css, app.js, search-data.js
+  - assets/style.css, app.js, search-data.js, favicon.svg, og-card.png
 """
 from __future__ import annotations
 
@@ -669,7 +670,7 @@ def render_interactive_table_widget(
     html_block = f"""<div id="verb-table-app" data-verb-prefix="{verb_prefix}">
   <div class="filter-panel">
     <div class="filter-bar">
-      <input id="vt-q" type="search" dir="auto" aria-label="סינון טבלה" placeholder="סינון לפי עברית, ערבית, תעתיק, שורש או ביטוי...">
+      <input id="vt-q" type="search" dir="auto" aria-label="סינון טבלה" placeholder="סינון לפי עברית, ערבית, תעתיק או שורש...">
       <button id="vt-clear" type="button">נקה סינון</button>
     </div>
     <div id="vt-groups"></div>
@@ -703,9 +704,28 @@ def render_interactive_table_widget(
 # Page Builders
 # ---------------------------------------------------------------------------
 
+def ensure_enriched_fresh() -> Path:
+    """Rebuild data/enriched_verbs.json automatically if missing or older than any source input."""
+    enriched_path = DATA_DIR / "enriched_verbs.json"
+    inputs = [
+        DATA_DIR / "all_verbs.json",
+        *sorted((DATA_DIR / "source").glob("*.json")),
+        HERE / "conjugate.py",
+        HERE / "derivations.py",
+        HERE / "enrich_verbs.py",
+    ]
+    newest_src = max(p.stat().st_mtime for p in inputs if p.exists())
+    if not enriched_path.exists() or enriched_path.stat().st_mtime < newest_src:
+        print("Rebuilding data/enriched_verbs.json from source inputs...")
+        import enrich_verbs  # noqa: E402
+        enrich_verbs.main()
+    return enriched_path
+
+
 def build_site() -> None:
     t0 = time.perf_counter()
-    verbs: list[dict[str, Any]] = json.loads((DATA_DIR / "enriched_verbs.json").read_text(encoding="utf-8"))
+    enriched_path = ensure_enriched_fresh()
+    verbs: list[dict[str, Any]] = json.loads(enriched_path.read_text(encoding="utf-8"))
     by_id = {str(v["id"]): v for v in verbs}
     by_slug = {v["slug"]: v for v in verbs}
     by_binyan: dict[int, list[dict[str, Any]]] = defaultdict(list)
@@ -927,7 +947,7 @@ def build_site() -> None:
     )
 
     # -----------------------------------------------------------------------
-    # 3. Build 6 Grammar Guide Pages (site/guides/*.html)
+    # 3. Build 7 Grammar Guide Pages (site/guides/*.html)
     # -----------------------------------------------------------------------
     for idx, g in enumerate(guides_raw):
         toc_html = ""
@@ -969,7 +989,7 @@ def build_site() -> None:
         )
 
     # -----------------------------------------------------------------------
-    # 4. Build 11 Binyan Pages (site/binyan/*.html)
+    # 4. Build 13 Binyan Pages (site/binyan/*.html)
     # -----------------------------------------------------------------------
     for idx, b in enumerate(BINYAN_ORDER):
         bm = BINYAN_META[b]

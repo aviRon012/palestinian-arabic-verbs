@@ -38,17 +38,18 @@ flowchart TD
 - Generates clean phonetic ASCII `past-present` URL slugs with doubled consonants on shadda (`slug`, e.g., `shirib-bishrab`, `khallas-bikhallis`, `dar-bidur` vs. `dar-bidir`).
 
 ### 3. Static Site Generation (`scripts/build_site.py`)
-- Reads `data/enriched_verbs.json` and `content/guides/01-intro.md` .. `07-modals-and-auxiliaries.md` (parsed with a lightweight built-in Markdown renderer supporting headings/TOC, tables, blockquotes, lists, and inline `{{tr:...}}` toggleable transliteration tokens).
-- Copies `assets/style.css`, `assets/app.js`, and `assets/favicon.svg`, computing 8-character SHA-256 cache-busting query strings (`?v=<hash>`) for CSS, JS, and `search-data.js`.
-- Generates **1,434 HTML pages** into `site/`:
+- Automatically runs `scripts/enrich_verbs.py` first if `data/enriched_verbs.json` (gitignored build artifact) is missing or older than any source file.
+- Reads `data/enriched_verbs.json`, `content/about.md`, and `content/guides/01-intro.md` .. `07-modals-and-auxiliaries.md` (parsed with a lightweight built-in Markdown renderer supporting headings/TOC, tables, blockquotes, lists, and inline `{{tr:...}}` toggleable transliteration tokens).
+- Copies `assets/style.css`, `assets/app.js`, `assets/favicon.svg`, and `assets/og-card.png`, computing 8-character SHA-256 cache-busting query strings (`?v=<hash>`) for CSS, JS, and `search-data.js`.
+- Generates **1,435 HTML pages** into `site/`:
   - `site/index.html` — Home page with grammar guide cards and triliteral + quadriliteral Binyan grids.
-  - `site/about.html` — About page explaining the site's purpose, usage guide, and credits.
+  - `site/about.html` — About page explaining the site's purpose, usage guide, AI disclaimer, and credits.
+  - `site/404.html` — Custom Hebrew 404 page with root-relative asset paths.
   - `site/guides/*.html` (7 pages) — Structured Hebrew grammar guides with automatic table of contents and prev/next navigation.
   - `site/binyan/*.html` (13 pages: `1.html`–`10.html`, `q1.html`, `q2.html`, `q4.html`) — Binyan overview, 10-pronoun model paradigm, and interactive filterable verb list.
   - `site/verbs/index.html` (1 page) — Full frequency-ranked master dictionary of all 1,411 verbs.
   - `site/verbs/<slug>.html` (1,411 pages) — Dedicated page for every verb with collapsible persisted sections: structured senses & examples, combined 10-pronoun conjugations + imperative & participles, verbal noun & derived words, same-root sibling verbs, and symmetric synonyms/antonyms (plus structured pronunciation/conjugation variants under the hero when applicable).
-- Writes `site/assets/search-data.js` powering instant global search across all guides, Binyanim, and verbs.
-- Writes `site/.nojekyll` so GitHub Pages serves static files directly without Jekyll processing.
+- Writes `site/assets/search-data.js`, `site/sitemap.xml`, `site/robots.txt`, and `site/.nojekyll`.
 
 ## Key Data Schemas
 
@@ -76,12 +77,12 @@ Keyed by string verb ID (`str(verb["id"])`):
     "derived": [
       { "ar": "مَكْتَب", "he": "מִשְׂרָד, שׁוּלְחַן כְּתִיבָה", "cat": "place_time" },
       { "ar": "مَكْتَبَة", "he": "סִפְרִיָּה, חֲנוּת סְפָרִים", "cat": "place_time" },
-      { "ar": "كِتاب", "he": "סֵפֶר", "cat": "other" }
+      { "ar": "كاتِب", "he": "סוֹפֵר", "cat": "intensive" }
     ]
   }
 }
 ```
-Supported `"cat"` values (defined in `scripts/derivations.py`): `place_time`, `instrument`, `elative`, `intensive`, `adjective`, `instance`, `other`.
+Supported `"cat"` values (defined in `scripts/derivations.py`): `place_time`, `instrument`, `elative`, `intensive`, `stative_adj`, `instance`, `manner`.
 
 ### `data/source/verb_frequencies.json`
 Keyed by string verb ID:
@@ -108,7 +109,7 @@ Keyed by string verb ID:
 ## CI/CD & Verification
 
 On every push to `main`, `.github/workflows/pages.yml` runs:
-1. `python -m unittest tests/test_conjugate.py -v` — verifies all 21 core paradigm models, edge cases, passive participle rules, and full conjugation sanity across all 1,411 verbs (including non-empty Hebrew glosses and zero Arabic shadda `U+0651` on Hebrew characters).
-2. `python scripts/build_site.py` — generates all 1,434 pages into `site/`.
-3. `python -m unittest tests/test_site.py -v` — verifies exact page count (`1,434`), search index integrity, zero broken internal links across all 1,434 pages, rich content spot-checks, and zero Arabic shadda characters in generated HTML.
+1. `python scripts/enrich_verbs.py` — generates a fresh `data/enriched_verbs.json` directly from canonical sources (`data/all_verbs.json`, `data/source/*.json`, `scripts/conjugate.py`, and `scripts/derivations.py`).
+2. `python scripts/build_site.py` — generates all 1,435 HTML pages, `sitemap.xml`, `robots.txt`, and `assets/search-data.js` into `site/`.
+3. `python -m unittest discover -s tests -v` — runs all 38 tests across `test_conjugate.py`, `test_senses.py`, and `test_site.py` (paradigms, edge cases, passive participles, senses/slots, glosses, variants, symmetric relations, exact page count `1,435`, zero broken internal links, canonical JSON/CSV sync, and mobile Hebrew font safety).
 4. Deploys `site/` to GitHub Pages.

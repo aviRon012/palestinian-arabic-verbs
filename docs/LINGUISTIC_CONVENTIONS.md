@@ -50,21 +50,22 @@ Every Form 1 verb is assigned to one of 18 deterministic patterns, displayed in 
 | **Sound (`שלמים`)** | `S_ia`, `S_ai`, `S_au`, `S_aa`, `S_ii` | `שִרִבּ / בִּשְרַבּ`, `עַזַף / בִּעְזִף`, `דַרַס / בִּדְרֻס`, `סַאַל / בִּסְאַל`, `עִרִף / בִּעְרִף` | `شِرِب`, `عَزَف`, `دَرَس`, `سَأَل`, `عِرِف` |
 | **Hollow (`חולים`)** | `H_u`, `H_i`, `H_a` | `רַאח / בִּרוּח`, `עַאש / בִּעִיש`, `נַאם / בִּנַאם` | `راح`, `عاش`, `نام` |
 | **Final-weak (`חולים`)** | `FW_ai`, `FW_ia`, `FW_aa` | `חַכַּא / בִּחְכִּי`, `נִסִי / בִּנְסַא`, `קַרַא / בִּקְרַא` | `حَكَى`, `نِسِي`, `قَرَأ` |
-| **Geminate (`כפולים`)** | `G_i`, `G_u`, `G_a` | `חַבּ / בִּחִבּ`, `חַט / בִּחֻט`, `צַ'ל / בִּצַ'ל` | `حَبّ`, `حَطّ`, `ضَلّ` |
-| **Initial-weak (`חולים`)** | `IW_a`, `IW_i`, `HAMZA` | `וִצִל / בּוּצַל`, `וַעַד / בּוּעִד`, `אַכַּל / בּוּכִּל` | `وِصِل`, `وَعَد`, `أَكَل` |
-| **Irregular (`חריג`)** | `IRREG` | `אִגַ'א / בִּיגִ'י` | `أَجَى` |
+| **Geminate (`כפולים`)** | `G_i`, `G_u`, `G_a` | `חַבּ / בִּחִבּ`, `חַט / בִּחֻט`, `צַ׳ל / בִּצַ׳ל` | `حَبّ`, `حَطّ`, `ضَلّ` |
+| **Initial-weak (`חולים`)** | `W_ia`, `W_ai`, `HAMZA` | `וִצִל / בּוּצַל`, `וַעַד / בּוּעִד`, `אַכַּל / בּוּכִּל` | `وِصِل`, `وَعَد`, `أَكَل` |
+| **Irregular (`חריג`)** | `IRREG` | `אִגַ׳א / בִּיגִ׳י` | `إِجا` |
 
 ## Participles & Derived Words
 
 - **Active Participle (`בינוני פועל`):** Generated for all verbs across 4 forms (`ms`, `fs`, `pl`, `fp`). Stative/feeling Form 1 verbs also display their colloquial `فَعْلان` column (`تَعْبان`, `زَعْلان`, `فَرْحان`, etc.).
 - **Passive Participle (`בינוני פעול`):** Generated for transitive verbs in Forms 1, 2, 3, 4, 8, 10, and Q1 (`مَفْعول` in Form 1; `مُـ...ـَـ` in derived forms). Intransitive/reflexive Binyanim (Forms 5, 6, 7, 9, Q2, Q4) and explicitly curated intransitive verbs in Forms 1–4/8/10 do not display a passive participle.
-- **Verbal Nouns (`שם פעולה / מַצְדַר`) & Derived Words:** Curated semantically per verb in `data/source/curated_derivations.json` (never blindly matched by root regex), excluding participles already shown in the participle table. Derived nouns/adjectives are tagged into 6 morphological categories:
+- **Verbal Nouns (`שם פעולה / מַצְדַר`) & Derived Words:** Curated semantically per verb in `data/source/curated_derivations.json` (never blindly matched by root regex), excluding participles already shown in the participle table. Derived nouns/adjectives are tagged into 7 morphological categories:
   1. `place_time` — Noun of place/time (`اسم مكان/زمان`, e.g., `مَكْتَب`)
   2. `instrument` — Noun of instrument (`اسم آلة`, e.g., `مِفْتاح`)
   3. `elative` — Elative / comparative-superlative (`اسم تفضيل`, e.g., `أَكْبَر`)
   4. `intensive` — Intensive / occupational (`صيغة مبالغة`, e.g., `خَبّاز`, `كَدّاب`)
-  5. `adjective` — Assimilated adjective (`صفة مشبهة`, e.g., `كَبير`, `قَديم`)
-  6. `instance` — Noun of instance / manner (`اسم مرة / هيئة`, e.g., `ضَرْبَة`)
+  5. `stative_adj` — Assimilated / stative adjective (`صفة مشبهة`, e.g., `كَبير`, `قَديم`)
+  6. `instance` — Noun of instance (`اسم مرة`, e.g., `ضَرْبَة`)
+  7. `manner` — Noun of manner (`اسم هيئة`, e.g., `مِشْيِة`)
 
 ## Hebrew Transliteration & Mobile Font Safety
 

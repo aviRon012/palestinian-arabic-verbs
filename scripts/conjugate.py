@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
 """Spoken Palestinian Arabic 10-pronoun verb conjugation engine.
 
-Generates full, vocalized conjugation tables for all 1,402 canonical 3ms verbs
-across Forms 1-10 (plus quadriliterals and irregular verbs):
+Generates full, vocalized conjugation tables for all 1,411 canonical 3ms verbs
+across triliteral Forms 1-10 and quadriliteral Forms Q1, Q2, and Q4:
   - Past (10 pronouns)
   - Negated Past (10 pronouns, مَـ...ـش)
   - Present / Indicative (10 pronouns, بِـ)
   - Negated Present (10 pronouns, مَـ...ـش)
   - Future / Subjunctive (10 pronouns, bare stem used after رَح / بِدّي / لازِم)
-  - Imperative (2ms, 2fs, 2mp) + Negated Imperative (لا + subjunctive)
-  - Active Participle (بيנוני פועל: m.sg, f.sg, pl — plus فَعْلان where applicable)
+  - Imperative (2ms, 2fs, 2mp, 2fp) + Negated Imperative (لا + subjunctive)
+  - Active Participle (بيנוני פועל: ms, fs, pl, fp — plus فَعْلان where applicable)
+  - Passive Participle (بيנוני פעול: ms, fs, pl, fp — where semantically valid)
   - Automatic Hebrew transliteration for every conjugated form.
 
 Dialect conventions follow Spoken Palestinian Arabic (aligned with the course booklet):
@@ -230,7 +231,7 @@ def get_f1_pattern(verb: dict[str, Any]) -> str:
 
 
 def get_gzarot(verb: dict[str, Any]) -> set[str]:
-    gz = {"שלמים", 'ע"ו/ע"י', 'ל"י/ל"א', "כפולים", 'פ"ו', 'פ"א', "מרובע", "חריג"}
+    gz = {"שלמים", 'ע"ו/ע"י', 'ל"י/ל"א', "כפולים", 'פ"ו', 'פ"א', "חריג"}
     return {g for g in verb.get("grammar", []) if g in gz}
 
 
@@ -308,11 +309,6 @@ def _replace_last_short_vowel(s: str, new_v: str) -> str:
     has_shadda = SHADDA in chunk
     rep = cons + (SHADDA if has_shadda else "") + new_v
     return s[:pen.start()] + rep + s[pen.end():]
-
-
-def _drop_penultimate_short_vowel_if_open(s: str) -> str:
-    """Optional light syncope for cleaner spoken forms (e.g., شِرِب + وا -> شِرْبوا)."""
-    return s
 
 
 # ---------------------------------------------------------------------------
@@ -608,7 +604,7 @@ def conjugate_present_and_subjunctive(verb: dict[str, Any]) -> tuple[dict[str, s
     # - Forms 2 & 3 (فَكِّر, حاوِل, صَفْرِن): stem starts with CV -> prefix takes sukun in present (بِتْفَكِّر / بِنْفَكِّر) and bare in subj (تْفَكِّر / يْفَكِّر / نْفَكِّر)
     # - Form 1 Hollow (روح / عيش / نام) & Form 4 Hollow (ريد / ضيف): stem starts with C+long -> بِتْروح / تْروح / يْروح / نْروح
     # - Form 1 Geminate (حِبّ / رُدّ / ضَلّ) & Form 4 Geminate (صِرّ): stem starts with CV -> بِتْحِبّ / تْحِبّ / يْحِبّ / نْحِبّ (or تِحِبّ)
-    # - Form 1 Sound / Final-Weak & Form 4 Sound / FW & Forms 5, 6, 7, 8, 9, 10, B0: stem starts with Cْ (cluster) -> prefix takes kasra (بِتِشْرَب / تِشْرَب / يِشْرَب / نِشْرَب; بِتِتْرَيَّح / تِتْرَيَّح; بِتِشْتِغِل / تِشْتِغِل)
+    # - Form 1 Sound / Final-Weak & Form 4 Sound / FW & Forms 5, 6, 7, 8, 9, 10, Q2, Q4: stem starts with Cْ (cluster) -> prefix takes kasra (بِتِشْرَب / تِشْرَب / يِشْرَب / نِشْرَب; بِتِتْرَيَّح / تِتْرَيَّح; بِتِشْتِغِل / تِشْتِغِل)
     open_cv_stem = (
         b in (2, 3, 11)
         or (b in (1, 4) and ('ע"ו/ע"י' in gz or "כפולים" in gz))
@@ -622,13 +618,8 @@ def conjugate_present_and_subjunctive(verb: dict[str, Any]) -> tuple[dict[str, s
     else:
         p_t, p_n, s_t, s_y, s_n = "بِتِ", "بِنِ", "تِ", "يِ", "نِ"
 
-    # Special cleanup: for Form 1 `يِئِس / بِيْئَس` and `يِبِس / بِيْبَس` (initial يْ)
-    if imp.startswith("يْ") or imp.startswith("ي"):
-        p_1 = "بَ"
-        s_1 = "أَ"
-    else:
-        p_1 = "بَ"
-        s_1 = "أَ"
+    p_1 = "بَ"
+    s_1 = "أَ"
 
     # 3ms present preserves the exact curated `present` from all_verbs.json!
     p_3 = "ب" + (b_vow if b_vow else KASRA)
@@ -834,7 +825,7 @@ def generate_participle(verb: dict[str, Any]) -> dict[str, Any]:
                 "falan": extra_falan,
             }
 
-    # Forms 2-10 & B0: built from imperfect stem with مْـ (F2, F3) or مِـ (F4-F10, B0)
+    # Forms 2-10 & Q1/Q2/Q4: built from imperfect stem with مْـ (F2, F3, Q1) or مِـ (F4-F10, Q2, Q4)
     m = re.match(r"^ب[\u064B-\u065F]*(.*)$", verb["present"].strip())
     imp = m.group(1) if m else verb["present"]
 
@@ -1045,7 +1036,7 @@ def transliterate_word(ar_word: str) -> str:
             continue
 
         # Long vowel و (no vowel on و itself, not initial, not shadda)
-        if ch == "و" and i > 0 and not d and not (nxt_ch and FATHA in d):
+        if ch == "و" and i > 0 and not d:
             # Preceding consonant had damma or no vowel -> וּ
             if out and out[-1].endswith(HE_DAMMA):
                 out[-1] = out[-1][:-1]

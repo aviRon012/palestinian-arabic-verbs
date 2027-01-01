@@ -14,7 +14,7 @@ A statically generated, RTL Hebrew grammar guide and interactive verb dictionary
 - **Curated pronunciation/conjugation variants & symmetric syn/ant graph:** **350** verbs include structured spoken Palestinian dialectal/conjugation variants (`395` entries with vocalized Arabic, toggleable transliteration, and Hebrew notes), and **1,050** verbs are connected via a 100% symmetric, conflict-free synonym & antonym network (`1,858` synonym links + `1,240` antonym links).
 - **Semantically curated derivations**: **1,356** verbs with verbal nouns (`שם פעולה / מַצְדַר`) and **369** verbs with categorized derived nouns & adjectives (place/time, instrument, elative, intensive/occupational, assimilated adjective, instance/manner), plus cross-links to same-root verbs across Binyanim.
 - **7 structured Hebrew grammar guides** covering the 10-Binyan system, 10-pronoun conjugation & negation, Form 1's 18 patterns, Forms 2–10 & quadriliterals, attached object/indirect pronouns, participles, and modals/pseudo-verbs/auxiliaries (`بِدّي`, `عِنْدي`, `في`, `كان`, `صار`).
-- **Fast, zero-dependency static site**: pure HTML/CSS/vanilla JS (`1,434` pages including an About page), diacritic-insensitive instant search (`/`), dropdown filters with live counts, toggleable Hebrew transliteration stacked under the Arabic everywhere, and light/dark themes.
+- **Fast, zero-dependency static site**: pure HTML/CSS/vanilla JS (`1,435` pages including an About page and custom 404 page), diacritic-insensitive instant search (`/`), dropdown filters with live counts, toggleable Hebrew transliteration stacked under the Arabic everywhere, and 6 light/dark/high-contrast themes.
 
 ## Verb Coverage by Binyan
 
@@ -40,25 +40,22 @@ A statically generated, RTL Hebrew grammar guide and interactive verb dictionary
 Requires only **Python 3.10+** — zero third-party Python or Node packages.
 
 ```bash
-# 1. Run conjugation & dataset integrity tests
-python -m unittest tests/test_conjugate.py -v
-
-# 2. Generate all 1,434 static HTML pages + search index into site/
+# 1. Build enriched dataset (auto-triggered when missing/stale) & generate all 1,435 static HTML pages into site/
 python scripts/build_site.py
 
-# 3. Verify generated pages, links, search index, and mobile font safety
-python -m unittest tests/test_site.py -v
+# 2. Run the full verification suite (conjugation, senses/variants/relations, generated site & sync checks)
+python -m unittest discover -s tests -v
 
-# 4. Preview locally
+# 3. Preview locally
 python -m http.server 8000 -d site
 # Then open http://localhost:8000
 ```
 
-To run the full data pipeline from source inputs (needed only when editing `data/all_verbs.json`, `data/source/*.json`, or `scripts/conjugate.py`):
+To force a fresh enrichment pass explicitly (optional — `build_site.py` already runs `enrich_verbs.py` automatically whenever source files are newer than `data/enriched_verbs.json`):
 
 ```bash
-python scripts/enrich_verbs.py      # Recomputes conjugations, roots, derivations, senses & rankings -> data/enriched_verbs.json
-python scripts/build_site.py        # Builds the static website -> site/
+python scripts/enrich_verbs.py
+python scripts/build_site.py
 python -m unittest discover -s tests -v
 ```
 
@@ -85,7 +82,7 @@ python -m unittest discover -s tests -v
 │   │   └── verb_frequencies.json        # Conjugated-form Palestinian/Levantine frequency rankings
 │   ├── all_verbs.{json,csv}             # 1,411 canonical deduplicated 3ms dictionary verbs
 │   ├── form1_verbs.{json,csv}           # 516 Form 1 canonical verbs
-│   └── enriched_verbs.json              # Complete enriched dataset consumed by build_site.py
+│   └── enriched_verbs.json              # Generated enriched dataset (gitignored; built by enrich_verbs.py)
 ├── docs/
 │   ├── ARCHITECTURE.md                  # Pipeline architecture, JSON data schemas & frontend design
 │   ├── LINGUISTIC_CONVENTIONS.md        # Grammatical taxonomy, conjugation rules & transliteration spec
@@ -98,7 +95,7 @@ python -m unittest discover -s tests -v
 ├── tests/
 │   ├── test_conjugate.py                # 24 unit tests: paradigm models, edge cases & all-1,411 sanity checks
 │   ├── test_senses.py                   # 8 tests: senses, glosses, variants, symmetric relations & Hebrew safety
-│   └── test_site.py                     # 4 integration tests: page count, zero broken links, search & encoding
+│   └── test_site.py                     # 6 integration tests: page count, zero broken links, search, sync & encoding
 └── site/                                # Generated static site (gitignored; built in CI for GitHub Pages)
 ```
 

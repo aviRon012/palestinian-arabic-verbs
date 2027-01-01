@@ -2,11 +2,13 @@
 """End-to-end integrity checks for the generated static documentation site in site/.
 
 Verifies:
-  1. Exact page count (index + about + 7 guides + 13 binyan pages + master verb index + 1,411 verb pages = 1,434 HTML pages)
-  2. Every internal href and src across ALL 1,434 HTML pages resolves to a real file in site/
+  1. Exact page count (index + about + 404 + 7 guides + 13 binyan pages + master verb index + 1,411 verb pages = 1,435 HTML pages)
+  2. Every internal href and src across ALL 1,435 HTML pages resolves to a real file in site/
   3. search-data.js parses as valid JS/JSON and every search URL exists in site/
   4. Key verb pages contain complete 10-pronoun tables, examples, derived words, and same-root links
+  5. Zero legacy third-party prose in public datasets & canonical JSON/CSV exports stay in sync
 """
+import csv
 import json
 import re
 import unittest
@@ -206,6 +208,25 @@ class TestGeneratedSite(unittest.TestCase):
             for row in rows:
                 leaked = forbidden_keys & set(row.keys())
                 self.assertEqual(leaked, set(), f"Legacy fields {leaked} found in data/{name} id={row.get('id')}")
+
+    def test_canonical_json_and_csv_exports_in_sync(self):
+        all_json = json.loads((REPO / "data" / "all_verbs.json").read_text(encoding="utf-8"))
+        f1_json = json.loads((REPO / "data" / "form1_verbs.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            [v for v in all_json if v["binyan"] == 1],
+            f1_json,
+            "data/form1_verbs.json is out of sync with Form 1 entries in data/all_verbs.json",
+        )
+        for stem, rows in (("all_verbs", all_json), ("form1_verbs", f1_json)):
+            with open(REPO / "data" / f"{stem}.csv", encoding="utf-8-sig", newline="") as f:
+                csv_rows = list(csv.DictReader(f))
+            self.assertEqual(len(csv_rows), len(rows), f"Row count mismatch in data/{stem}.csv")
+            for jr, cr in zip(rows, csv_rows):
+                self.assertEqual(str(jr["id"]), cr["id"], f"ID mismatch in data/{stem}.csv")
+                self.assertEqual(str(jr["binyan"]), cr["binyan"], f"Binyan mismatch in data/{stem}.csv id={jr['id']}")
+                self.assertEqual(jr["arabic"], cr["arabic"], f"Arabic mismatch in data/{stem}.csv id={jr['id']}")
+                self.assertEqual(jr["present"], cr["present"], f"Present mismatch in data/{stem}.csv id={jr['id']}")
+                self.assertEqual(jr["hebrew"], cr["hebrew"], f"Hebrew mismatch in data/{stem}.csv id={jr['id']}")
 
 
 if __name__ == "__main__":

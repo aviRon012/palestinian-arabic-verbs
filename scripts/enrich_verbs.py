@@ -4,7 +4,6 @@
 100% self-contained inside Verbs/ (zero reads from parent workspace files):
   - slug: clean ASCII past-present URL slug with doubled shadda (e.g. 'shirib-bishrab', 'khallas-bikhallis')
   - root: extracted Arabic root letters (e.g. 'ش.ر.ب', 'ت.ر.ج.م')
-  - in_booklet / booklet_page: internal tracking of course booklet coverage
   - conjugation: full 10-pronoun past, neg_past, present, neg_present, subjunctive,
                  4-form imperative & neg_imperative, and 4-form active/passive participles
   - senses_data: structured Palestinian Arabic senses, valency patterns & examples (curated_senses.json)
@@ -162,25 +161,11 @@ F10_HOLLOW_OVERRIDES = {
 }
 
 HE_NIQQUD_RE = re.compile(r"[\u0591-\u05BD\u05BF-\u05C7]")
-HEBREW_GLOSS_OVERRIDES = {
-    "67": "נשאר, המשיך",
-}
-KTIV_MALE_FIXES = (
-    ("אֹשֶׁר", "אושר"),
-    ("בַּבֹּקֶר", "בבוקר"),
-    ("לְאֹרֶךְ", "לאורך"),
-    ("בֹּקֶר", "בוקר"),
-    ("מְעֻנָּן", "מעונן"),
-)
 
 
-def clean_hebrew_gloss(vid: str, text: str) -> str:
+def clean_hebrew_gloss(text: str) -> str:
     """Normalize Hebrew verb glosses to clean, consistent modern unvocalized Hebrew."""
-    if vid in HEBREW_GLOSS_OVERRIDES:
-        return HEBREW_GLOSS_OVERRIDES[vid]
     s = conj.clean_hebrew_tr(text or "")
-    for src, dst in KTIV_MALE_FIXES:
-        s = s.replace(src, dst)
     s = HE_NIQQUD_RE.sub("", s)
     return re.sub(r"\s+", " ", s).strip()
 
@@ -214,11 +199,6 @@ def extract_root(verb: dict[str, Any]) -> str:
             return f"{c1}.{bare[1]}.{bare[2]}"
 
     if b == 2:
-        if "מרובע" in gz:
-            letters = list(bare)
-            if letters[-1] == "ى":
-                letters[-1] = "ي"
-            return ".".join(letters)
         if len(bare) == 3:
             c1 = "أ" if bare[0] in ("أ", "ا") else bare[0]
             c3 = "ي" if bare[2] in ("ى", "ا") else bare[2]
@@ -244,8 +224,6 @@ def extract_root(verb: dict[str, Any]) -> str:
 
     if b == 5:
         stem = bare[1:] if bare.startswith("ت") else bare
-        if "מרובע" in gz:
-            return ".".join(list(stem))
         if len(stem) == 3:
             c3 = "ي" if stem[2] in ("ى", "ا") else stem[2]
             return f"{stem[0]}.{stem[1]}.{c3}"
@@ -312,101 +290,6 @@ def extract_root(verb: dict[str, Any]) -> str:
     return ".".join(list(bare))
 
 
-# ---------------------------------------------------------------------------
-# Course booklet membership map (binyan, norm_ar) -> booklet page
-# ---------------------------------------------------------------------------
-
-BOOKLET_TABLE_MAP: dict[tuple[int, str], int] = {}
-
-_BOOKLET_RAW = [
-    # F1 p.5-6
-    (1, 5, "شرب"),
-    *[(1, 6, w) for w in [
-        "فهم","وقع","عمل","شلح","شبع","ربح","كسب","خسر","قلق","زعل","كره","ركب",
-        "طلع","زهق","لحق","نزل","حلم","وقف","فرح","فشل","تعب","سمع","سهر","لبس",
-        "وصل","قبل","يئس","يأس","لعب","هلك",
-    ]],
-    # F1 p.8-9
-    (1, 8, "عزف"),
-    *[(1, 9, w) for w in [
-        "عزم","حلف","سرق","فقد","غصب","حسب","حرق","غسل","عرض","خبز","حجز","قفز",
-        "كتب","عرف","عجن","كذب","وعد","غلب","دفن","قلب","هدم",
-    ]],
-    # F1 p.10
-    *[(1, 10, w) for w in [
-        "درس","حضن","عبط","غدر","طبخ","فطر","رفض","هرب","شرد","عطس","سكن","اخذ",
-        "قرط","ربط","دكم","سكت","ركض","اسر","قعد","امر","ضرب","شكر",
-    ]],
-    # F1 p.11
-    (1, 11, "اكل"),
-    # F1 p.12
-    *[(1, 12, w) for w in [
-        "سال","سبح","قطع","مزح","حضر","مسح","دفع","مدح","شرح","طمح","فتح","قرا",
-        "نصح","نجح","فضح","رفع","جرح","جمع","فحص",
-    ]],
-    # F1 p.13-15 Hollow
-    *[(1, 13, w) for w in ["راح","شاف","كان","فات","زار","قام","دار","مات","قال"]],
-    *[(1, 14, w) for w in ["بات","خاف","نام"]],
-    *[(1, 15, w) for w in [
-        "عاش","جاب","صار","باع","زاد","دار","قام","صاد","مال","قاس","طار","سال",
-        "شال","صاب","صاح",
-    ]],
-    # F1 p.16-17 Final-Weak & Irreg
-    *[(1, 16, w) for w in [
-        "حكى","مشى","شوى","ضوى","بدا","مضى","رمى","قضى","بقى","طفا","بنى","بكى",
-        "كوى","شفى","جلى",
-    ]],
-    *[(1, 17, w) for w in ["نسي","رضي","فضي","حفي","اجا","اجى"]],
-    # F1 p.18-19 Geminates
-    *[(1, 18, w) for w in [
-        "حب","سب","كب","ذل","حس","خس","حل","حك","عد","رن","لم","مد","شم","هد",
-        "فك","زت","شد","سد","لف",
-    ]],
-    *[(1, 19, w) for w in ["رد","نط","حط","عض"]],
-    # F2 p.20-21,23
-    (2, 20, "فكر"),
-    *[(2, 21, w) for w in [
-        "سمم","وقف","اجر","شغل","بين","وصى","تعب","غنى","شمر","بطل","كمل","جدد",
-        "عدل","صور","نظف","غير","سهل","طول","فرح","سجل","عمر","اسس","فرق","فضل",
-        "صدق","وسع","سوى","حوش","قسم","خلص","خلط","رتب","قرر","قرب","روح","علم",
-    ]],
-    (2, 23, "اجل"),
-    # F3 p.22
-    *[(3, 22, w) for w in [
-        "حاول","سامح","جاوب","عارض","عامل","قاوم","عاتب","ناقش","تابع","لاحظ",
-        "فارق","ساعد","صادف","وافق","شاور","ساوى","عالج","راجع","حافظ","رافق",
-    ]],
-    # F4 p.23
-    *[(4, 23, w) for w in [
-        "اجبر","اعطى","اقنع","انقذ","افلس","اسلم","ارسل","اعلن","اثبت","انهى",
-        "احرج","اضرب",
-    ]],
-    # F5 p.24
-    *[(5, 24, w) for w in [
-        "تريح","تاخر","تعشى","تطلع","تبسم","تزوج","تهنى","تنفس","تطلق","تغدى",
-        "توفق","تاسف","تعلم","تمنى","تطمن","تعود","تجوز",
-    ]],
-    # F6 p.25
-    *[(6, 25, w) for w in [
-        "تنازل","تزاعل","تعاطف","تقاسم","تفاهم","تراجع","تفاجا","تلاعب","تسابق",
-        "تشاور","تقاتل","تقابل","تناقش","تعامل","تعاون","تصالح",
-    ]],
-    # F7 p.26
-    (7, 26, "انجبر"),
-    # F8 p.26-27
-    (8, 26, "اشتغل"),
-    *[(8, 27, w) for w in [
-        "اشترك","اشتبك","احتار","اعتقد","اعتذر","انتقد","انتهى","اتصل","انتقل",
-        "اشترى","اشتاق","اشتكى","احتاج","اعترف","اعتمد","اعتبر","اعتنى","اتفق",
-    ]],
-    # F10 p.27
-    (10, 27, "استعمل"),
-]
-
-for _b, _pg, _w in _BOOKLET_RAW:
-    BOOKLET_TABLE_MAP[(_b, conj.norm_bare(_w))] = _pg
-
-
 def main() -> None:
     all_verbs = json.loads((DATA_DIR / "all_verbs.json").read_text(encoding="utf-8"))
     freq_path = DATA_DIR / "source" / "verb_frequencies.json"
@@ -443,28 +326,13 @@ def main() -> None:
         seen_slugs.add(slug)
         slug_by_id[vid] = slug
 
-    # Pass 1: build enriched objects with conjugations, roots, booklet flags, senses, variants & derivations
+    # Pass 1: build enriched objects with conjugations, roots, senses, variants & derivations
     by_root: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
     for v in all_verbs:
         vid = str(v["id"])
         slug = slug_by_id[vid]
         root = extract_root(v)
-        b = v["binyan"]
-        nb = conj.norm_bare(v["arabic"])
-        b_page = BOOKLET_TABLE_MAP.get((b, nb))
-        # Distinguish `نصح` (S_aa = ייעץ in booklet p.12 vs S_ia = שמן not in booklet)
-        if b == 1 and nb == "نصح" and conj.get_f1_pattern(v) != "S_aa":
-            b_page = None
-        if b == 1 and nb == "شفي" and conj.get_f1_pattern(v) != "FW_ai":
-            b_page = None
-        if b == 1 and nb == "سال":
-            # Both سَأَل (p.12) and سال (p.15) are in the booklet
-            b_page = 12 if conj.get_f1_pattern(v) == "S_aa" else 15
-        if b == 1 and nb == "دار":
-            b_page = 13 if conj.get_f1_pattern(v) == "H_u" else 15
-        if b == 1 and nb == "قام":
-            b_page = 13 if conj.get_f1_pattern(v) == "H_u" else 15
 
         # Build clean, categorized derivations (masdar + 7 derivation categories)
         tmp_verb = {**v, "root": root}
@@ -533,15 +401,13 @@ def main() -> None:
             "arabic": v["arabic"],
             "present": v["present"],
             "grammar": v["grammar"],
-            "hebrew": clean_hebrew_gloss(vid, glosses_map.get(vid) or v.get("hebrew", "")),
+            "hebrew": clean_hebrew_gloss(glosses_map.get(vid) or v.get("hebrew", "")),
             "transliteration": conj_data["past"]["3ms"]["tr"],
             "variants_list": variants_list,
             "slug": slug,
             "root": root,
             "freq_rank": finfo.get("rank", 9999),
             "freq_score": finfo.get("score", 0.0),
-            "in_booklet": b_page is not None,
-            "booklet_page": b_page,
             "conjugation": conj_data,
             "senses_data": senses_clean,
             "masdar": masdars,
@@ -599,7 +465,6 @@ def main() -> None:
     out_path.write_text(json.dumps(enriched, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # Summary stats
-    n_booklet = sum(1 for x in enriched if x["in_booklet"])
     n_variants = sum(1 for x in enriched if x["variants_list"])
     total_variants = sum(len(x["variants_list"]) for x in enriched)
     n_masdar = sum(1 for x in enriched if x["masdar"])
@@ -609,7 +474,6 @@ def main() -> None:
     n_siblings = sum(1 for x in enriched if x["related_verbs"])
     n_senses = sum(1 for x in enriched if x.get("senses_data"))
     print(f"Enriched {len(enriched)} verbs -> {out_path.name} ({out_path.stat().st_size / 1e6:.2f} MB)")
-    print(f"  In booklet tables:     {n_booklet}")
     print(f"  With curated senses:   {n_senses}")
     print(f"  With curated variants: {n_variants} ({total_variants} entries)")
     print(f"  With verbal noun:      {n_masdar}")

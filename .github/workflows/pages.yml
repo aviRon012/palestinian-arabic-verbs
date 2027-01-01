@@ -26,6 +26,9 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Enrich verb dataset from canonical sources
+        run: python scripts/enrich_verbs.py
+
       - name: Build static documentation site
         run: python scripts/build_site.py
 
