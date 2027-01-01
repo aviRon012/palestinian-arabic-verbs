@@ -27,7 +27,7 @@ This file is the authoritative project guide for AI coding agents working on thi
 
 ```text
 Verbs/
-├── .github/workflows/pages.yml        # CI: enrich_verbs.py -> build_site.py -> unittest discover -> Pages deploy
+├── .github/workflows/pages.yml        # CI: PR + main test/build (enrich -> build -> unittest) + Pages deploy on main
 ├── assets/
 │   ├── style.css                      # RTL theme system (6 themes), responsive tables, slot chips
 │   ├── app.js                         # Instant ARIA search, URL-synced filters, toggles, persistence
@@ -54,9 +54,9 @@ Verbs/
 │   ├── enrich_verbs.py                # Combines all_verbs + source overlays -> enriched_verbs.json
 │   └── build_site.py                  # Static generator -> site/ (1,435 HTML pages + sitemap + search)
 └── tests/
-    ├── test_conjugate.py              # 24 tests: paradigm models, edge cases, passive participles
-    ├── test_senses.py                 # 8 tests: senses, slots, glosses, variants, symmetric relations
-    └── test_site.py                   # 6 tests: page count, zero broken links, a11y, sync & zero leaks
+    ├── test_conjugate.py              # 25 tests: paradigm models, edge cases, passive eligibility & sanity
+    ├── test_senses.py                 # 10 tests: senses, slots, glosses, derivations, frequencies, variants & relations
+    └── test_site.py                   # 8 tests: page count, links/anchors, a11y, CSS themes, sync & zero leaks
 ```
 
 ### Build & Test Commands
@@ -70,7 +70,7 @@ python scripts/enrich_verbs.py
 # Always run after any data, script, guide, CSS, or JS edit:
 python scripts/build_site.py
 
-# Full verification suite (38 tests — must be 100% green before committing/pushing):
+# Full verification suite (43 tests — must be 100% green before committing/pushing):
 python -m unittest discover -s tests -v
 ```
 

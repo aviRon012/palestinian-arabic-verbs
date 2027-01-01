@@ -93,9 +93,9 @@ python -m unittest discover -s tests -v
 │   ├── enrich_verbs.py                  # Enriches canonical verbs with conjugations, roots, derivations & ranks
 │   └── build_site.py                    # Static site generator (1,435 HTML pages + sitemap.xml + search-data.js)
 ├── tests/
-│   ├── test_conjugate.py                # 24 unit tests: paradigm models, edge cases & all-1,411 sanity checks
-│   ├── test_senses.py                   # 8 tests: senses, glosses, variants, symmetric relations & Hebrew safety
-│   └── test_site.py                     # 6 integration tests: page count, zero broken links, search, sync & encoding
+│   ├── test_conjugate.py                # 25 unit tests: paradigm models, edge cases, eligibility & all-1,411 checks
+│   ├── test_senses.py                   # 10 tests: senses, glosses, derivations, frequencies, variants & relations
+│   └── test_site.py                     # 8 integration tests: page count, links/anchors, a11y, CSS, sync & leaks
 └── site/                                # Generated static site (gitignored; built in CI for GitHub Pages)
 ```
 

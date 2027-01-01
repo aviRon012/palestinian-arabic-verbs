@@ -108,8 +108,8 @@ Keyed by string verb ID:
 
 ## CI/CD & Verification
 
-On every push to `main`, `.github/workflows/pages.yml` runs:
+On every pull request and push to `main`, `.github/workflows/pages.yml` runs:
 1. `python scripts/enrich_verbs.py` — generates a fresh `data/enriched_verbs.json` directly from canonical sources (`data/all_verbs.json`, `data/source/*.json`, `scripts/conjugate.py`, and `scripts/derivations.py`).
 2. `python scripts/build_site.py` — generates all 1,435 HTML pages, `sitemap.xml`, `robots.txt`, and `assets/search-data.js` into `site/`.
-3. `python -m unittest discover -s tests -v` — runs all 38 tests across `test_conjugate.py`, `test_senses.py`, and `test_site.py` (paradigms, edge cases, passive participles, senses/slots, glosses, variants, symmetric relations, exact page count `1,435`, zero broken internal links, canonical JSON/CSV sync, and mobile Hebrew font safety).
-4. Deploys `site/` to GitHub Pages.
+3. `python -m unittest discover -s tests -v` — runs all 43 tests across `test_conjugate.py`, `test_senses.py`, and `test_site.py` (paradigms, edge cases, passive eligibility, senses/slots, glosses, derivations, frequencies, variants, symmetric relations, exact page count `1,435`, zero broken internal links/anchors, heading & duplicate-ID a11y checks, CSS variable/theme completeness, canonical JSON/CSV sync, and mobile Hebrew font safety).
+4. Deploys `site/` to GitHub Pages (on `main` pushes and manual dispatches).
