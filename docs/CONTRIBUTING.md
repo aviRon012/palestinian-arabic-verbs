@@ -37,7 +37,7 @@ Contributions that improve Palestinian Arabic accuracy, expand everyday vocabula
 
 ### 4. Editing Grammar Guides
 
-- Guides live in `content/guides/01-intro.md` through `07-modals-and-auxiliaries.md` (and the About page lives in `content/about.md`).
+- Guides live in `content/guides/01-intro.md` through `08-aspect-and-auxiliaries.md` (and the About page lives in `content/about.md`).
 - To add toggleable Hebrew transliteration under an Arabic example in Markdown, wrap the transliteration with `{{tr:...}}` right after the backticked Arabic:
   ```markdown
   `شِرِب`{{tr:שִׁרִבּ}}

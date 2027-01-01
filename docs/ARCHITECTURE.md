@@ -13,7 +13,7 @@ flowchart TD
 
     D2 --> B3["scripts/build_site.py"]
     G1["content/guides/*.md + about.md<br/>+ assets/*"] --> B3
-    B3 --> OUT["site/<br/>(1,435 HTML pages + sitemap.xml + search-data.js)"]
+    B3 --> OUT["site/<br/>(1,436 HTML pages + sitemap.xml + search-data.js)"]
     OUT --> CI[".github/workflows/pages.yml<br/>→ GitHub Pages"]
 ```
 
@@ -39,13 +39,13 @@ flowchart TD
 
 ### 3. Static Site Generation (`scripts/build_site.py`)
 - Automatically runs `scripts/enrich_verbs.py` first if `data/enriched_verbs.json` (gitignored build artifact) is missing or older than any source file.
-- Reads `data/enriched_verbs.json`, `content/about.md`, and `content/guides/01-intro.md` .. `07-modals-and-auxiliaries.md` (parsed with a lightweight built-in Markdown renderer supporting optional `short_title` frontmatter, formatted TOC headings, tables, blockquotes with nested lists, indented sub-lists, and inline `{{tr:...}}` toggleable transliteration pairs).
+- Reads `data/enriched_verbs.json`, `content/about.md`, and `content/guides/01-intro.md` .. `08-aspect-and-auxiliaries.md` (parsed with a lightweight built-in Markdown renderer supporting optional `short_title`/`keywords` frontmatter, formatted TOC headings, tables, blockquotes with `[!WARN]`/`[!HEB]` callouts and nested lists, indented sub-lists, collapsible `:::details` self-checks, and inline `{{tr:...}}` toggleable transliteration pairs).
 - Copies `assets/style.css`, `assets/app.js`, `assets/favicon.svg`, and `assets/og-card.png`, computing 8-character SHA-256 cache-busting query strings (`?v=<hash>`) for CSS, JS, and `search-data.js`.
-- Generates **1,435 HTML pages** into `site/`:
+- Generates **1,436 HTML pages** into `site/`:
   - `site/index.html` — Home page with grammar guide cards and triliteral + quadriliteral Binyan grids.
   - `site/about.html` — About page explaining the site's purpose, usage guide, AI disclaimer, and credits.
   - `site/404.html` — Custom Hebrew 404 page with root-relative asset paths.
-  - `site/guides/*.html` (7 pages) — Structured Hebrew grammar guides with automatic table of contents and prev/next navigation.
+  - `site/guides/*.html` (8 pages) — Structured Hebrew grammar guides with automatic table of contents, Hebrew-learner shortcuts/warnings, collapsible self-checks, and prev/next navigation.
   - `site/binyan/*.html` (13 pages: `1.html`–`10.html`, `q1.html`, `q2.html`, `q4.html`) — Binyan overview, 10-pronoun model paradigm, and interactive filterable verb list.
   - `site/verbs/index.html` (1 page) — Full frequency-ranked master dictionary of all 1,411 verbs.
   - `site/verbs/<slug>.html` (1,411 pages) — Dedicated page for every verb with collapsible persisted sections: structured senses & examples, combined 10-pronoun conjugations + imperative & participles, verbal noun & derived words, same-root sibling verbs, and symmetric synonyms/antonyms (plus structured pronunciation/conjugation variants under the hero when applicable).
@@ -110,6 +110,6 @@ Keyed by string verb ID:
 
 On every pull request and push to `main`, `.github/workflows/pages.yml` runs:
 1. `python scripts/enrich_verbs.py` — generates a fresh `data/enriched_verbs.json` directly from canonical sources (`data/all_verbs.json`, `data/source/*.json`, `scripts/conjugate.py`, and `scripts/derivations.py`).
-2. `python scripts/build_site.py` — generates all 1,435 HTML pages, `sitemap.xml`, `robots.txt`, and `assets/search-data.js` into `site/`.
-3. `python -m unittest discover -s tests -v` — runs all 43 tests across `test_conjugate.py`, `test_senses.py`, and `test_site.py` (paradigms, edge cases, passive eligibility, senses/slots, glosses, derivations, frequencies, variants, symmetric relations, exact page count `1,435`, zero broken internal links/anchors, heading & duplicate-ID a11y checks, CSS variable/theme completeness, canonical JSON/CSV sync, and mobile Hebrew font safety).
+2. `python scripts/build_site.py` — generates all 1,436 HTML pages, `sitemap.xml`, `robots.txt`, and `assets/search-data.js` into `site/`.
+3. `python -m unittest discover -s tests -v` — runs all 43 tests across `test_conjugate.py`, `test_senses.py`, and `test_site.py` (paradigms, edge cases, passive eligibility, senses/slots, glosses, derivations, frequencies, variants, symmetric relations, exact page count `1,436`, zero broken internal links/anchors, heading & duplicate-ID a11y checks, CSS variable/theme completeness, canonical JSON/CSV sync, and mobile Hebrew font safety).
 4. Deploys `site/` to GitHub Pages (on `main` pushes and manual dispatches).

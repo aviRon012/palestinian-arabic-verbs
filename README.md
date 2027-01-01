@@ -13,8 +13,8 @@ A statically generated, RTL Hebrew grammar guide and interactive verb dictionary
 - **Structured Palestinian Arabic senses & usage patterns (100% coverage):** All **1,411** verbs include categorized senses (`literal`, `figurative`, `prepositional`, `functional`, `idiomatic` — **3,768** senses total), valency patterns, **5,436** vocalized spoken Palestinian example sentences with toggleable Hebrew transliteration, **886** active participle usage notes, **65** auxiliary/aspectual chain guides, and Hebrew contrast notes.
 - **Curated pronunciation/conjugation variants & symmetric syn/ant graph:** **350** verbs include structured spoken Palestinian dialectal/conjugation variants (`395` entries with vocalized Arabic, toggleable transliteration, and Hebrew notes), and **1,050** verbs are connected via a 100% symmetric, conflict-free synonym & antonym network (`1,858` synonym links + `1,240` antonym links).
 - **Semantically curated derivations**: **1,356** verbs with verbal nouns (`שם פעולה / מַצְדַר`) and **369** verbs with categorized derived nouns & adjectives (place/time, instrument, elative, intensive/occupational, assimilated adjective, instance/manner), plus cross-links to same-root verbs across Binyanim.
-- **7 structured Hebrew grammar guides** covering the 10-Binyan system, 10-pronoun conjugation & negation, Form 1's 18 patterns, Forms 2–10 & quadriliterals, attached object/indirect pronouns, participles, and modals/pseudo-verbs/auxiliaries (`بِدّي`, `عِنْدي`, `في`, `كان`, `صار`).
-- **Fast, zero-dependency static site**: pure HTML/CSS/vanilla JS (`1,435` pages including an About page and custom 404 page), diacritic-insensitive instant search (`/`), dropdown filters with live counts, toggleable Hebrew transliteration stacked under the Arabic everywhere, and 6 light/dark/high-contrast themes.
+- **8 structured Hebrew grammar guides** covering the 10-Binyan system, 10-pronoun conjugation & negation, Form 1's 18 patterns, Forms 2–10 & quadriliterals, participles & verbal nouns, attached object/indirect pronouns, pseudo-verbs & modals (`بِدّي`, `عِنْدي`, `في`, `لازِم`), and aspect markers & auxiliary verb chains (`رَح`, `عَم`, `كان`, `صار`).
+- **Fast, zero-dependency static site**: pure HTML/CSS/vanilla JS (`1,436` pages including an About page and custom 404 page), diacritic-insensitive instant search (`/`), dropdown filters with live counts, toggleable Hebrew transliteration stacked under the Arabic everywhere, and 6 light/dark/high-contrast themes.
 
 ## Verb Coverage by Binyan
 
@@ -40,7 +40,7 @@ A statically generated, RTL Hebrew grammar guide and interactive verb dictionary
 Requires only **Python 3.10+** — zero third-party Python or Node packages.
 
 ```bash
-# 1. Build enriched dataset (auto-triggered when missing/stale) & generate all 1,435 static HTML pages into site/
+# 1. Build enriched dataset (auto-triggered when missing/stale) & generate all 1,436 static HTML pages into site/
 python scripts/build_site.py
 
 # 2. Run the full verification suite (conjugation, senses/variants/relations, generated site & sync checks)
@@ -70,7 +70,7 @@ python -m unittest discover -s tests -v
 │   └── favicon.svg                      # Brand icon (ف)
 ├── content/
 │   ├── about.md                         # About page (purpose, usage guide & credits)
-│   ├── guides/                          # 7 Markdown grammar guides (01-intro.md .. 07-modals-and-auxiliaries.md)
+│   ├── guides/                          # 8 Markdown grammar guides (01-intro.md .. 08-aspect-and-auxiliaries.md)
 │   └── spec/                            # Original Form 1 categorization taxonomy reference
 ├── data/
 │   ├── source/
@@ -91,7 +91,7 @@ python -m unittest discover -s tests -v
 │   ├── conjugate.py                     # Rule-based 10-pronoun Spoken Palestinian Arabic conjugation engine
 │   ├── derivations.py                   # Verbal noun & derived noun/adjective taxonomy and helpers
 │   ├── enrich_verbs.py                  # Enriches canonical verbs with conjugations, roots, derivations & ranks
-│   └── build_site.py                    # Static site generator (1,435 HTML pages + sitemap.xml + search-data.js)
+│   └── build_site.py                    # Static site generator (1,436 HTML pages + sitemap.xml + search-data.js)
 ├── tests/
 │   ├── test_conjugate.py                # 25 unit tests: paradigm models, edge cases, eligibility & all-1,411 checks
 │   ├── test_senses.py                   # 10 tests: senses, glosses, derivations, frequencies, variants & relations

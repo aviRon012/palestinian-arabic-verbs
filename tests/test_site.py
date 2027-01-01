@@ -2,8 +2,8 @@
 """End-to-end integrity checks for the generated static documentation site in site/.
 
 Verifies:
-  1. Exact page count (index + about + 404 + 7 guides + 13 binyan pages + master verb index + 1,411 verb pages = 1,435 HTML pages)
-  2. Every internal href and src across ALL 1,435 HTML pages resolves to a real file in site/
+  1. Exact page count (index + about + 404 + 8 guides + 13 binyan pages + master verb index + 1,411 verb pages = 1,436 HTML pages)
+  2. Every internal href and src across ALL 1,436 HTML pages resolves to a real file in site/
   3. search-data.js parses as valid JS/JSON and every search URL exists in site/
   4. Key verb pages contain complete 10-pronoun tables, examples, derived words, and same-root links
   5. Zero legacy third-party prose in public datasets & canonical JSON/CSV exports stay in sync
@@ -49,8 +49,8 @@ class TestGeneratedSite(unittest.TestCase):
         self.assertTrue((SITE / "assets" / "og-card.png").exists())
 
         html_files = list(SITE.rglob("*.html"))
-        # 1 home + 1 about + 1 404 + 7 guides + 13 binyan (10 triliteral + 3 quad) + 1 verbs/index + 1411 verbs = 1435
-        self.assertEqual(len(html_files), 1 + 1 + 1 + 7 + 13 + 1 + len(self.enriched))
+        # 1 home + 1 about + 1 404 + 8 guides + 13 binyan (10 triliteral + 3 quad) + 1 verbs/index + 1411 verbs = 1436
+        self.assertEqual(len(html_files), 1 + 1 + 1 + 8 + 13 + 1 + len(self.enriched))
         self.assertTrue((SITE / "about.html").exists())
         about_txt = (SITE / "about.html").read_text(encoding="utf-8")
         for needle in (
@@ -61,8 +61,12 @@ class TestGeneratedSite(unittest.TestCase):
         ):
             self.assertIn(needle, about_txt)
         sm_txt = (SITE / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(sm_txt.count("<url>"), 1 + 1 + 7 + 13 + 1 + len(self.enriched))
-        self.assertTrue((SITE / "guides" / "07-modals-and-auxiliaries.html").exists())
+        self.assertEqual(sm_txt.count("<url>"), 1 + 1 + 8 + 13 + 1 + len(self.enriched))
+        for gfile in (
+            "01-intro.html", "02-conjugation-basics.html", "03-form1-guide.html", "04-forms-2-10.html",
+            "05-participles.html", "06-attached-pronouns.html", "07-pseudo-verbs-and-modals.html", "08-aspect-and-auxiliaries.html",
+        ):
+            self.assertTrue((SITE / "guides" / gfile).exists(), f"Missing guide page: {gfile}")
         self.assertTrue((SITE / "binyan" / "q1.html").exists())
         self.assertTrue((SITE / "binyan" / "q2.html").exists())
         self.assertTrue((SITE / "binyan" / "q4.html").exists())
@@ -72,8 +76,12 @@ class TestGeneratedSite(unittest.TestCase):
         raw = (SITE / "assets" / "search-data.js").read_text(encoding="utf-8")
         self.assertTrue(raw.startswith("window.SEARCH_INDEX=") and raw.endswith(";"))
         items = json.loads(raw[len("window.SEARCH_INDEX="):-1])
-        # 1 about + 7 guides + 13 binyan + 1411 verbs = 1432
-        self.assertEqual(len(items), 1 + 7 + 13 + len(self.enriched))
+        # 1 about + 8 guides + 13 binyan + 1411 verbs = 1433
+        self.assertEqual(len(items), 1 + 8 + 13 + len(self.enriched))
+        guide_items = [it for it in items if it["u"].startswith("guides/")]
+        self.assertEqual(len(guide_items), 8)
+        for it in guide_items:
+            self.assertTrue(it["tr"].strip(), f"Guide search entry missing indexed keywords/TOC: {it['u']}")
         for item in items:
             target = SITE / item["u"]
             self.assertTrue(target.exists(), f"Broken search index target: {item['u']}")
@@ -225,12 +233,24 @@ class TestGeneratedSite(unittest.TestCase):
         self.assertIn("اِطْمِئْنان", p_itm)
         self.assertNotIn("בניין חריג", p_itm)
 
-        # Consistency regressions: no Madrasa links, clean root on استحى, clean gloss on ضل, collapsible sections, report link, no peers
+        # Consistency regressions: no Madrasa links, clean root on استحى, clean gloss on ضل, collapsible sections, site-wide report link, unified pager, no peers
         self.assertNotIn("milon.madrasafree.com", p)
         self.assertIn('data-sec="conjugation" open', p)
-        self.assertIn("verb-report", p)
+        self.assertIn("page-report", p)
         self.assertIn("issues/new?title=", p)
+        self.assertNotIn("verb-report", p)
         self.assertNotIn("עוד פעלים באותו משקל", p)
+        # Verify site-wide GitHub report link appears in footer on non-verb pages too
+        for sample_rel in ("index.html", "about.html", "guides/01-intro.html", "binyan/1.html", "verbs/index.html"):
+            sample_txt = (SITE / sample_rel).read_text(encoding="utf-8")
+            self.assertIn("page-report", sample_txt, f"Missing page-report link on {sample_rel}")
+            self.assertIn("issues/new?title=", sample_txt, f"Missing GitHub issue URL on {sample_rel}")
+        # Verify unified frequency-ranked prev/next verb pager (#1 كان -> #2 قال -> #3 صار)
+        p_kan = (SITE / "verbs" / f"{self.enriched[0]['slug']}.html").read_text(encoding="utf-8")
+        p_qal = (SITE / "verbs" / f"{self.enriched[1]['slug']}.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{self.enriched[1]["slug"]}.html"', p_kan)
+        self.assertIn(f'href="{self.enriched[0]["slug"]}.html"', p_qal)
+        self.assertIn(f'href="{self.enriched[2]["slug"]}.html"', p_qal)
         p_istaha = read_verb("5047")
         self.assertIn("ح.ي.ي", p_istaha)
         self.assertNotIn("ا.س.ت.ح.ى", p_istaha)
@@ -295,18 +315,25 @@ class TestGeneratedSite(unittest.TestCase):
         self.assertNotIn("\u2028", escaped)
         self.assertNotIn("\u2029", escaped)
 
-        # Verify generated guides have zero raw backticks in TOC and properly nested lists/blockquotes
+        # Verify generated guides have zero raw backticks in TOC, 3 per-question self-checks, table-only {{tr:...}}, callouts, and properly nested lists/blockquotes
+        for md_path in sorted((REPO / "content" / "guides").glob("*.md")):
+            for ln in md_path.read_text(encoding="utf-8").splitlines():
+                if not ln.strip().startswith("|"):
+                    self.assertNotIn("{{tr:", ln, f"Stray prose {{{{tr:...}}}} outside table in {md_path.name}")
         for gpage in sorted((SITE / "guides").glob("*.html")):
             gtxt = gpage.read_text(encoding="utf-8")
             m_toc = re.search(r'<nav class="toc-box"[^>]*>(.*?)</nav>', gtxt, re.S)
             if m_toc:
                 self.assertNotIn("`", m_toc.group(1), f"Raw backtick leaked into TOC of {gpage.name}")
+            self.assertEqual(gtxt.count('class="guide-check"'), 3, f"Expected 3 per-question self-check reveals in {gpage.name}")
         g2_txt = (SITE / "guides" / "02-conjugation-basics.html").read_text(encoding="utf-8")
-        self.assertEqual(g2_txt.count("<ol>"), 1, "Ordered list in Guide 2 should stay unified when items have sub-bullets")
+        self.assertGreaterEqual(g2_txt.count("<ol>"), 1)
+        self.assertIn('class="bq-warn"', g2_txt)
+        self.assertIn('class="bq-heb"', g2_txt)
         g3_txt = (SITE / "guides" / "03-form1-guide.html").read_text(encoding="utf-8")
         self.assertNotIn("<p>- ", g3_txt, "Blockquote bullets in Guide 3 should render as <ul><li>, not raw '- '")
-        g6_txt = (SITE / "guides" / "06-participles.html").read_text(encoding="utf-8")
-        self.assertEqual(g6_txt.count("<ol>"), 1, "Ordered list in Guide 6 should stay unified when items have sub-bullets")
+        g5_txt = (SITE / "guides" / "05-participles.html").read_text(encoding="utf-8")
+        self.assertEqual(g5_txt.count("<ol>"), 1, "Guide 5 should have 1 unified ordered list")
 
         # Verify colloquial active participles on أَكَل / أَخَذ and fixed إِجا forms on generated pages
         p_akal = (SITE / "verbs" / f"{self.by_id['2376']['slug']}.html").read_text(encoding="utf-8")

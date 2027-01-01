@@ -6,11 +6,11 @@ Reads (self-contained inside Verbs/, works identically locally and on GitHub Act
   - content/guides/*.md + content/about.md
   - assets/style.css, assets/app.js, assets/favicon.svg, assets/og-card.png
 
-Produces into site/ (1,435 HTML pages + sitemap.xml + robots.txt + search-data.js):
+Produces into site/ (1,436 HTML pages + sitemap.xml + robots.txt + search-data.js):
   - index.html                      (Landing page with Binyan grid & guide cards)
   - about.html                      (About page: purpose, usage guide & credits)
   - 404.html                        (Custom Hebrew 404 page)
-  - guides/<slug>.html              (7 structured Hebrew grammar guides)
+  - guides/<slug>.html              (8 structured Hebrew grammar guides)
   - binyan/<1..10|q1|q2|q4>.html    (13 Binyan overview pages + model tables + interactive verb lists)
   - verbs/index.html                (Master searchable 1,411-verb dictionary)
   - verbs/<slug>.html               (1,411 dedicated verb conjugation pages)
@@ -182,10 +182,10 @@ def render_inline_md(text: str) -> str:
     s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", s)
     # Toggleable transliteration stacked under Arabic: {{tr:...}}
     s = re.sub(r"\{\{tr:([^}]+)\}\}", r'<span class="tr">\1</span>', s)
-    # Keep paired `Arabic`{{tr:...}} together as an inline-flex column so surrounding text stays on one baseline
+    # Keep paired `Arabic`{{tr:...}} (even when wrapped in <a> or <strong>) together as an inline-flex column
     s = re.sub(
-        r"\x00CODE(\d+)\x00<span class=\"tr\">([^<]+)</span>",
-        lambda m: f'<span class="ar-tr-pair">{code_slots[int(m.group(1))]}<span class="tr">{m.group(2)}</span></span>',
+        r"((?:<(?:a|strong)\b[^>]*>)*\x00CODE\d+\x00(?:</(?:a|strong)>)*)<span class=\"tr\">([^<]+)</span>",
+        lambda m: f'<span class="ar-tr-pair">{m.group(1)}<span class="tr">{m.group(2)}</span></span>',
         s,
     )
     # Restore remaining code spans
@@ -250,7 +250,19 @@ def _parse_md_list(lines: list[str], start: int) -> tuple[str, int]:
 
 
 def _render_blockquote_lines(q_lines: list[str]) -> str:
-    """Render blockquote inner lines, converting '- ' lines into nested <ul> lists."""
+    """Render blockquote inner lines, supporting [!WARN]/[!HEB] styles and '- ' lists."""
+    cls = ""
+    if q_lines:
+        first = q_lines[0].strip()
+        if first.startswith("[!WARN]"):
+            cls = ' class="bq-warn"'
+            rest = first[len("[!WARN]"):].strip()
+            q_lines = ([rest] if rest else []) + q_lines[1:]
+        elif first.startswith("[!HEB]"):
+            cls = ' class="bq-heb"'
+            rest = first[len("[!HEB]"):].strip()
+            q_lines = ([rest] if rest else []) + q_lines[1:]
+
     blocks: list[str] = []
     i = 0
     n = len(q_lines)
@@ -268,25 +280,11 @@ def _render_blockquote_lines(q_lines: list[str]) -> str:
             continue
         blocks.append(f"<p>{render_inline_md(ql)}</p>")
         i += 1
-    return "<blockquote>" + "".join(blocks) + "</blockquote>"
+    return f"<blockquote{cls}>" + "".join(blocks) + "</blockquote>"
 
 
-def parse_markdown_file(path: Path) -> tuple[dict[str, str], str, list[tuple[str, str]]]:
-    raw = path.read_text(encoding="utf-8")
-    meta: dict[str, str] = {}
-    body = raw
-    if raw.startswith("---"):
-        parts = raw.split("---", 2)
-        if len(parts) == 3:
-            for line in parts[1].splitlines():
-                if ":" in line:
-                    k, v = line.split(":", 1)
-                    meta[k.strip()] = v.strip()
-            body = parts[2].strip()
-
-    lines = body.splitlines()
+def _parse_md_blocks(lines: list[str], toc: list[tuple[str, str]] | None = None) -> str:
     out: list[str] = []
-    toc: list[tuple[str, str]] = []
     i = 0
     n = len(lines)
 
@@ -297,12 +295,32 @@ def parse_markdown_file(path: Path) -> tuple[dict[str, str], str, list[tuple[str
             i += 1
             continue
 
+        # Collapsible self-check / details block: :::details Summary ... :::
+        if stripped.startswith(":::details "):
+            summary_text = stripped[len(":::details "):].strip()
+            i += 1
+            inner: list[str] = []
+            while i < n and lines[i].strip() != ":::":
+                inner.append(lines[i])
+                i += 1
+            if i < n and lines[i].strip() == ":::":
+                i += 1
+            inner_html = _parse_md_blocks(inner, toc=None)
+            out.append(
+                f'<details class="guide-check"><summary>{render_inline_md(summary_text)}</summary>'
+                f'<div class="guide-check-body">{inner_html}</div></details>'
+            )
+            continue
+
         # Headings
         if stripped.startswith("## "):
             title = stripped[3:].strip()
-            hid = f"sec-{len(toc) + 1}"
-            toc.append((hid, title))
-            out.append(f'<h2 id="{hid}">{render_inline_md(title)}</h2>')
+            if toc is not None:
+                hid = f"sec-{len(toc) + 1}"
+                toc.append((hid, title))
+                out.append(f'<h2 id="{hid}">{render_inline_md(title)}</h2>')
+            else:
+                out.append(f"<h2>{render_inline_md(title)}</h2>")
             i += 1
             continue
         if stripped.startswith("### "):
@@ -344,12 +362,35 @@ def parse_markdown_file(path: Path) -> tuple[dict[str, str], str, list[tuple[str
 
         # Paragraph
         p_lines = []
-        while i < n and lines[i].strip() and not lines[i].strip().startswith(("#", ">", "|", "- ")) and not re.match(r"^\d+\.\s+", lines[i].strip()):
+        while (
+            i < n
+            and lines[i].strip()
+            and not lines[i].strip().startswith(("#", ">", "|", "- ", ":::"))
+            and not _OL_ITEM_RE.match(lines[i].strip())
+        ):
             p_lines.append(lines[i].strip())
             i += 1
         out.append(f"<p>{render_inline_md(' '.join(p_lines))}</p>")
 
-    return meta, "\n".join(out), toc
+    return "\n".join(out)
+
+
+def parse_markdown_file(path: Path) -> tuple[dict[str, str], str, list[tuple[str, str]]]:
+    raw = path.read_text(encoding="utf-8")
+    meta: dict[str, str] = {}
+    body = raw
+    if raw.startswith("---"):
+        parts = raw.split("---", 2)
+        if len(parts) == 3:
+            for line in parts[1].splitlines():
+                if ":" in line:
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip()
+            body = parts[2].strip()
+
+    toc: list[tuple[str, str]] = []
+    html_out = _parse_md_blocks(body.splitlines(), toc=toc)
+    return meta, html_out, toc
 
 
 # ---------------------------------------------------------------------------
@@ -374,6 +415,7 @@ def render_shell(
     total_verbs: int,
     description: str = "",
     canonical_path: str | None = "",
+    report_title: str = "",
     extra_scripts: str = "",
 ) -> str:
     def nav_item(key: str, href: str, label: str, count: int | None = None) -> str:
@@ -384,8 +426,8 @@ def render_shell(
         return f'<a class="{cls}"{aria_cur} href="{base}{href}"><span>{e(label)}</span>{cnt}</a>'
 
     guides_links = "\n".join(
-        nav_item(f"guide:{g['slug']}", f"guides/{g['slug']}.html", g["short_title"])
-        for g in guides_nav
+        nav_item(f"guide:{g['slug']}", f"guides/{g['slug']}.html", f"{idx}. {g['short_title']}")
+        for idx, g in enumerate(guides_nav, 1)
     )
     binyan_links = "\n".join(
         nav_item(f"binyan:{b}", f"binyan/{BINYAN_META[b]['file']}.html", BINYAN_META[b]["name"], binyan_counts[b])
@@ -401,10 +443,16 @@ def render_shell(
     og_image = f"{SITE_URL}/assets/og-card.png"
     canonical_block = ""
     og_url_block = ""
+    report_page_url = f"{SITE_URL}/"
     if canonical_path is not None:
         page_url = f"{SITE_URL}/{canonical_path}" if canonical_path else f"{SITE_URL}/"
+        report_page_url = page_url
         canonical_block = f'\n<link rel="canonical" href="{e(page_url)}">'
         og_url_block = f'\n<meta property="og:url" content="{e(page_url)}">'
+
+    issue_title = quote(report_title or f"תיקון בעמוד: {title}")
+    issue_body = quote(f"עמוד: {report_page_url}\n\nתיאור הטעות / ההצעה:\n")
+    report_url = f"{REPO_URL}/issues/new?title={issue_title}&body={issue_body}"
 
     return f"""<!DOCTYPE html>
 <html lang="he" dir="rtl" data-base="{base}">
@@ -502,7 +550,10 @@ try {{
     <div class="content">
       {body_html}
       <footer class="site-footer">
-        מערכת הפועל בערבית פלסטינית מדוברת <span aria-hidden="true">·</span> {total_verbs:,} פעלים ייחודיים בבניינים 1–10 ומרובעים <span aria-hidden="true">·</span> <a href="{base}about.html">אודות</a> <span aria-hidden="true">·</span> <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <div class="site-footer-meta">
+          מערכת הפועל בערבית פלסטינית מדוברת <span aria-hidden="true">·</span> {total_verbs:,} פעלים ייחודיים בבניינים 1–10 ומרובעים <span aria-hidden="true">·</span> <a href="{base}about.html">אודות</a> <span aria-hidden="true">·</span> <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <div class="page-report">מצאתם טעות בעמוד זה? <a href="{report_url}" target="_blank" rel="noopener noreferrer">דווחו ב־GitHub</a></div>
       </footer>
     </div>
   </main>
@@ -840,6 +891,7 @@ def build_site() -> None:
             "title": meta.get("title", md_path.stem),
             "short_title": meta.get("short_title") or meta.get("title", md_path.stem).split("—")[0].strip(),
             "subtitle": meta.get("subtitle", ""),
+            "keywords": meta.get("keywords", ""),
             "html": body_html,
             "toc": toc,
         })
@@ -873,10 +925,12 @@ def build_site() -> None:
         }
     ]
     for g in guides_raw:
+        toc_text = " ".join(re.sub(r"`+", "", ht) for _, ht in g["toc"])
+        kw_blob = " ".join(part for part in (toc_text, g["keywords"]) if part).strip()
         search_items.append({
             "k": "g", "u": f"guides/{g['slug']}.html",
             "t": g["title"], "s": f"מדריך · {g['subtitle']}",
-            "a": "", "p": "", "tr": "", "r": "",
+            "a": "", "p": "", "tr": kw_blob, "r": "",
         })
     for b in BINYAN_ORDER:
         bm = BINYAN_META[b]
@@ -1105,7 +1159,7 @@ def build_site() -> None:
         if b == 1:
             f1_callout = '<div class="callout"><p>להסבר מפורט על 18 המשקלים של בניין 1, ראו את <a href="../guides/03-form1-guide.html"><strong>מדריך בניין 1 המלא</strong></a>.</p></div>'
         elif b in (11, 12, 14):
-            f1_callout = '<div class="callout"><p><strong>קיצור דרך ללימוד:</strong> הבניינים המרובעים מקבילים בנטייה לבניינים המשולשים — <strong>מרובע 1</strong> נוטה בדיוק כמו <a href="2.html">בניין 2</a>, <strong>מרובע 2</strong> בדיוק כמו <a href="5.html">בניין 5</a>, ו-<strong>מרובע 4</strong> מקביל ל<a href="9.html">בניין 9</a> (עם חיריק בהווה). להסבר המלא ראו <a href="../guides/04-forms-2-10.html#sec-3"><strong>מדריך בניינים 2–10 ומרובעים</strong></a>.</p></div>'
+            f1_callout = '<div class="callout"><p><strong>קיצור דרך ללימוד:</strong> הבניינים המרובעים מקבילים בנטייה לבניינים המשולשים — <strong>מרובע 1</strong> נוטה בדיוק כמו <a href="2.html">בניין 2</a>, <strong>מרובע 2</strong> בדיוק כמו <a href="5.html">בניין 5</a>, ו־<strong>מרובע 4</strong> מקביל ל<a href="9.html">בניין 9</a> (עם חיריק בהווה). להסבר המלא ראו <a href="../guides/04-forms-2-10.html#sec-4"><strong>מדריך בניינים 2–10 ומרובעים</strong></a>.</p></div>'
 
         prev_b = (
             f'<a href="{BINYAN_META[BINYAN_ORDER[idx - 1]]["file"]}.html"><span class="pager-dir">← הקודם</span><span class="pager-title">{e(BINYAN_META[BINYAN_ORDER[idx - 1]]["name"])}</span></a>'
@@ -1192,142 +1246,137 @@ def build_site() -> None:
     # 6. Build All 1,411 Dedicated Verb Pages (site/verbs/<slug>.html)
     # -----------------------------------------------------------------------
     verb_pages: list[tuple[Path, str]] = []
-    for b in BINYAN_ORDER:
-        b_list = by_binyan[b]
+    for pos, v in enumerate(verbs):
+        b = v["binyan"]
         bm = BINYAN_META[b]
-        for pos, v in enumerate(b_list):
-            c = v["conjugation"]
-            past_3ms = c["past"]["3ms"]["ar"]
-            pres_3ms = c["present"]["3ms"]["ar"]
+        c = v["conjugation"]
+        past_3ms = c["past"]["3ms"]["ar"]
+        pres_3ms = c["present"]["3ms"]["ar"]
 
-            senses_data = v.get("senses_data")
-            senses_html = (
-                render_verb_section(
-                    "senses",
-                    "משמעויות ודפוסי שימוש",
-                    render_senses_section(senses_data),
-                    count=len(senses_data.get("senses", [])),
-                    default_open=False,
+        senses_data = v.get("senses_data")
+        senses_html = (
+            render_verb_section(
+                "senses",
+                "משמעויות ודפוסי שימוש",
+                render_senses_section(senses_data),
+                count=len(senses_data.get("senses", [])),
+                default_open=False,
+            )
+            if senses_data else ""
+        )
+
+        # Curated structured pronunciation / spelling / conjugation variants
+        variants_list = v.get("variants_list") or []
+        info_html = ""
+        if variants_list:
+            v_items = []
+            for var in variants_list:
+                tr_html = f'<span class="tr">{e(var["tr"])}</span>' if var.get("tr") else ""
+                v_items.append(
+                    f'<div class="variant-item">'
+                    f'<div class="variant-form"><span class="variant-ar" dir="rtl" lang="ar">{e(var["ar"])}</span>{tr_html}</div>'
+                    f'<div class="variant-note">{e(var["note"])}</div>'
+                    f'</div>'
                 )
-                if senses_data else ""
+            info_html = (
+                f'<section class="callout variant-box">'
+                f'<div class="variant-title">חלופות הגייה / נטייה</div>'
+                f'<div class="variant-list">{"".join(v_items)}</div>'
+                f'</section>'
             )
 
-            # Curated structured pronunciation / spelling / conjugation variants
-            variants_list = v.get("variants_list") or []
-            info_html = ""
-            if variants_list:
-                v_items = []
-                for var in variants_list:
-                    tr_html = f'<span class="tr">{e(var["tr"])}</span>' if var.get("tr") else ""
-                    v_items.append(
-                        f'<div class="variant-item">'
-                        f'<div class="variant-form"><span class="variant-ar" dir="rtl" lang="ar">{e(var["ar"])}</span>{tr_html}</div>'
-                        f'<div class="variant-note">{e(var["note"])}</div>'
-                        f'</div>'
-                    )
-                info_html = (
-                    f'<section class="callout variant-box">'
-                    f'<div class="variant-title">חלופות הגייה / נטייה</div>'
-                    f'<div class="variant-list">{"".join(v_items)}</div>'
-                    f'</section>'
-                )
+        # Combined Conjugation + Imperative + Participles section (open by default)
+        conj_html = render_verb_section(
+            "conjugation",
+            "נטיות, ציווי ובינוני (10 גופים)",
+            render_full_conjugation_table(c) + render_imp_and_participle(c),
+            default_open=True,
+        )
 
-            # Combined Conjugation + Imperative + Participles section (open by default)
-            conj_html = render_verb_section(
-                "conjugation",
-                "נטיות, ציווי ובינוני (10 גופים)",
-                render_full_conjugation_table(c) + render_imp_and_participle(c),
-                default_open=True,
-            )
-
-            # Verbal Noun (שם פעולה / מַצְדַר) + Categorized Derived Nouns & Adjectives
-            der_html = ""
-            d_cards = []
-            for ms in v.get("masdar", []):
-                tr_sub = f'<div class="card-sub tr">{e(ms["transliteration"])}</div>' if ms.get("transliteration") else ""
-                d_cards.append(f"""<div class="card card-masdar">
+        # Verbal Noun (שם פעולה / מַצְדַר) + Categorized Derived Nouns & Adjectives
+        der_html = ""
+        d_cards = []
+        for ms in v.get("masdar", []):
+            tr_sub = f'<div class="card-sub tr">{e(ms["transliteration"])}</div>' if ms.get("transliteration") else ""
+            d_cards.append(f"""<div class="card card-masdar">
   <div class="card-top"><span class="card-title">{e(ms['hebrew'])}</span><span class="badge badge-pat">שם פעולה (מַצְדַר)</span></div>
   <div class="card-ar" lang="ar">{e(ms['arabic'])}</div>{tr_sub}
 </div>""")
-            for d in v.get("derived_words", []):
-                cls = d.get("badge_cls") or "badge-gzara"
-                lbl = d.get("label") or d.get("relation") or ""
-                rel_badge = f'<span class="badge {cls}">{e(lbl)}</span>' if lbl else ""
-                tr_sub = f'<div class="card-sub tr">{e(d["transliteration"])}</div>' if d.get("transliteration") else ""
-                d_cards.append(f"""<div class="card">
+        for d in v.get("derived_words", []):
+            cls = d.get("badge_cls") or "badge-gzara"
+            lbl = d.get("label") or d.get("relation") or ""
+            rel_badge = f'<span class="badge {cls}">{e(lbl)}</span>' if lbl else ""
+            tr_sub = f'<div class="card-sub tr">{e(d["transliteration"])}</div>' if d.get("transliteration") else ""
+            d_cards.append(f"""<div class="card">
   <div class="card-top"><span class="card-title">{e(d['hebrew'])}</span>{rel_badge}</div>
   <div class="card-ar" lang="ar">{e(d['arabic'])}</div>{tr_sub}
 </div>""")
-            if d_cards:
-                der_html = render_verb_section(
-                    "derivations",
-                    "שם פעולה ומילים גזורות",
-                    f'<div class="card-grid">{"".join(d_cards)}</div>',
-                    count=len(d_cards),
-                    default_open=False,
-                )
+        if d_cards:
+            der_html = render_verb_section(
+                "derivations",
+                "שם פעולה ומילים גזורות",
+                f'<div class="card-grid">{"".join(d_cards)}</div>',
+                count=len(d_cards),
+                default_open=False,
+            )
 
-            # Separate Synonyms & Antonyms (non-derivation semantic relations)
-            syn_html = ""
-            if v.get("syn_ant"):
-                sa_cards = []
-                for sa in v["syn_ant"]:
-                    bcls = "badge-reg" if sa["relation"] == "הפך" else "badge-gzara"
-                    tr_sub = f'<div class="card-sub tr">{e(sa["transliteration"])}</div>' if sa.get("transliteration") else ""
-                    inner = f"""<div class="card-top"><span class="card-title">{e(sa['hebrew'])}</span><span class="badge {bcls}">{e(sa['relation'])}</span></div>
+        # Separate Synonyms & Antonyms (non-derivation semantic relations)
+        syn_html = ""
+        if v.get("syn_ant"):
+            sa_cards = []
+            for sa in v["syn_ant"]:
+                bcls = "badge-reg" if sa["relation"] == "הפך" else "badge-gzara"
+                tr_sub = f'<div class="card-sub tr">{e(sa["transliteration"])}</div>' if sa.get("transliteration") else ""
+                inner = f"""<div class="card-top"><span class="card-title">{e(sa['hebrew'])}</span><span class="badge {bcls}">{e(sa['relation'])}</span></div>
   <div class="card-ar" lang="ar">{e(sa['arabic'])}</div>{tr_sub}"""
-                    if sa.get("verb_slug"):
-                        sa_cards.append(f'<a class="card" href="{sa["verb_slug"]}.html">{inner}</a>')
-                    else:
-                        sa_cards.append(f'<div class="card">{inner}</div>')
-                syn_html = render_verb_section(
-                    "syn_ant",
-                    "מילים נרדפות והפכים",
-                    f'<div class="card-grid">{"".join(sa_cards)}</div>',
-                    count=len(sa_cards),
-                    default_open=False,
-                )
+                if sa.get("verb_slug"):
+                    sa_cards.append(f'<a class="card" href="{sa["verb_slug"]}.html">{inner}</a>')
+                else:
+                    sa_cards.append(f'<div class="card">{inner}</div>')
+            syn_html = render_verb_section(
+                "syn_ant",
+                "מילים נרדפות והפכים",
+                f'<div class="card-grid">{"".join(sa_cards)}</div>',
+                count=len(sa_cards),
+                default_open=False,
+            )
 
-            # Same-root sibling verbs across Binyanim
-            sib_html = ""
-            if v.get("related_verbs"):
-                s_cards = []
-                for s in v["related_verbs"]:
-                    sb_name = BINYAN_META[s["binyan"]]["name"]
-                    sv = by_slug.get(s["slug"])
-                    s_past = verb_past_ar(sv) if sv else s["arabic"]
-                    s_pres = verb_pres_ar(sv) if sv else s["present"]
-                    s_tr_html = (
-                        f'<div class="card-sub tr">{e(sv["conjugation"]["past"]["3ms"]["tr"])} / {e(sv["conjugation"]["present"]["3ms"]["tr"])}</div>'
-                        if sv else ""
-                    )
-                    s_cards.append(f"""<a class="card" href="{s['slug']}.html">
+        # Same-root sibling verbs across Binyanim
+        sib_html = ""
+        if v.get("related_verbs"):
+            s_cards = []
+            for s in v["related_verbs"]:
+                sb_name = BINYAN_META[s["binyan"]]["name"]
+                sv = by_slug.get(s["slug"])
+                s_past = verb_past_ar(sv) if sv else s["arabic"]
+                s_pres = verb_pres_ar(sv) if sv else s["present"]
+                s_tr_html = (
+                    f'<div class="card-sub tr">{e(sv["conjugation"]["past"]["3ms"]["tr"])} / {e(sv["conjugation"]["present"]["3ms"]["tr"])}</div>'
+                    if sv else ""
+                )
+                s_cards.append(f"""<a class="card" href="{s['slug']}.html">
   <div class="card-top"><span class="card-title">{e(s['hebrew'])}</span><span class="badge badge-binyan">{e(sb_name)}</span></div>
   <div class="card-ar" lang="ar">{e(s_past)} / {e(s_pres)}</div>{s_tr_html}
 </a>""")
-                sib_html = render_verb_section(
-                    "siblings",
-                    f'פעלים נוספים מאותו שורש (<span class="ar" lang="ar">{e(v["root"])}</span>)',
-                    f'<div class="card-grid">{"".join(s_cards)}</div>',
-                    count=len(s_cards),
-                    default_open=False,
-                )
-
-            # Prev / Next verb within this Binyan
-            prev_v = (
-                f'<a href="{b_list[pos - 1]["slug"]}.html"><span class="pager-dir">← הפועל הקודם ב{e(bm["name"])}</span><span class="pager-title"><span class="ar" lang="ar">{e(verb_past_ar(b_list[pos - 1]))}</span> — {e(b_list[pos - 1]["hebrew"].split(",")[0])}</span></a>'
-                if pos > 0 else f'<a href="../binyan/{bm["file"]}.html"><span class="pager-dir">← חזרה</span><span class="pager-title">כל פעלי {e(bm["name"])}</span></a>'
-            )
-            next_v = (
-                f'<a class="pager-next" href="{b_list[pos + 1]["slug"]}.html"><span class="pager-dir">הפועל הבא ב{e(bm["name"])} →</span><span class="pager-title"><span class="ar" lang="ar">{e(verb_past_ar(b_list[pos + 1]))}</span> — {e(b_list[pos + 1]["hebrew"].split(",")[0])}</span></a>'
-                if pos + 1 < len(b_list) else f'<a class="pager-next" href="index.html"><span class="pager-dir">מילון מלא →</span><span class="pager-title">כל {total_verbs:,} הפעלים</span></a>'
+            sib_html = render_verb_section(
+                "siblings",
+                f'פעלים נוספים מאותו שורש (<span class="ar" lang="ar">{e(v["root"])}</span>)',
+                f'<div class="card-grid">{"".join(s_cards)}</div>',
+                count=len(s_cards),
+                default_open=False,
             )
 
-            issue_title = quote(f"תיקון לפועל {past_3ms} ({v['slug']})")
-            issue_body = quote(f"עמוד הפועל: {SITE_URL}/verbs/{v['slug']}.html\n\nתיאור הטעות / ההצעה:\n")
-            report_url = f"{REPO_URL}/issues/new?title={issue_title}&body={issue_body}"
+        # Prev / Next verb along the unified frequency-ranked dictionary
+        prev_v = (
+            f'<a href="{verbs[pos - 1]["slug"]}.html"><span class="pager-dir">← הפועל הקודם (#{pos})</span><span class="pager-title"><span class="ar" lang="ar">{e(verb_past_ar(verbs[pos - 1]))}</span> — {e(verbs[pos - 1]["hebrew"].split(",")[0])}</span></a>'
+            if pos > 0 else f'<a href="index.html"><span class="pager-dir">← חזרה</span><span class="pager-title">מילון הפעלים המלא ({total_verbs:,})</span></a>'
+        )
+        next_v = (
+            f'<a class="pager-next" href="{verbs[pos + 1]["slug"]}.html"><span class="pager-dir">הפועל הבא (#{pos + 2}) →</span><span class="pager-title"><span class="ar" lang="ar">{e(verb_past_ar(verbs[pos + 1]))}</span> — {e(verbs[pos + 1]["hebrew"].split(",")[0])}</span></a>'
+            if pos + 1 < len(verbs) else f'<a class="pager-next" href="index.html"><span class="pager-dir">מילון מלא →</span><span class="pager-title">כל {total_verbs:,} הפעלים</span></a>'
+        )
 
-            v_body = f"""<nav class="crumbs" aria-label="פירורי לחם">
+        v_body = f"""<nav class="crumbs" aria-label="פירורי לחם">
   <a href="../index.html">דף הבית</a> <span aria-hidden="true">›</span>
   <a href="../binyan/{bm['file']}.html">{e(bm['name'])}</a> <span aria-hidden="true">›</span>
   <span lang="ar">{e(past_3ms)}</span>
@@ -1367,20 +1416,20 @@ def build_site() -> None:
 {syn_html}
 </div>
 
-<div class="verb-report">מצאתם טעות בניקוד, בנטייה או בדוגמה? <a href="{report_url}" target="_blank" rel="noopener noreferrer">דווחו ב־GitHub</a></div>
 <nav class="pager">{prev_v}{next_v}</nav>"""
 
-            verb_pages.append((SITE_DIR / "verbs" / f"{v['slug']}.html", render_shell(
-                title=f"{past_3ms} ({v['hebrew'].split(',')[0].strip()})",
-                base="../",
-                active_key=f"binyan:{b}",
-                body_html=v_body,
-                guides_nav=guides_raw,
-                binyan_counts=binyan_counts,
-                total_verbs=total_verbs,
-                description=f"נטייה מלאה לפועל {past_3ms} / {pres_3ms} ({v['hebrew']}) בערבית פלסטינית מדוברת — 10 גופים בעבר, הווה, שלילה, עתיד, ציווי, בינוני, משמעויות ודוגמאות.",
-                canonical_path=f"verbs/{v['slug']}.html",
-            )))
+        verb_pages.append((SITE_DIR / "verbs" / f"{v['slug']}.html", render_shell(
+            title=f"{past_3ms} ({v['hebrew'].split(',')[0].strip()})",
+            base="../",
+            active_key=f"binyan:{b}",
+            body_html=v_body,
+            guides_nav=guides_raw,
+            binyan_counts=binyan_counts,
+            total_verbs=total_verbs,
+            description=f"נטייה מלאה לפועל {past_3ms} / {pres_3ms} ({v['hebrew']}) בערבית פלסטינית מדוברת — 10 גופים בעבר, הווה, שלילה, עתיד, ציווי, בינוני, משמעויות ודוגמאות.",
+            canonical_path=f"verbs/{v['slug']}.html",
+            report_title=f"תיקון לפועל {past_3ms} ({v['slug']})",
+        )))
 
     def _write_page(item: tuple[Path, str]) -> None:
         item[0].write_text(item[1], encoding="utf-8")

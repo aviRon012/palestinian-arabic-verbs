@@ -842,8 +842,62 @@ tbody tr:hover { background: var(--bg-hover); }
   border-inline-start: 4px solid var(--accent);
   border-radius: 8px;
 }
+.prose blockquote.bq-warn {
+  background: var(--gold-bg);
+  border-inline-start-color: var(--gold);
+}
+.prose blockquote.bq-heb {
+  background: var(--gzara-bg);
+  border-inline-start-color: var(--gzara);
+}
 .prose blockquote p { margin: 4px 0; }
 .prose blockquote ul { margin: 6px 0; }
+.guide-check {
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+.guide-check > summary {
+  padding: 10px 15px;
+  background: var(--bg-soft);
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--fg);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guide-check > summary::-webkit-details-marker { display: none; }
+.guide-check > summary::before {
+  content: "◂";
+  font-size: 0.9em;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform .15s ease;
+}
+.guide-check > summary::after {
+  content: "הצג תשובה";
+  margin-inline-start: auto;
+  padding-inline-start: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.guide-check[open] > summary { border-bottom: 1px solid var(--line); }
+.guide-check[open] > summary::before { transform: rotate(-90deg); }
+.guide-check[open] > summary::after {
+  content: "הסתר";
+  color: var(--muted);
+}
+.guide-check > summary:hover { background: var(--bg-hover); }
+.guide-check-body { padding: 11px 16px; }
+.guide-check-body > :first-child { margin-top: 0; }
+.guide-check-body > :last-child { margin-bottom: 0; }
 .toc-box {
   background: var(--bg-soft);
   border: 1px solid var(--line);
@@ -959,12 +1013,6 @@ tbody tr:hover { background: var(--bg-hover); }
 .verb-table tr { cursor: pointer; }
 
 /* ---------------- Prev/Next & Footer ---------------- */
-.verb-report {
-  margin-top: 22px;
-  font-size: 13px;
-  color: var(--muted);
-  text-align: end;
-}
 .pager {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -993,7 +1041,14 @@ tbody tr:hover { background: var(--bg-hover); }
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 12.5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
 }
+.site-footer-meta { flex: 1 1 auto; }
+.page-report { white-space: nowrap; }
 
 /* ---------------- Responsive ---------------- */
 .backdrop {
@@ -1096,7 +1151,7 @@ tbody tr:hover { background: var(--bg-hover); }
 
 @media print {
   .topbar, .sidebar, .backdrop, .skip-link,
-  .sec-toolbar, .filter-panel, .verb-report, .pager, .site-footer {
+  .sec-toolbar, .filter-panel, .pager, .site-footer {
     display: none !important;
   }
   body { background: #fff; color: #000; }

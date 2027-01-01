@@ -35,7 +35,7 @@ Verbs/
 │   └── og-card.png                    # 1200x630 Open Graph social preview card
 ├── content/
 │   ├── about.md                       # About page (purpose, usage, AI disclaimer, credits, issue guide)
-│   └── guides/01-intro.md .. 07-modals-and-auxiliaries.md
+│   └── guides/01-intro.md .. 08-aspect-and-auxiliaries.md
 ├── data/
 │   ├── all_verbs.{json,csv}           # 1,411 canonical 3ms lemmas (clean factual schema)
 │   ├── form1_verbs.{json,csv}         # 516 Form 1 canonical lemmas
@@ -52,7 +52,7 @@ Verbs/
 │   ├── conjugate.py                   # Rule-based 10-pronoun conjugation & transliteration engine
 │   ├── derivations.py                 # Derivation categories & lookup engine
 │   ├── enrich_verbs.py                # Combines all_verbs + source overlays -> enriched_verbs.json
-│   └── build_site.py                  # Static generator -> site/ (1,435 HTML pages + sitemap + search)
+│   └── build_site.py                  # Static generator -> site/ (1,436 HTML pages + sitemap + search)
 └── tests/
     ├── test_conjugate.py              # 25 tests: paradigm models, edge cases, passive eligibility & sanity
     ├── test_senses.py                 # 10 tests: senses, slots, glosses, derivations, frequencies, variants & relations
@@ -76,7 +76,7 @@ python -m unittest discover -s tests -v
 
 - `build_site.py` automatically runs `enrich_verbs.py` whenever `data/enriched_verbs.json` is missing or older than any source input (`data/all_verbs.json`, `data/source/*.json`, `scripts/conjugate.py`, `scripts/derivations.py`, `scripts/enrich_verbs.py`).
 - Editing only `assets/*`, `content/*`, or `scripts/build_site.py` reuses the existing `data/enriched_verbs.json`.
-- Total generated HTML pages in `site/`: **1,435** (`1` home + `1` about + `1` 404 + `7` guides + `13` Binyan pages + `1` master verb index + `1,411` verb pages), plus `sitemap.xml`, `robots.txt`, `.nojekyll`, and `assets/search-data.js` (`1,432` search entries).
+- Total generated HTML pages in `site/`: **1,436** (`1` home + `1` about + `1` 404 + `8` guides + `13` Binyan pages + `1` master verb index + `1,411` verb pages), plus `sitemap.xml`, `robots.txt`, `.nojekyll`, and `assets/search-data.js` (`1,433` search entries).
 
 ---
 
@@ -125,7 +125,8 @@ python -m unittest discover -s tests -v
   - Collapsible `<details class="verb-sec" data-sec="...">` persisted per-section in `localStorage` (`verbs-docs-secs`), plus `הרחב הכל / צמצם הכל` button.
   - Combined **`נטיות, ציווי ובינוני (10 גופים)`** (`data-sec="conjugation"`) is **open by default**; all other sections (`senses`, `derivations`, `siblings`, `syn_ant`) are **collapsed by default**.
   - **Do not** add a "more verbs in the same pattern" section (intentionally removed).
-  - Keep the subtle GitHub issue report link (`.verb-report`) above the prev/next pager.
+  - Verb page prev/next pagers step sequentially through the unified frequency-ranked dictionary (`#1`–`#1411`) regardless of Binyan.
+  - Keep the uniform GitHub issue report link (`.page-report`) in `.site-footer` on every page across the site.
 - **Transliteration toggle:** Global `תעתיק: מוצג / מוסתר` controls `body.hide-tr` and hides/shows `.tr` everywhere (conjugations, verb lists, examples, cards, variants, and guides via `{{tr:...}}` Markdown syntax).
 - **Themes & Accessibility:**
   - 6 themes via `#theme-select`: `light`, `dark`, `sepia`, `nord`, `hc-light` (WCAG AAA), `hc-dark` (WCAG AAA), with automatic `prefers-contrast: more` detection and zero-FOUC inline `<head>` script.
