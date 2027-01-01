@@ -45,6 +45,7 @@
     document.body.classList.toggle("hide-tr", hide);
     if (trBtn) {
       trBtn.classList.toggle("on", !hide);
+      trBtn.setAttribute("aria-pressed", hide ? "false" : "true");
       trBtn.textContent = hide ? "תעתיק: מוסתר" : "תעתיק: מוצג";
     }
   };
@@ -79,6 +80,8 @@
       const m = FONT_META[fs] || FONT_META[""];
       fontBtn.textContent = m.label;
       fontBtn.title = m.title;
+      fontBtn.setAttribute("aria-label", m.title);
+      fontBtn.setAttribute("aria-pressed", m.on ? "true" : "false");
       fontBtn.classList.toggle("on", m.on);
     }
   };
@@ -112,7 +115,10 @@
     if (e.target.closest("a.nav-link")) closeMenu();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && sidebar?.classList.contains("open")) closeMenu();
+    if (e.key === "Escape" && sidebar?.classList.contains("open")) {
+      closeMenu();
+      menuBtn?.focus();
+    }
   });
 
   // 4. Text normalization for Hebrew + Arabic diacritic-insensitive search
@@ -345,7 +351,10 @@
         <td><div class="badges">${w.vis.map(([cls, txt]) => `<span class="badge ${cls}"${TIPS[txt] ? ` title="${esc(TIPS[txt])}"` : ""}>${esc(txt)}</span>`).join("")}</div></td>
       `;
       tr.onclick = (e) => {
-        if (e.target.tagName !== "A") location.href = href;
+        if (e.target.closest("a, button")) return;
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        if (window.getSelection?.().toString().trim()) return;
+        location.href = href;
       };
       return tr;
     };
@@ -353,13 +362,17 @@
     const update = () => {
       const q = norm(qEl?.value || "");
 
-      // Show Form 1 pattern dropdown only when Binyan is "All" or "בניין 1"
+      // Show Form 1 pattern dropdown only when Binyan is "All" or "בניין 1";
+      // always clear any stale/URL-hydrated Form 1 pattern when hidden.
       if (binyanIdx >= 0 && f1PatIdx >= 0) {
         const f1Sel = selectEls.get(f1PatIdx);
-        if (f1Sel) {
-          const bVal = selected[binyanIdx];
-          f1Sel.hidden = !!(bVal && bVal !== "בניין 1");
+        const bVal = selected[binyanIdx];
+        const hideF1 = !!(bVal && bVal !== "בניין 1");
+        if (hideF1 && selected[f1PatIdx]) {
+          selected[f1PatIdx] = "";
+          if (f1Sel) f1Sel.value = "";
         }
+        if (f1Sel) f1Sel.hidden = hideF1;
       }
 
       const counts = GROUPS.map(() => new Map());
@@ -414,7 +427,8 @@
     let saved = {};
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) saved = JSON.parse(raw) || {};
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) saved = parsed;
     } catch {}
 
     const saveState = () => {

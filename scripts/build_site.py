@@ -159,8 +159,14 @@ def render_inline_md(text: str) -> str:
 
     s = re.sub(r"`([^`]+)`", stash_code, text)
     s = e(s)
-    # Links [text](href)
-    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', s)
+    # Links [text](href) — open external http(s) links in a new tab safely
+    def render_link(m: re.Match) -> str:
+        label, href = m.group(1), m.group(2)
+        if href.startswith(("http://", "https://")):
+            return f'<a href="{href}" target="_blank" rel="noopener noreferrer">{label}</a>'
+        return f'<a href="{href}">{label}</a>'
+
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", render_link, s)
     # Bold **...**
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     # Italic *...*
@@ -229,7 +235,7 @@ def parse_markdown_file(path: Path) -> tuple[dict[str, str], str, list[tuple[str
             while i < n and lines[i].strip().startswith("|"):
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                 i += 1
-            th = "".join(f"<th>{render_inline_md(c)}</th>" for c in header_cells)
+            th = "".join(f'<th scope="col">{render_inline_md(c)}</th>' for c in header_cells)
             trs = "".join(
                 "<tr>" + "".join(f"<td>{render_inline_md(c)}</td>" for c in r) + "</tr>"
                 for r in rows
@@ -370,8 +376,8 @@ try {{
     <div id="search-results" class="search-results" role="listbox" aria-label="תוצאות חיפוש" hidden></div>
   </div>
   <div class="top-actions">
-    <button id="tr-toggle" class="btn-tool on" type="button" title="הצג או הסתר תעתיק עברי בטבלאות">תעתיק: מוצג</button>
-    <button id="font-toggle" class="btn-tool" type="button" title="הגדל או החזר גודל כתב" aria-label="שינוי גודל כתב">א+</button>
+    <button id="tr-toggle" class="btn-tool on" type="button" aria-pressed="true" title="הצג או הסתר תעתיק עברי בטבלאות">תעתיק: מוצג</button>
+    <button id="font-toggle" class="btn-tool" type="button" aria-pressed="false" title="הגדל כתב (114%)" aria-label="הגדל כתב (114%)">א+</button>
     <select id="theme-select" class="btn-tool theme-select" aria-label="בחירת ערכת צבעים" title="ערכת צבעים וניגודיות">
       <option value="light">☀ בהיר</option>
       <option value="dark">☾ כהה</option>
@@ -383,7 +389,7 @@ try {{
   </div>
 </header>
 
-<div id="backdrop" class="backdrop"></div>
+<div id="backdrop" class="backdrop" aria-hidden="true"></div>
 
 <div class="layout">
   <aside id="sidebar" class="sidebar" aria-label="ניווט ראשי">
@@ -411,7 +417,7 @@ try {{
     <div class="content">
       {body_html}
       <footer class="site-footer">
-        מערכת הפועל בערבית פלסטינית מדוברת <span aria-hidden="true">·</span> {total_verbs:,} פעלים ייחודיים בבניינים 1–10 ומרובעים <span aria-hidden="true">·</span> <a href="{base}about.html">אודות</a> <span aria-hidden="true">·</span> <a href="https://github.com/aviRon012/palestinian-arabic-verbs" target="_blank" rel="noopener noreferrer">GitHub</a>
+        מערכת הפועל בערבית פלסטינית מדוברת <span aria-hidden="true">·</span> {total_verbs:,} פעלים ייחודיים בבניינים 1–10 ומרובעים <span aria-hidden="true">·</span> <a href="{base}about.html">אודות</a> <span aria-hidden="true">·</span> <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
       </footer>
     </div>
   </main>
@@ -626,7 +632,7 @@ def render_verb_section(sec_id: str, title_html: str, body_html: str, *, count: 
         f'<details class="verb-sec" data-sec="{sec_id}"{open_attr}>'
         f'<summary class="verb-sec-head">'
         f'<span class="sec-chev" aria-hidden="true"></span>'
-        f'<span class="sec-title">{title_html}</span>'
+        f'<h2 class="sec-title">{title_html}</h2>'
         f'{cnt_html}'
         f'</summary>'
         f'<div class="verb-sec-body">{body_html}</div>'
@@ -676,6 +682,7 @@ def render_interactive_table_widget(
     <div id="vt-groups"></div>
   </div>
   <div id="vt-count" class="filter-count" role="status"></div>
+  <noscript><p class="noscript-note">להצגת טבלת הפעלים האינטראקטיבית והסינון יש להפעיל JavaScript בדפדפן.</p></noscript>
   <div class="table-scroll verb-table-wrap">
     <table class="verb-table">
       <thead>
@@ -846,7 +853,7 @@ def build_site() -> None:
     home_body = f"""<section class="hero">
   <h1>מערכת הפועל בערבית פלסטינית מדוברת</h1>
   <p class="subtitle">מדריך דקדוקי מסודר ומילון פעלים אינטראקטיבי — {total_verbs:,} פעלים ייחודיים בבניינים 1–10 ומרובעים, כל אחד עם דף נטייה מלא ל-10 גופים, ציווי, בינוני פועל, מילים גזורות ודוגמאות.</p>
-  <div class="badges" style="margin-top:8px;">
+  <div class="badges hero-badges">
     <span class="badge badge-pat">{total_verbs:,} פעלים ייחודיים</span>
     <span class="badge badge-gzara">10 גופים · עבר, הווה, שלילה, עתיד וציווי</span>
   </div>
@@ -922,11 +929,11 @@ def build_site() -> None:
     )
 
     notfound_base = "/palestinian-arabic-verbs/"
-    notfound_body = f"""<section class="hero" style="text-align:center;">
-  <div class="ar-lg" lang="ar" style="color:var(--accent);margin-bottom:8px;">404</div>
+    notfound_body = f"""<section class="hero hero-center">
+  <div class="ar-lg notfound-code" lang="ar">404</div>
   <h1>העמוד שחיפשתם לא נמצא</h1>
   <p class="subtitle">ייתכן שהכתובת שונתה או הוקלדה עם טעות. תוכלו לחפש כל פועל או מדריך בשורת החיפוש למעלה (או להקיש <code>/</code>).</p>
-  <div class="hero-actions" style="justify-content:center;">
+  <div class="hero-actions">
     <a class="btn-primary" href="{notfound_base}verbs/index.html">למילון הפעלים המלא ({total_verbs:,})</a>
     <a class="btn-secondary" href="{notfound_base}index.html">חזרה לדף הבית</a>
   </div>
@@ -1033,7 +1040,7 @@ def build_site() -> None:
     </div>
   </div>
   <h1>{e(bm['name'])} — {e(bm['he_par'])}</h1>
-  <p class="subtitle" style="margin-bottom:12px;">{render_inline_md(bm['desc'])}</p>
+  <p class="subtitle subtitle-tight">{render_inline_md(bm['desc'])}</p>
   <div class="badges">
     <span class="badge badge-binyan">{len(b_verbs)} פעלים</span>
   </div>
@@ -1152,7 +1159,7 @@ def build_site() -> None:
             d_cards = []
             for ms in v.get("masdar", []):
                 tr_sub = f'<div class="card-sub tr">{e(ms["transliteration"])}</div>' if ms.get("transliteration") else ""
-                d_cards.append(f"""<div class="card" style="border-inline-start:3px solid var(--accent);">
+                d_cards.append(f"""<div class="card card-masdar">
   <div class="card-top"><span class="card-title">{e(ms['hebrew'])}</span><span class="badge badge-pat">שם פעולה (מַצְדַר)</span></div>
   <div class="card-ar" lang="ar">{e(ms['arabic'])}</div>{tr_sub}
 </div>""")
@@ -1244,7 +1251,7 @@ def build_site() -> None:
   <div class="verb-forms-row">
     <div class="verb-form-pair">
       <span class="verb-form-label">עבר (הוּא)</span>
-      <span class="verb-past" lang="ar">{e(past_3ms)}</span>
+      <h1 class="verb-past" lang="ar">{e(past_3ms)}</h1>
       <span class="tr">{e(v['transliteration'])}</span>
     </div>
     <div class="verb-form-pair">
@@ -1252,7 +1259,7 @@ def build_site() -> None:
       <span class="verb-pres" lang="ar">{e(pres_3ms)}</span>
       <span class="tr">{e(c['present']['3ms']['tr'])}</span>
     </div>
-    <div class="verb-form-pair" style="margin-inline-start:auto;">
+    <div class="verb-form-pair verb-root-pair">
       <span class="verb-form-label">שורש</span>
       <span class="badge badge-root" lang="ar">{e(v['root'])}</span>
     </div>
