@@ -23,8 +23,6 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-sys.stdout.reconfigure(encoding="utf-8")
-
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 DATA_DIR = REPO / "data"
@@ -291,6 +289,8 @@ def extract_root(verb: dict[str, Any]) -> str:
 
 
 def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     all_verbs = json.loads((DATA_DIR / "all_verbs.json").read_text(encoding="utf-8"))
     freq_path = DATA_DIR / "source" / "verb_frequencies.json"
     freq_map: dict[str, dict[str, Any]] = json.loads(freq_path.read_text(encoding="utf-8")) if freq_path.exists() else {}

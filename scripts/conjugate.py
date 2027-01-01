@@ -9,8 +9,8 @@ across triliteral Forms 1-10 and quadriliteral Forms Q1, Q2, and Q4:
   - Negated Present (10 pronouns, مَـ...ـش)
   - Future / Subjunctive (10 pronouns, bare stem used after رَح / بِدّي / لازِم)
   - Imperative (2ms, 2fs, 2mp, 2fp) + Negated Imperative (لا + subjunctive)
-  - Active Participle (بيנוני פועל: ms, fs, pl, fp — plus فَعْلان where applicable)
-  - Passive Participle (بيנוני פעול: ms, fs, pl, fp — where semantically valid)
+  - Active Participle (בינוני פועל: ms, fs, pl, fp — plus فَعْلان where applicable)
+  - Passive Participle (בינוני פעול: ms, fs, pl, fp — where semantically valid)
   - Automatic Hebrew transliteration for every conjugated form.
 
 Dialect conventions follow Spoken Palestinian Arabic (aligned with the course booklet):
@@ -123,15 +123,13 @@ PASSIVE_ALLOW_F8 = {
     "5123", "5201", "5229", "5302", "5643", "5674", "6078", "6151",
     "6234", "6235", "6241", "6250", "6341", "6345", "6440", "6816",
     "6876", "6935", "7853", "8348", "8653", "8718", "9055", "9059",
-    "9196", "9245",
 }
 
 # Form 10: only transitive / attested verbs
 PASSIVE_ALLOW_F10 = {
     "1445", "2277", "2525", "3722", "4211", "4728", "4999", "5446",
-    "5448", "5449", "5738", "6159", "6826", "7318", "7368", "7510",
-    "7533", "7945", "8236", "8811", "8849", "8851", "8860", "8873",
-    "9564",
+    "5448", "5449", "5738", "6159", "7318", "7368", "7510", "7945",
+    "8236", "8849", "8851", "8860", "8873", "9564",
 }
 
 # Forms 1, 2, 3, 4: exclude genuinely intransitive / stative / weather / animal-sound verbs
@@ -144,7 +142,7 @@ PASSIVE_EXCLUDE_F1 = {
     "3071", "3095", "3099", "3100", "3102", "3164", "3431", "3432", "3480",
     "3530", "3727", "3739", "3740", "3779", "3843", "4018", "4019", "4061",
     "4084", "4120", "4159", "4167", "4232", "4239", "4246", "4327", "4328",
-    "4364", "4470", "4694", "4744", "4774", "4820", "4862", "4903", "4917",
+    "4364", "4470", "4694", "4744", "4774", "4820", "4903", "4917",
     "4948", "5000", "5001", "5003", "5008", "5010", "5013", "5014", "5020",
     "5037", "5038", "5041", "5072", "5081", "5087", "5090", "5146", "5233",
     "5246", "5249", "5355", "5361", "5578", "5585", "5684", "5725", "5727",
@@ -153,12 +151,12 @@ PASSIVE_EXCLUDE_F1 = {
     "6140", "6150", "6190", "6216", "6243", "6276", "6404", "6421", "6500",
     "6529", "6620", "6649", "6702", "6712", "6754", "6837", "6847", "6885",
     "6891", "7076", "7164", "7180", "7277", "7311", "7379", "7405", "7416",
-    "7424", "7463", "7480", "7481", "7691", "7766", "7796", "7799", "7800",
+    "7424", "7463", "7480", "7481", "7691", "7766", "7796", "7799",
     "7805", "7906", "7911", "7912", "7932", "7942", "7946", "7954", "8022",
     "8038", "8083", "8122", "8140", "8171", "8173", "8185", "8197", "8408",
     "8454", "8463", "8602", "8626", "8790", "8810", "8824", "8895", "8908",
     "8910", "8921", "8925", "8927", "8928", "8939", "8946", "8949", "8950",
-    "9079", "9217", "9224", "9262", "9293", "9397", "9503", "9506", "9524",
+    "9079", "9217", "9293", "9397", "9506", "9524",
     "9541", "9574", "9640",
     "booklet-04", "booklet-09", "booklet-11", "booklet-12", "booklet-14",
     "corpus-16",
@@ -177,17 +175,17 @@ PASSIVE_EXCLUDE_F2 = {
 PASSIVE_EXCLUDE_F3 = {
     "89", "157", "1482", "2715", "4029", "4859", "4871", "5678", "5783",
     "5785", "5788", "6486", "6518", "6528", "6588", "7048", "7392", "7926",
-    "8003", "8070", "8978", "9203", "9216", "9388", "9672",
+    "8003", "8070", "8978", "9203", "9388", "9672",
 }
 
 PASSIVE_EXCLUDE_F4 = {
     "406", "2981", "3103", "3286", "4992", "5076", "5420", "5919", "5942",
-    "7385", "7940", "9247", "booklet-28", "corpus-07", "corpus-08",
+    "7385", "9247", "booklet-28", "corpus-07", "corpus-08",
 }
 
 
 def has_passive_participle(verb: dict[str, Any]) -> bool:
-    """Return True if this verb forms a real Passive Participle (بيנוני פעול) in Palestinian Arabic."""
+    """Return True if this verb forms a real Passive Participle (בינוני פעול) in Palestinian Arabic."""
     b = verb["binyan"]
     vid = str(verb["id"])
     if b in (7, 9, 12, 14):
@@ -211,16 +209,6 @@ def has_passive_participle(verb: dict[str, Any]) -> bool:
 
 def strip_diac(s: str) -> str:
     return DIAC_RE.sub("", s or "")
-
-
-def norm_bare(s: str) -> str:
-    return (
-        strip_diac(s)
-        .replace("أ", "ا")
-        .replace("إ", "ا")
-        .replace("آ", "ا")
-        .replace("ى", "ي")
-    )
 
 
 def get_f1_pattern(verb: dict[str, Any]) -> str:
@@ -311,18 +299,23 @@ def _replace_last_short_vowel(s: str, new_v: str) -> str:
     return s[:pen.start()] + rep + s[pen.end():]
 
 
-# ---------------------------------------------------------------------------
-# PAST TENSE CONJUGATOR
-# ---------------------------------------------------------------------------
-
-def conjugate_past(verb: dict[str, Any]) -> dict[str, str]:
+def _normalize_past_3ms(verb: dict[str, Any]) -> tuple[int, set[str], str, str, str]:
+    """Return (binyan, gzarot, f1_pattern, vocalized_past_3ms, bare_past_3ms)."""
     b = verb["binyan"]
     gz = get_gzarot(verb)
     pat = get_f1_pattern(verb) if b == 1 else ""
     ar = vocalize_f1_past(verb["arabic"], pat) if b == 1 else verb["arabic"]
     if b == 3 and ar == "فاجأ":
         ar = "فاجَأ"
-    bare = strip_diac(ar)
+    return b, gz, pat, ar, strip_diac(ar)
+
+
+# ---------------------------------------------------------------------------
+# PAST TENSE CONJUGATOR
+# ---------------------------------------------------------------------------
+
+def conjugate_past(verb: dict[str, Any]) -> dict[str, str]:
+    b, gz, pat, ar, bare = _normalize_past_3ms(verb)
 
     # 1. Irregular Form 1 إِجا
     if b == 1 and pat == "IRREG":
@@ -753,13 +746,7 @@ def conjugate_imperative(verb: dict[str, Any], subj: dict[str, str]) -> tuple[di
 # ---------------------------------------------------------------------------
 
 def generate_participle(verb: dict[str, Any]) -> dict[str, Any]:
-    b = verb["binyan"]
-    gz = get_gzarot(verb)
-    pat = get_f1_pattern(verb) if b == 1 else ""
-    ar = vocalize_f1_past(verb["arabic"], pat) if b == 1 else verb["arabic"]
-    if b == 3 and ar == "فاجأ":
-        ar = "فاجَأ"
-    bare = strip_diac(ar)
+    b, gz, pat, _ar, bare = _normalize_past_3ms(verb)
 
     extra_falan = None
     if b == 1 and bare in FALAN_PARTICIPLES:
@@ -869,13 +856,7 @@ def generate_passive_participle(verb: dict[str, Any]) -> dict[str, str] | None:
     if not has_passive_participle(verb):
         return None
 
-    b = verb["binyan"]
-    gz = get_gzarot(verb)
-    pat = get_f1_pattern(verb) if b == 1 else ""
-    ar = vocalize_f1_past(verb["arabic"], pat) if b == 1 else verb["arabic"]
-    if b == 3 and ar == "فاجأ":
-        ar = "فاجَأ"
-    bare = strip_diac(ar)
+    b, gz, _pat, ar, bare = _normalize_past_3ms(verb)
 
     if b == 1:
         if "כפולים" in gz and len(bare) == 2:
@@ -998,7 +979,6 @@ def transliterate_word(ar_word: str) -> str:
     i = 0
     while i < n:
         ch, d = tokens[i]
-        nxt_ch, nxt_d = tokens[i + 1] if i + 1 < n else ("", "")
 
         # Silent alif after plural وا
         if ch == "ا" and i == n - 1 and i > 0 and tokens[i - 1][0] == "و":

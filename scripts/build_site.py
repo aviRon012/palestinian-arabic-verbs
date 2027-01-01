@@ -26,13 +26,13 @@ import shutil
 import sys
 import time
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote
-
-sys.stdout.reconfigure(encoding="utf-8")
+from urllib.parse import quote, urlparse
 
 SITE_URL = "https://aviron012.github.io/palestinian-arabic-verbs"
+SITE_BASE_PATH = urlparse(SITE_URL).path.rstrip("/") + "/"
 REPO_URL = "https://github.com/aviRon012/palestinian-arabic-verbs"
 SITE_NAME = "מערכת הפועל בערבית פלסטינית מדוברת"
 DEFAULT_DESC = "מדריך דקדוקי מסודר ומילון פעלים אינטראקטיבי לערבית פלסטינית מדוברת — 1,411 פעלים ייחודיים בבניינים 1–10 ומרובעים, עם טבלאות נטייה ל-10 גופים, משמעויות, דוגמאות ומילים גזורות."
@@ -68,7 +68,6 @@ TRILATERAL_ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 QUAD_ORDER = [11, 12, 14]
 BINYAN_ORDER = TRILATERAL_ORDER + QUAD_ORDER
 
-GZAROT_RAW = {"שלמים", 'ע"ו/ע"י', 'ל"י/ל"א', "כפולים", 'פ"ו', 'פ"א', "חריג"}
 WEAK_GZAROT = {'ע"ו/ע"י', 'ל"י/ל"א', 'פ"ו', 'פ"א'}
 GZAROT_ORDER = ["שלמים", "חולים", "כפולים", "חריג"]
 GZARA_TIPS = {
@@ -139,6 +138,16 @@ AR_CHAR_RE = re.compile(r"[\u0600-\u06FF]")
 
 def e(s: Any) -> str:
     return html.escape(str(s or ""), quote=True)
+
+
+def _js_json(obj: Any) -> str:
+    """Serialize obj as compact JSON safe for inline <script> embedding."""
+    return (
+        json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+        .replace("<", "\\u003c")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -699,9 +708,9 @@ def render_interactive_table_widget(
 </div>"""
     script_block = (
         "<script>"
-        f"window.PAGE_VERBS={json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')};"
-        f"window.PAGE_GROUPS={json.dumps(groups, ensure_ascii=False, separators=(',', ':'))};"
-        f"window.TAG_TIPS={json.dumps(GZARA_TIPS, ensure_ascii=False, separators=(',', ':'))};"
+        f"window.PAGE_VERBS={_js_json(payload)};"
+        f"window.PAGE_GROUPS={_js_json(groups)};"
+        f"window.TAG_TIPS={_js_json(GZARA_TIPS)};"
         "</script>"
     )
     return html_block, script_block
@@ -730,6 +739,8 @@ def ensure_enriched_fresh() -> Path:
 
 
 def build_site() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     t0 = time.perf_counter()
     enriched_path = ensure_enriched_fresh()
     verbs: list[dict[str, Any]] = json.loads(enriched_path.read_text(encoding="utf-8"))
@@ -816,9 +827,7 @@ def build_site() -> None:
 
     search_js_path = SITE_DIR / "assets" / "search-data.js"
     search_js_path.write_text(
-        "window.SEARCH_INDEX="
-        + json.dumps(search_items, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        + ";",
+        "window.SEARCH_INDEX=" + _js_json(search_items) + ";",
         encoding="utf-8",
     )
     ASSET_VERSIONS["search"] = _file_hash(search_js_path)
@@ -928,7 +937,7 @@ def build_site() -> None:
         encoding="utf-8",
     )
 
-    notfound_base = "/palestinian-arabic-verbs/"
+    notfound_base = SITE_BASE_PATH
     notfound_body = f"""<section class="hero hero-center">
   <div class="ar-lg notfound-code" lang="ar">404</div>
   <h1>העמוד שחיפשתם לא נמצא</h1>
@@ -1106,6 +1115,7 @@ def build_site() -> None:
     # -----------------------------------------------------------------------
     # 6. Build All 1,411 Dedicated Verb Pages (site/verbs/<slug>.html)
     # -----------------------------------------------------------------------
+    verb_pages: list[tuple[Path, str]] = []
     for b in BINYAN_ORDER:
         b_list = by_binyan[b]
         bm = BINYAN_META[b]
@@ -1284,20 +1294,23 @@ def build_site() -> None:
 <div class="verb-report">מצאתם טעות בניקוד, בנטייה או בדוגמה? <a href="{report_url}" target="_blank" rel="noopener noreferrer">דווחו ב־GitHub</a></div>
 <nav class="pager">{prev_v}{next_v}</nav>"""
 
-            (SITE_DIR / "verbs" / f"{v['slug']}.html").write_text(
-                render_shell(
-                    title=f"{past_3ms} ({v['hebrew'].split(',')[0].strip()})",
-                    base="../",
-                    active_key=f"binyan:{b}",
-                    body_html=v_body,
-                    guides_nav=guides_raw,
-                    binyan_counts=binyan_counts,
-                    total_verbs=total_verbs,
-                    description=f"נטייה מלאה לפועל {past_3ms} / {pres_3ms} ({v['hebrew']}) בערבית פלסטינית מדוברת — 10 גופים בעבר, הווה, שלילה, עתיד, ציווי, בינוני, משמעויות ודוגמאות.",
-                    canonical_path=f"verbs/{v['slug']}.html",
-                ),
-                encoding="utf-8",
-            )
+            verb_pages.append((SITE_DIR / "verbs" / f"{v['slug']}.html", render_shell(
+                title=f"{past_3ms} ({v['hebrew'].split(',')[0].strip()})",
+                base="../",
+                active_key=f"binyan:{b}",
+                body_html=v_body,
+                guides_nav=guides_raw,
+                binyan_counts=binyan_counts,
+                total_verbs=total_verbs,
+                description=f"נטייה מלאה לפועל {past_3ms} / {pres_3ms} ({v['hebrew']}) בערבית פלסטינית מדוברת — 10 גופים בעבר, הווה, שלילה, עתיד, ציווי, בינוני, משמעויות ודוגמאות.",
+                canonical_path=f"verbs/{v['slug']}.html",
+            )))
+
+    def _write_page(item: tuple[Path, str]) -> None:
+        item[0].write_text(item[1], encoding="utf-8")
+
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        list(pool.map(_write_page, verb_pages))
 
     # -----------------------------------------------------------------------
     # 7. Generate sitemap.xml & robots.txt for Search Engine Indexing

@@ -27,8 +27,6 @@ import conjugate as conj
 HERE = Path(__file__).resolve().parent
 CURATED_PATH = HERE.parent / "data" / "source" / "curated_derivations.json"
 
-DIAC_RE = re.compile(r"[\u064B-\u065F\u0670\u0640]")
-
 # Ordered display metadata for derivation categories
 DERIV_CATEGORIES = [
     ("masdar",      "שם פעולה (מַצְדַר)",        "badge-pat"),
@@ -45,7 +43,7 @@ CAT_RANK = {k: idx for idx, (k, _, _) in enumerate(DERIV_CATEGORIES)}
 
 
 def strip_d(s: str) -> str:
-    return DIAC_RE.sub("", s or "").strip()
+    return conj.strip_diac(s).strip()
 
 
 def norm_key(s: str) -> str:
