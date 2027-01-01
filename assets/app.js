@@ -133,8 +133,12 @@
     .trim();
 
   // 5. Global Header Search (reads window.SEARCH_INDEX from search-data.js)
+  const topbar = document.querySelector(".topbar");
+  const searchOpenBtn = document.getElementById("search-open");
+  const searchCloseBtn = document.getElementById("search-close");
   const qInput = document.getElementById("global-search");
   const srBox = document.getElementById("search-results");
+  const mobileSearchMq = matchMedia("(max-width: 640px)");
   let srActive = -1;
 
   const closeSearch = () => {
@@ -144,6 +148,32 @@
     qInput?.setAttribute("aria-expanded", "false");
     qInput?.removeAttribute("aria-activedescendant");
   };
+
+  const openMobileSearch = () => {
+    if (!topbar || !mobileSearchMq.matches) return;
+    closeMenu();
+    topbar.classList.add("search-open");
+    searchOpenBtn?.setAttribute("aria-expanded", "true");
+    qInput?.focus();
+    if (qInput?.value.trim()) {
+      qInput.select();
+      renderSearch(qInput.value);
+    }
+  };
+
+  const closeMobileSearch = (restoreFocus = false) => {
+    if (!topbar?.classList.contains("search-open")) return;
+    closeSearch();
+    topbar.classList.remove("search-open");
+    searchOpenBtn?.setAttribute("aria-expanded", "false");
+    if (restoreFocus) searchOpenBtn?.focus();
+  };
+
+  searchOpenBtn?.addEventListener("click", openMobileSearch);
+  searchCloseBtn?.addEventListener("click", () => closeMobileSearch(true));
+  mobileSearchMq.addEventListener?.("change", (e) => {
+    if (!e.matches) closeMobileSearch(false);
+  });
 
   const renderSearch = (query) => {
     if (!srBox) return;
@@ -211,8 +241,12 @@
     qInput.addEventListener("keydown", (e) => {
       const items = [...srBox.querySelectorAll(".sr-item")];
       if (e.key === "Escape") {
-        closeSearch();
-        qInput.blur();
+        if (topbar?.classList.contains("search-open")) {
+          closeMobileSearch(true);
+        } else {
+          closeSearch();
+          qInput.blur();
+        }
         return;
       }
       if (!items.length) return;
@@ -230,12 +264,16 @@
       }
     });
     document.addEventListener("click", (e) => {
-      if (!e.target.closest(".search-wrap")) closeSearch();
+      if (!e.target.closest(".search-wrap") && !e.target.closest("#search-open")) {
+        closeSearch();
+        closeMobileSearch(false);
+      }
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) {
         e.preventDefault();
-        qInput.focus();
+        if (mobileSearchMq.matches) openMobileSearch();
+        else qInput.focus();
       }
     });
   }

@@ -377,11 +377,15 @@ try {{
     <span class="brand-dot" aria-hidden="true">ف</span>
     <span class="brand-text">מערכת הפועל <span aria-hidden="true">·</span> ערבית מדוברת</span>
   </a>
+  <button id="search-open" class="btn-tool search-open-btn" type="button" aria-label="פתח חיפוש" aria-expanded="false" aria-controls="global-search" title="חיפוש מהיר">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+  </button>
   <div class="search-wrap">
-    <input id="global-search" type="search" dir="auto" autocomplete="off"
+    <input id="global-search" type="search" dir="rtl" autocomplete="off"
            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-haspopup="listbox"
            aria-label="חיפוש מהיר" placeholder="חיפוש פועל (עברית / ערבית / שורש) או מדריך...">
     <span class="search-kbd" aria-hidden="true">/</span>
+    <button id="search-close" class="btn-tool search-close-btn" type="button" aria-label="סגור חיפוש">✕</button>
     <div id="search-results" class="search-results" role="listbox" aria-label="תוצאות חיפוש" hidden></div>
   </div>
   <div class="top-actions">
@@ -685,7 +689,7 @@ def render_interactive_table_widget(
     html_block = f"""<div id="verb-table-app" data-verb-prefix="{verb_prefix}">
   <div class="filter-panel">
     <div class="filter-bar">
-      <input id="vt-q" type="search" dir="auto" aria-label="סינון טבלה" placeholder="סינון לפי עברית, ערבית, תעתיק או שורש...">
+      <input id="vt-q" type="search" dir="rtl" aria-label="סינון טבלה" placeholder="סינון לפי עברית, ערבית, תעתיק או שורש...">
       <button id="vt-clear" type="button">נקה סינון</button>
     </div>
     <div id="vt-groups"></div>
