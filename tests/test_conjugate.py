@@ -355,10 +355,14 @@ class TestEdgeCases(unittest.TestCase):
         self.assertEqual(v["present"]["1s"]["ar"], "بَطْمَئِنّ")
         self.assertEqual(v["participle"]["ms"]["ar"], "مِطْمَئِنّ")
 
-        # F1 Feeling participle فَعْلان for تعب
+        # F1 Feeling participle فَعْلان for تعب, عرق, ضعف
         v = conj.conjugate_verb(BY_ID["4019"])
         self.assertIn("falan", v["participle"])
         self.assertEqual(v["participle"]["falan"]["ms"]["ar"], "تَعْبان")
+        v = conj.conjugate_verb(BY_ID["5041"])
+        self.assertEqual(v["participle"]["falan"]["ms"]["ar"], "عَرْقان")
+        v = conj.conjugate_verb(BY_ID["9640"])
+        self.assertEqual(v["participle"]["falan"]["ms"]["ar"], "ضَعْفان")
 
     def test_passive_participles_where_they_exist(self):
         nfc = lambda s: unicodedata.normalize("NFC", s)
