@@ -527,10 +527,8 @@ try {{
 <div class="layout">
   <aside id="sidebar" class="sidebar" aria-label="ניווט ראשי">
     <div class="nav-section">
-      <div class="nav-title">התחלה ומילון</div>
+      <div class="nav-title">התחלה</div>
       {nav_item("home", "index.html", "דף הבית")}
-      {nav_item("verbs-index", "verbs/index.html", "מילון הפעלים המלא", total_verbs)}
-      {nav_item("about", "about.html", "אודות האתר")}
     </div>
     <div class="nav-section">
       <div class="nav-title">מדריך מערכת הפועל</div>
@@ -543,6 +541,11 @@ try {{
     <div class="nav-section">
       <div class="nav-title">בניינים מרובעים</div>
       {quad_links}
+    </div>
+    <div class="nav-section">
+      <div class="nav-title">מילון ומידע</div>
+      {nav_item("verbs-index", "verbs/index.html", "מילון הפעלים המלא", total_verbs)}
+      {nav_item("about", "about.html", "אודות האתר")}
     </div>
   </aside>
 
@@ -962,6 +965,32 @@ def build_site() -> None:
     )
     ASSET_VERSIONS["search"] = _file_hash(search_js_path)
 
+    # Canonical sidebar & symmetric prev/next spine for all 24 non-verb pages
+    site_spine: list[tuple[str, str]] = [
+        ("index.html", "דף הבית"),
+        *[(f"guides/{g['slug']}.html", f"{i}. {g['short_title']}") for i, g in enumerate(guides_raw, 1)],
+        *[(f"binyan/{BINYAN_META[b]['file']}.html", BINYAN_META[b]["name"]) for b in BINYAN_ORDER],
+        ("verbs/index.html", "מילון הפעלים המלא"),
+        ("about.html", "אודות האתר"),
+    ]
+    spine_pos = {href: idx for idx, (href, _) in enumerate(site_spine)}
+
+    def render_spine_pager(current_href: str, base: str) -> str:
+        idx = spine_pos[current_href]
+        prev_html = (
+            f'<a href="{base}{site_spine[idx - 1][0]}">'
+            f'<span class="pager-dir">→ הקודם</span>'
+            f'<span class="pager-title">{e(site_spine[idx - 1][1])}</span></a>'
+            if idx > 0 else '<span></span>'
+        )
+        next_html = (
+            f'<a class="pager-next" href="{base}{site_spine[idx + 1][0]}">'
+            f'<span class="pager-dir">הבא ←</span>'
+            f'<span class="pager-title">{e(site_spine[idx + 1][1])}</span></a>'
+            if idx + 1 < len(site_spine) else '<span></span>'
+        )
+        return f'<nav class="pager">{prev_html}{next_html}</nav>'
+
     # -----------------------------------------------------------------------
     # 2. Build Home Page (site/index.html)
     # -----------------------------------------------------------------------
@@ -1015,7 +1044,8 @@ def build_site() -> None:
 <h2>בניינים מרובעים (שורש בן 4 אותיות)</h2>
 <div class="card-grid">
   {"".join(quad_cards)}
-</div>"""
+</div>
+{render_spine_pager("index.html", "./")}"""
 
     (SITE_DIR / "index.html").write_text(
         render_shell(
@@ -1047,10 +1077,7 @@ def build_site() -> None:
 <article class="prose">
 {about_html}
 </article>
-<nav class="pager">
-  <a href="guides/01-intro.html"><span class="pager-dir">← התחילו ללמוד</span><span class="pager-title">מבוא למערכת הפועל</span></a>
-  <a class="pager-next" href="verbs/index.html"><span class="pager-dir">למילון →</span><span class="pager-title">מילון הפעלים המלא ({total_verbs:,})</span></a>
-</nav>"""
+{render_spine_pager("about.html", "./")}"""
 
     (SITE_DIR / "about.html").write_text(
         render_shell(
@@ -1093,7 +1120,7 @@ def build_site() -> None:
     )
 
     # -----------------------------------------------------------------------
-    # 3. Build 7 Grammar Guide Pages (site/guides/*.html)
+    # 3. Build 8 Grammar Guide Pages (site/guides/*.html)
     # -----------------------------------------------------------------------
     for idx, g in enumerate(guides_raw):
         toc_html = ""
@@ -1101,15 +1128,7 @@ def build_site() -> None:
             toc_items = "".join(f'<li><a href="#{hid}">{render_toc_label(htitle)}</a></li>' for hid, htitle in g["toc"])
             toc_html = f'<nav class="toc-box" aria-label="תוכן העמוד"><strong>בעמוד זה</strong><ul>{toc_items}</ul></nav>'
 
-        prev_link = (
-            f'<a href="{guides_raw[idx - 1]["slug"]}.html"><span class="pager-dir">← המדריך הקודם</span><span class="pager-title">{e(guides_raw[idx - 1]["short_title"])}</span></a>'
-            if idx > 0 else '<span></span>'
-        )
-        next_link = (
-            f'<a class="pager-next" href="{guides_raw[idx + 1]["slug"]}.html"><span class="pager-dir">המדריך הבא →</span><span class="pager-title">{e(guides_raw[idx + 1]["short_title"])}</span></a>'
-            if idx + 1 < len(guides_raw) else '<a class="pager-next" href="../verbs/index.html"><span class="pager-dir">המשך למילון →</span><span class="pager-title">מילון הפעלים המלא</span></a>'
-        )
-
+        guide_href = f"guides/{g['slug']}.html"
         guide_body = f"""<nav class="crumbs" aria-label="פירורי לחם"><a href="../index.html">דף הבית</a> <span aria-hidden="true">›</span> <span>מדריך</span> <span aria-hidden="true">›</span> <span>{e(g['short_title'])}</span></nav>
 <h1>{e(g['title'])}</h1>
 <p class="subtitle">{e(g['subtitle'])}</p>
@@ -1117,7 +1136,7 @@ def build_site() -> None:
 <article class="prose">
 {g['html']}
 </article>
-<nav class="pager">{prev_link}{next_link}</nav>"""
+{render_spine_pager(guide_href, "../")}"""
 
         (SITE_DIR / "guides" / f"{g['slug']}.html").write_text(
             render_shell(
@@ -1161,15 +1180,7 @@ def build_site() -> None:
         elif b in (11, 12, 14):
             f1_callout = '<div class="callout"><p><strong>קיצור דרך ללימוד:</strong> הבניינים המרובעים מקבילים בנטייה לבניינים המשולשים — <strong>מרובע 1</strong> נוטה בדיוק כמו <a href="2.html">בניין 2</a>, <strong>מרובע 2</strong> בדיוק כמו <a href="5.html">בניין 5</a>, ו־<strong>מרובע 4</strong> מקביל ל<a href="9.html">בניין 9</a> (עם חיריק בהווה). להסבר המלא ראו <a href="../guides/04-forms-2-10.html#sec-4"><strong>מדריך בניינים 2–10 ומרובעים</strong></a>.</p></div>'
 
-        prev_b = (
-            f'<a href="{BINYAN_META[BINYAN_ORDER[idx - 1]]["file"]}.html"><span class="pager-dir">← הקודם</span><span class="pager-title">{e(BINYAN_META[BINYAN_ORDER[idx - 1]]["name"])}</span></a>'
-            if idx > 0 else '<span></span>'
-        )
-        next_b = (
-            f'<a class="pager-next" href="{BINYAN_META[BINYAN_ORDER[idx + 1]]["file"]}.html"><span class="pager-dir">הבא →</span><span class="pager-title">{e(BINYAN_META[BINYAN_ORDER[idx + 1]]["name"])}</span></a>'
-            if idx + 1 < len(BINYAN_ORDER) else '<span></span>'
-        )
-
+        binyan_href = f"binyan/{bm['file']}.html"
         b_body = f"""<nav class="crumbs" aria-label="פירורי לחם"><a href="../index.html">דף הבית</a> <span aria-hidden="true">›</span> <span>בניינים</span> <span aria-hidden="true">›</span> <span>{e(bm['name'])}</span></nav>
 <div class="verb-hero">
   <div class="verb-forms-row">
@@ -1192,7 +1203,7 @@ def build_site() -> None:
 
 <h2>כל {len(b_verbs)} הפעלים ב{e(bm['name'])}</h2>
 {table_html}
-<nav class="pager">{prev_b}{next_b}</nav>"""
+{render_spine_pager(binyan_href, "../")}"""
 
         (SITE_DIR / "binyan" / f"{bm['file']}.html").write_text(
             render_shell(
@@ -1224,7 +1235,8 @@ def build_site() -> None:
     index_body = f"""<nav class="crumbs" aria-label="פירורי לחם"><a href="../index.html">דף הבית</a> <span aria-hidden="true">›</span> <span>מילון הפעלים המלא</span></nav>
 <h1>מילון הפעלים המלא ({total_verbs:,} פעלים)</h1>
 <p class="subtitle">הפעלים מסודרים מהנפוץ ביותר לנדיר לפי שכיחות שימוש בפועל בערבית פלסטינית ולבנטינית. לחצו על כל פועל לדף ההטיה המלא.</p>
-{idx_table_html}"""
+{idx_table_html}
+{render_spine_pager("verbs/index.html", "../")}"""
 
     (SITE_DIR / "verbs" / "index.html").write_text(
         render_shell(
@@ -1368,12 +1380,12 @@ def build_site() -> None:
 
         # Prev / Next verb along the unified frequency-ranked dictionary
         prev_v = (
-            f'<a href="{verbs[pos - 1]["slug"]}.html"><span class="pager-dir">← הפועל הקודם (#{pos})</span><span class="pager-title"><span class="ar" lang="ar">{e(verb_past_ar(verbs[pos - 1]))}</span> — {e(verbs[pos - 1]["hebrew"].split(",")[0])}</span></a>'
-            if pos > 0 else f'<a href="index.html"><span class="pager-dir">← חזרה</span><span class="pager-title">מילון הפעלים המלא ({total_verbs:,})</span></a>'
+            f'<a href="{verbs[pos - 1]["slug"]}.html"><span class="pager-dir">→ הפועל הקודם (#{pos})</span><span class="pager-title"><span class="ar" lang="ar">{e(verb_past_ar(verbs[pos - 1]))}</span> — {e(verbs[pos - 1]["hebrew"].split(",")[0])}</span></a>'
+            if pos > 0 else f'<a href="index.html"><span class="pager-dir">→ חזרה</span><span class="pager-title">מילון הפעלים המלא ({total_verbs:,})</span></a>'
         )
         next_v = (
-            f'<a class="pager-next" href="{verbs[pos + 1]["slug"]}.html"><span class="pager-dir">הפועל הבא (#{pos + 2}) →</span><span class="pager-title"><span class="ar" lang="ar">{e(verb_past_ar(verbs[pos + 1]))}</span> — {e(verbs[pos + 1]["hebrew"].split(",")[0])}</span></a>'
-            if pos + 1 < len(verbs) else f'<a class="pager-next" href="index.html"><span class="pager-dir">מילון מלא →</span><span class="pager-title">כל {total_verbs:,} הפעלים</span></a>'
+            f'<a class="pager-next" href="{verbs[pos + 1]["slug"]}.html"><span class="pager-dir">הפועל הבא (#{pos + 2}) ←</span><span class="pager-title"><span class="ar" lang="ar">{e(verb_past_ar(verbs[pos + 1]))}</span> — {e(verbs[pos + 1]["hebrew"].split(",")[0])}</span></a>'
+            if pos + 1 < len(verbs) else f'<a class="pager-next" href="index.html"><span class="pager-dir">מילון מלא ←</span><span class="pager-title">כל {total_verbs:,} הפעלים</span></a>'
         )
 
         v_body = f"""<nav class="crumbs" aria-label="פירורי לחם">

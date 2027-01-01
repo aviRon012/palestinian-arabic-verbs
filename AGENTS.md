@@ -115,7 +115,7 @@ python -m unittest discover -s tests -v
 
 ## 5. UI, UX & Accessibility Preferences
 
-- **Home page:** Primary CTA is `התחילו במדריך הדקדוק` (highlighted), secondary CTA is `למילון הפעלים המלא`.
+- **Home page & Sidebar Navigation:** Primary CTA is `התחילו במדריך הדקדוק` (highlighted), secondary CTA is `למילון הפעלים המלא`. Sidebar order follows the natural learning journey (`דף הבית` → 8 guides → 10 triliteral Binyanim → 3 quadriliteral Binyanim → `מילון הפעלים המלא` → `אודות האתר`), and every non-verb page's `<nav class="pager">` is generated from that exact spine so prev/next navigation is 100% symmetric with outward RTL arrows (`→ הקודם` / `הבא ←`).
 - **Verb lists (`verbs/index.html`, `binyan/*.html`):**
   - Sorted globally by spoken corpus frequency (`freq_rank`).
   - Column order (RTL): **`#`** → **`ערבית`** (vocalized 3ms past from `conjugation.past.3ms.ar`, linked to verb page, stacked toggleable `.tr`) → **`עברית`** → **`תגיות`**.

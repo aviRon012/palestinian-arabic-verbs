@@ -251,6 +251,39 @@ class TestGeneratedSite(unittest.TestCase):
         self.assertIn(f'href="{self.enriched[1]["slug"]}.html"', p_kan)
         self.assertIn(f'href="{self.enriched[0]["slug"]}.html"', p_qal)
         self.assertIn(f'href="{self.enriched[2]["slug"]}.html"', p_qal)
+
+        # Verify sidebar order & 100% symmetric prev/next pager chain across all 24 non-verb pages
+        home_txt = (SITE / "index.html").read_text(encoding="utf-8")
+        m_sb = re.search(r'<aside id="sidebar"[^>]*>(.*?)</aside>', home_txt, re.S)
+        self.assertIsNotNone(m_sb)
+        sb_hrefs = [
+            str((SITE / h).resolve().relative_to(SITE.resolve())).replace("\\", "/")
+            for h in re.findall(r'<a class="nav-link[^"]*"[^>]*href="([^"]+)"', m_sb.group(1))
+        ]
+        self.assertEqual(len(sb_hrefs), 1 + 8 + 13 + 1 + 1)
+        self.assertEqual(sb_hrefs[0], "index.html")
+        self.assertEqual(sb_hrefs[-2], "verbs/index.html")
+        self.assertEqual(sb_hrefs[-1], "about.html")
+        for idx, rel_p in enumerate(sb_hrefs):
+            page = SITE / rel_p
+            ptxt = page.read_text(encoding="utf-8")
+            m_pg = re.search(r'<nav class="pager">(.*?)</nav>', ptxt, re.S)
+            self.assertIsNotNone(m_pg, f"Missing <nav class='pager'> on {rel_p}")
+            pg_inner = m_pg.group(1)
+            prev_m = re.match(r'\s*<a href="([^"]+)">', pg_inner)
+            next_m = re.search(r'<a class="pager-next" href="([^"]+)">', pg_inner)
+            if idx == 0:
+                self.assertIsNone(prev_m, f"First sidebar page {rel_p} should not have a prev link")
+            else:
+                self.assertIsNotNone(prev_m, f"Missing prev link on {rel_p}")
+                got_prev = str((page.parent / prev_m.group(1)).resolve().relative_to(SITE.resolve())).replace("\\", "/")
+                self.assertEqual(got_prev, sb_hrefs[idx - 1], f"Asymmetric prev on {rel_p}")
+            if idx == len(sb_hrefs) - 1:
+                self.assertIsNone(next_m, f"Last sidebar page {rel_p} should not have a next link")
+            else:
+                self.assertIsNotNone(next_m, f"Missing next link on {rel_p}")
+                got_next = str((page.parent / next_m.group(1)).resolve().relative_to(SITE.resolve())).replace("\\", "/")
+                self.assertEqual(got_next, sb_hrefs[idx + 1], f"Asymmetric next on {rel_p}")
         p_istaha = read_verb("5047")
         self.assertIn("ح.ي.ي", p_istaha)
         self.assertNotIn("ا.س.ت.ح.ى", p_istaha)

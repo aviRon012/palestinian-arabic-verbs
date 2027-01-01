@@ -45,7 +45,7 @@ flowchart TD
   - `site/index.html` — Home page with grammar guide cards and triliteral + quadriliteral Binyan grids.
   - `site/about.html` — About page explaining the site's purpose, usage guide, AI disclaimer, and credits.
   - `site/404.html` — Custom Hebrew 404 page with root-relative asset paths.
-  - `site/guides/*.html` (8 pages) — Structured Hebrew grammar guides with automatic table of contents, Hebrew-learner shortcuts/warnings, collapsible self-checks, and prev/next navigation.
+  - `site/guides/*.html` (8 pages) — Structured Hebrew grammar guides with automatic table of contents, Hebrew-learner shortcuts/warnings, per-question collapsible self-checks, and symmetric sidebar-order prev/next navigation (shared across `index`, guides, Binyan hubs, `verbs/index`, and `about`).
   - `site/binyan/*.html` (13 pages: `1.html`–`10.html`, `q1.html`, `q2.html`, `q4.html`) — Binyan overview, 10-pronoun model paradigm, and interactive filterable verb list.
   - `site/verbs/index.html` (1 page) — Full frequency-ranked master dictionary of all 1,411 verbs.
   - `site/verbs/<slug>.html` (1,411 pages) — Dedicated page for every verb with collapsible persisted sections: structured senses & examples, combined 10-pronoun conjugations + imperative & participles, verbal noun & derived words, same-root sibling verbs, and symmetric synonyms/antonyms (plus structured pronunciation/conjugation variants under the hero when applicable).
