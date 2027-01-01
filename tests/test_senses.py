@@ -2,16 +2,22 @@
 """Schema, linguistic-safety, and rendering checks for data/source/curated_senses.json."""
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+import derivations as deriv  # noqa: E402
+
 ALL_VERBS = json.loads((REPO / "data" / "all_verbs.json").read_text(encoding="utf-8"))
-ENRICHED = json.loads((REPO / "data" / "enriched_verbs.json").read_text(encoding="utf-8"))
+ENRICHED_PATH = REPO / "data" / "enriched_verbs.json"
 SENSES_PATH = REPO / "data" / "source" / "curated_senses.json"
 VARIANTS_PATH = REPO / "data" / "source" / "curated_variants.json"
 RELATIONS_PATH = REPO / "data" / "source" / "curated_relations.json"
 GLOSSES_PATH = REPO / "data" / "source" / "curated_glosses.json"
+DERIVATIONS_PATH = REPO / "data" / "source" / "curated_derivations.json"
+FREQUENCIES_PATH = REPO / "data" / "source" / "verb_frequencies.json"
 SITE = REPO / "site"
 
 VALID_CATEGORIES = {"literal", "figurative", "prepositional", "functional", "idiomatic"}
@@ -21,11 +27,18 @@ HE_AR_DIAC_RE = re.compile(r"[\u0590-\u05FF][\u0591-\u05C7׳]*[\u064B-\u065F]")
 GERESH_NIQQUD_RE = re.compile(r"׳[\u0591-\u05C7]")
 
 
+def _load_enriched_by_id() -> dict:
+    if not ENRICHED_PATH.exists():
+        raise AssertionError("data/enriched_verbs.json is missing — run 'python scripts/build_site.py' first")
+    return {str(v["id"]): v for v in json.loads(ENRICHED_PATH.read_text(encoding="utf-8"))}
+
+
 class TestCuratedSenses(unittest.TestCase):
-    def setUp(self):
-        self.senses = json.loads(SENSES_PATH.read_text(encoding="utf-8"))
-        self.valid_ids = {str(v["id"]) for v in ALL_VERBS}
-        self.by_id = {str(v["id"]): v for v in ENRICHED}
+    @classmethod
+    def setUpClass(cls):
+        cls.senses = json.loads(SENSES_PATH.read_text(encoding="utf-8"))
+        cls.valid_ids = {str(v["id"]) for v in ALL_VERBS}
+        cls.by_id = _load_enriched_by_id()
 
     def test_all_keys_match_valid_verbs_and_valid_schema(self):
         self.assertEqual(len(self.senses), len(self.valid_ids), "curated_senses.json must cover 100% of canonical verbs")
@@ -119,11 +132,12 @@ class TestCuratedSenses(unittest.TestCase):
 
 
 class TestCuratedVariantsAndRelations(unittest.TestCase):
-    def setUp(self):
-        self.variants = json.loads(VARIANTS_PATH.read_text(encoding="utf-8"))
-        self.relations = json.loads(RELATIONS_PATH.read_text(encoding="utf-8"))
-        self.valid_ids = {str(v["id"]) for v in ALL_VERBS}
-        self.by_id = {str(v["id"]): v for v in ENRICHED}
+    @classmethod
+    def setUpClass(cls):
+        cls.variants = json.loads(VARIANTS_PATH.read_text(encoding="utf-8"))
+        cls.relations = json.loads(RELATIONS_PATH.read_text(encoding="utf-8"))
+        cls.valid_ids = {str(v["id"]) for v in ALL_VERBS}
+        cls.by_id = _load_enriched_by_id()
 
     def test_variants_schema_and_hebrew_safety(self):
         self.assertGreaterEqual(len(self.variants), 300)
@@ -171,10 +185,11 @@ class TestCuratedVariantsAndRelations(unittest.TestCase):
 
 
 class TestCuratedGlosses(unittest.TestCase):
-    def setUp(self):
-        self.glosses = json.loads(GLOSSES_PATH.read_text(encoding="utf-8"))
-        self.valid_ids = {str(v["id"]) for v in ALL_VERBS}
-        self.by_id = {str(v["id"]): v for v in ENRICHED}
+    @classmethod
+    def setUpClass(cls):
+        cls.glosses = json.loads(GLOSSES_PATH.read_text(encoding="utf-8"))
+        cls.valid_ids = {str(v["id"]) for v in ALL_VERBS}
+        cls.by_id = _load_enriched_by_id()
 
     def test_100_percent_clean_curated_glosses(self):
         niqqud_re = re.compile(r"[\u0591-\u05BD\u05BF-\u05C7]")
@@ -198,6 +213,47 @@ class TestCuratedGlosses(unittest.TestCase):
         self.assertIn("הפך ל־", self.by_id["356"]["hebrew"])
         self.assertIn("התברר כ־", self.by_id["222"]["hebrew"])
         self.assertIn("קנה", self.by_id["330"]["hebrew"])
+
+
+class TestCuratedDerivationsAndFrequencies(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.derivations = json.loads(DERIVATIONS_PATH.read_text(encoding="utf-8"))
+        cls.frequencies = json.loads(FREQUENCIES_PATH.read_text(encoding="utf-8"))
+        cls.valid_ids = {str(v["id"]) for v in ALL_VERBS}
+
+    def test_derivations_schema_categories_and_hebrew_safety(self):
+        self.assertEqual(set(self.derivations.keys()), self.valid_ids, "curated_derivations.json must cover 100% of canonical verbs")
+        valid_cats = set(deriv.CAT_META.keys())
+        for vid, rec in self.derivations.items():
+            for item in rec.get("masdar") or []:
+                ar = (item.get("ar") or "").strip()
+                he = (item.get("he") or "").strip()
+                self.assertTrue(ar and he, f"Incomplete masdar on {vid}: {item}")
+                self.assertIsNone(HE_AR_DIAC_RE.search(he), f"Arabic diacritic on Hebrew masdar gloss {vid}: {he!r}")
+                self.assertIsNone(GERESH_NIQQUD_RE.search(he), f"Niqqud after geresh on masdar gloss {vid}: {he!r}")
+            derived_list = rec.get("derived") or []
+            self.assertLessEqual(len(derived_list), 10, f"More than 10 derived items on {vid} would be truncated")
+            for item in derived_list:
+                cat = (item.get("cat") or "").strip()
+                ar = (item.get("ar") or "").strip()
+                he = (item.get("he") or "").strip()
+                self.assertIn(cat, valid_cats, f"Invalid derivation category {cat!r} on {vid}")
+                self.assertTrue(ar and he, f"Incomplete derived item on {vid}: {item}")
+                self.assertIsNone(HE_AR_DIAC_RE.search(he), f"Arabic diacritic on Hebrew derived gloss {vid}: {he!r}")
+                self.assertIsNone(GERESH_NIQQUD_RE.search(he), f"Niqqud after geresh on derived gloss {vid}: {he!r}")
+
+    def test_frequencies_cover_all_verbs_with_unique_positive_ranks(self):
+        self.assertEqual(set(self.frequencies.keys()), self.valid_ids, "verb_frequencies.json must cover 100% of canonical verbs")
+        ranks = []
+        for vid, rec in self.frequencies.items():
+            rank = rec.get("rank")
+            score = rec.get("score")
+            self.assertIsInstance(rank, int, f"Non-integer rank on {vid}: {rank!r}")
+            self.assertGreaterEqual(rank, 1, f"Non-positive rank on {vid}: {rank!r}")
+            self.assertIsInstance(score, (int, float), f"Non-numeric score on {vid}: {score!r}")
+            ranks.append(rank)
+        self.assertEqual(sorted(ranks), list(range(1, len(self.valid_ids) + 1)), "Frequency ranks must form a contiguous 1..N sequence")
 
 
 if __name__ == "__main__":

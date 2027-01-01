@@ -403,6 +403,26 @@ class TestEdgeCases(unittest.TestCase):
 class TestAllVerbsSanity(unittest.TestCase):
     """Run the conjugator across EVERY SINGLE verb in data/all_verbs.json."""
 
+    def test_passive_eligibility_sets_have_no_stale_or_mismatched_ids(self):
+        checks = [
+            ("PASSIVE_ALLOW_F5_F6", conj.PASSIVE_ALLOW_F5_F6, {5, 6}),
+            ("PASSIVE_ALLOW_F8", conj.PASSIVE_ALLOW_F8, {8}),
+            ("PASSIVE_ALLOW_F10", conj.PASSIVE_ALLOW_F10, {10}),
+            ("PASSIVE_EXCLUDE_F1", conj.PASSIVE_EXCLUDE_F1, {1}),
+            ("PASSIVE_EXCLUDE_F2", conj.PASSIVE_EXCLUDE_F2, {2, 11}),
+            ("PASSIVE_EXCLUDE_F3", conj.PASSIVE_EXCLUDE_F3, {3}),
+            ("PASSIVE_EXCLUDE_F4", conj.PASSIVE_EXCLUDE_F4, {4}),
+        ]
+        for name, id_set, expected_binyans in checks:
+            unknown = sorted(id_set - set(BY_ID.keys()))
+            self.assertEqual(unknown, [], f"Stale/unknown verb IDs in {name}: {unknown}")
+            wrong_b = [
+                (vid, BY_ID[vid]["binyan"])
+                for vid in sorted(id_set)
+                if BY_ID[vid]["binyan"] not in expected_binyans
+            ]
+            self.assertEqual(wrong_b, [], f"Wrong-binyan verb IDs in {name}: {wrong_b}")
+
     def test_all_verbs_conjugate_cleanly(self):
         self.assertEqual(len(ALL_VERBS), 1411)
         for verb in ALL_VERBS:

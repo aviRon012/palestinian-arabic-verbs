@@ -11,18 +11,32 @@ Verifies:
 import csv
 import json
 import re
+import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+import build_site  # noqa: E402
+
 SITE = REPO / "site"
-ENRICHED = json.loads((REPO / "data" / "enriched_verbs.json").read_text(encoding="utf-8"))
-BY_ID = {str(v["id"]): v for v in ENRICHED}
+ENRICHED_PATH = REPO / "data" / "enriched_verbs.json"
 
 HREF_RE = re.compile(r'(?:href|src)="([^"]+)"')
+ID_ATTR_RE = re.compile(r'\bid="([^"]+)"')
+H1_OPEN_RE = re.compile(r"<h1\b")
+BLANK_LINK_RE = re.compile(r'<a\b[^>]*\btarget="_blank"[^>]*>')
 
 
 class TestGeneratedSite(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not ENRICHED_PATH.exists():
+            raise AssertionError("data/enriched_verbs.json is missing — run 'python scripts/build_site.py' first")
+        cls.enriched = json.loads(ENRICHED_PATH.read_text(encoding="utf-8"))
+        cls.by_id = {str(v["id"]): v for v in cls.enriched}
+
     def test_site_structure_and_page_count(self):
         self.assertTrue((SITE / "index.html").exists())
         self.assertTrue((SITE / "404.html").exists())
@@ -36,7 +50,7 @@ class TestGeneratedSite(unittest.TestCase):
 
         html_files = list(SITE.rglob("*.html"))
         # 1 home + 1 about + 1 404 + 7 guides + 13 binyan (10 triliteral + 3 quad) + 1 verbs/index + 1411 verbs = 1435
-        self.assertEqual(len(html_files), 1 + 1 + 1 + 7 + 13 + 1 + len(ENRICHED))
+        self.assertEqual(len(html_files), 1 + 1 + 1 + 7 + 13 + 1 + len(self.enriched))
         self.assertTrue((SITE / "about.html").exists())
         about_txt = (SITE / "about.html").read_text(encoding="utf-8")
         for needle in (
@@ -47,7 +61,7 @@ class TestGeneratedSite(unittest.TestCase):
         ):
             self.assertIn(needle, about_txt)
         sm_txt = (SITE / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(sm_txt.count("<url>"), 1 + 1 + 7 + 13 + 1 + len(ENRICHED))
+        self.assertEqual(sm_txt.count("<url>"), 1 + 1 + 7 + 13 + 1 + len(self.enriched))
         self.assertTrue((SITE / "guides" / "07-modals-and-auxiliaries.html").exists())
         self.assertTrue((SITE / "binyan" / "q1.html").exists())
         self.assertTrue((SITE / "binyan" / "q2.html").exists())
@@ -59,7 +73,7 @@ class TestGeneratedSite(unittest.TestCase):
         self.assertTrue(raw.startswith("window.SEARCH_INDEX=") and raw.endswith(";"))
         items = json.loads(raw[len("window.SEARCH_INDEX="):-1])
         # 1 about + 7 guides + 13 binyan + 1411 verbs = 1432
-        self.assertEqual(len(items), 1 + 7 + 13 + len(ENRICHED))
+        self.assertEqual(len(items), 1 + 7 + 13 + len(self.enriched))
         for item in items:
             target = SITE / item["u"]
             self.assertTrue(target.exists(), f"Broken search index target: {item['u']}")
@@ -71,46 +85,71 @@ class TestGeneratedSite(unittest.TestCase):
         all_html = [p for p in existing if p.suffix == ".html"]
         he_ar_diac_re = re.compile(r"[\u0590-\u05FF][\u0591-\u05C7׳]*[\u064B-\u065F]")
         geresh_niqqud_re = re.compile(r"׳[\u0591-\u05C7]")
+        base_prefix = build_site.SITE_BASE_PATH
 
-        def check_page(page: Path):
+        def scan_page(page: Path):
             txt = page.read_text(encoding="utf-8")
-            bad = []
+            rel = str(page.relative_to(SITE))
+            issues = []
             m_bad = he_ar_diac_re.search(txt)
             if m_bad:
-                bad.append((str(page.relative_to(SITE)), f"Arabic diacritic on Hebrew: {m_bad.group(0)!r}"))
+                issues.append((rel, f"Arabic diacritic on Hebrew: {m_bad.group(0)!r}"))
             m_gn = geresh_niqqud_re.search(txt)
             if m_gn:
-                bad.append((str(page.relative_to(SITE)), f"Niqqud after geresh: {m_gn.group(0)!r}"))
-            for link in HREF_RE.findall(txt):
-                if link.startswith(("http://", "https://", "mailto:", "#")):
+                issues.append((rel, f"Niqqud after geresh: {m_gn.group(0)!r}"))
+            h1_count = len(H1_OPEN_RE.findall(txt))
+            if h1_count != 1:
+                issues.append((rel, f"Expected exactly 1 <h1>, found {h1_count}"))
+            ids = ID_ATTR_RE.findall(txt)
+            dup_ids = [k for k, cnt in Counter(ids).items() if cnt > 1]
+            if dup_ids:
+                issues.append((rel, f"Duplicate id attributes: {dup_ids}"))
+            for tag in BLANK_LINK_RE.findall(txt):
+                if "noopener" not in tag:
+                    issues.append((rel, f'target="_blank" link missing rel="noopener": {tag}'))
+            links = HREF_RE.findall(txt)
+            return page, rel, set(ids), links, issues
+
+        page_ids: dict[Path, set[str]] = {}
+        scanned = []
+        issues = []
+        with ThreadPoolExecutor(max_workers=16) as pool:
+            for page, rel, ids_set, links, page_issues in pool.map(scan_page, all_html):
+                page_ids[page] = ids_set
+                scanned.append((page, rel, links))
+                issues.extend(page_issues)
+
+        for page, rel, links in scanned:
+            for link in links:
+                if link.startswith(("http://", "https://", "mailto:")):
                     continue
-                clean = link.split("#", 1)[0].split("?", 1)[0]
+                path_part, _, frag = link.partition("#")
+                clean = path_part.split("?", 1)[0]
                 if not clean:
+                    if frag and frag not in page_ids[page]:
+                        issues.append((rel, f"Broken local anchor: {link}"))
                     continue
-                if clean.startswith("/palestinian-arabic-verbs/"):
-                    resolved = (SITE / clean[len("/palestinian-arabic-verbs/"):]).resolve()
+                if clean.startswith(base_prefix):
+                    resolved = (SITE / clean[len(base_prefix):]).resolve()
                 else:
                     resolved = (page.parent / clean).resolve()
                 if resolved not in existing:
-                    bad.append((str(page.relative_to(SITE)), link))
-            return bad
+                    issues.append((rel, f"Broken link: {link}"))
+                elif frag and resolved in page_ids and frag not in page_ids[resolved]:
+                    issues.append((rel, f"Broken anchor: {link}"))
 
-        broken = []
-        with ThreadPoolExecutor(max_workers=16) as pool:
-            for bad in pool.map(check_page, all_html):
-                broken.extend(bad)
-        self.assertEqual(broken, [], f"Broken internal links found: {broken[:10]}")
+        self.assertEqual(issues, [], f"Site HTML/link issues found: {issues[:10]}")
 
     def test_rich_verb_page_contents(self):
         # Verify clean past-present URL slugs with shadda doubling
-        self.assertEqual(BY_ID["3283"]["slug"], "shirib-bishrab")
-        self.assertEqual(BY_ID["1110"]["slug"], "katab-biktub")
-        self.assertEqual(BY_ID["7180"]["slug"], "dar-bidur")
-        self.assertEqual(BY_ID["440"]["slug"], "dar-bidir")
-        self.assertEqual(BY_ID["booklet-01"]["slug"], "hasab-bihsib")
+        self.assertEqual(self.by_id["3283"]["slug"], "shirib-bishrab")
+        self.assertEqual(self.by_id["1110"]["slug"], "katab-biktub")
+        self.assertEqual(self.by_id["7180"]["slug"], "dar-bidur")
+        self.assertEqual(self.by_id["440"]["slug"], "dar-bidir")
+        self.assertEqual(self.by_id["booklet-01"]["slug"], "hasab-bihsib")
 
         def read_verb(vid: str) -> str:
-            return (SITE / "verbs" / f"{BY_ID[vid]['slug']}.html").read_text(encoding="utf-8")
+            return (SITE / "verbs" / f"{self.by_id[vid]['slug']}.html").read_text(encoding="utf-8")
 
         # Verify شِرِب (3283) has 10-pronoun table (with accessible scopes), 4 imperative forms, 4 participle forms, verbal noun, structured senses
         p = read_verb("3283")
@@ -227,6 +266,44 @@ class TestGeneratedSite(unittest.TestCase):
                 self.assertEqual(jr["arabic"], cr["arabic"], f"Arabic mismatch in data/{stem}.csv id={jr['id']}")
                 self.assertEqual(jr["present"], cr["present"], f"Present mismatch in data/{stem}.csv id={jr['id']}")
                 self.assertEqual(jr["hebrew"], cr["hebrew"], f"Hebrew mismatch in data/{stem}.csv id={jr['id']}")
+
+    def test_roots_slugs_and_builder_helpers(self):
+        slug_re = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+        seen_slugs = set()
+        for v in self.enriched:
+            slug = v["slug"]
+            self.assertRegex(slug, slug_re, f"Invalid slug {slug!r} on {v['id']}")
+            self.assertNotIn(slug, seen_slugs, f"Duplicate slug {slug!r}")
+            seen_slugs.add(slug)
+            parts = v["root"].split(".")
+            expected_len = 4 if v["binyan"] in (11, 12, 14) else 3
+            self.assertEqual(len(parts), expected_len, f"Bad root {v['root']!r} for binyan {v['binyan']} id={v['id']}")
+            self.assertTrue(all(len(p) == 1 for p in parts), f"Malformed root radical in {v['root']!r} id={v['id']}")
+
+        # Verify Markdown inline renderer & JS JSON escaping
+        ext = build_site.render_inline_md("[GitHub](https://example.com)")
+        self.assertIn('target="_blank" rel="noopener noreferrer"', ext)
+        internal = build_site.render_inline_md("[מדריך](01-intro.html)")
+        self.assertNotIn('target="_blank"', internal)
+        self.assertIn('<span class="tr">שִׁרִבּ</span>', build_site.render_inline_md("`شِرِب`{{tr:שִׁרִבּ}}"))
+        escaped = build_site._js_json({"s": "</script>\u2028\u2029"})
+        self.assertNotIn("</script>", escaped)
+        self.assertNotIn("\u2028", escaped)
+        self.assertNotIn("\u2029", escaped)
+
+    def test_css_variables_and_themes_complete(self):
+        css = (REPO / "assets" / "style.css").read_text(encoding="utf-8")
+        root_block = re.search(r":root\s*\{([^}]+)\}", css).group(1)
+        root_vars = set(re.findall(r"--([a-z0-9-]+)\s*:", root_block))
+        used_vars = set(re.findall(r"var\(--([a-z0-9-]+)\)", css))
+        self.assertEqual(sorted(root_vars - used_vars), [], "Unused CSS custom properties in :root")
+        self.assertEqual(sorted(used_vars - root_vars), [], "Undefined CSS custom properties referenced")
+        color_vars = {v for v in root_vars if not v.startswith(("sidebar", "header", "ar-scale", "font-"))}
+        for theme in ("sepia", "nord", "hc-light", "hc-dark"):
+            m = re.search(rf':root\[data-theme="{theme}"\]\s*\{{([^}}]+)\}}', css)
+            self.assertIsNotNone(m, f"Missing theme block for {theme}")
+            tvars = set(re.findall(r"--([a-z0-9-]+)\s*:", m.group(1)))
+            self.assertEqual(sorted(color_vars - tvars), [], f"Theme {theme} missing color variables")
 
 
 if __name__ == "__main__":
