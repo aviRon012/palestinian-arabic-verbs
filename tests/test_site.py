@@ -304,6 +304,11 @@ class TestGeneratedSite(unittest.TestCase):
             self.assertIsNotNone(m, f"Missing theme block for {theme}")
             tvars = set(re.findall(r"--([a-z0-9-]+)\s*:", m.group(1)))
             self.assertEqual(sorted(color_vars - tvars), [], f"Theme {theme} missing color variables")
+        app_js = (REPO / "assets" / "app.js").read_text(encoding="utf-8")
+        build_py = (REPO / "scripts" / "build_site.py").read_text(encoding="utf-8")
+        css_classes = sorted(set(re.findall(r"\.([a-z][a-z0-9_-]*)", css)))
+        unused_classes = [c for c in css_classes if c not in (app_js + "\n" + build_py)]
+        self.assertEqual(unused_classes, [], f"Unused CSS classes in assets/style.css: {unused_classes}")
 
 
 if __name__ == "__main__":

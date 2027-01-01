@@ -286,14 +286,16 @@ body.hide-tr .tr { display: none !important; }
   color: var(--fg);
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 7px 12px 7px 34px;
+  padding-block: 7px;
+  padding-inline: 12px 34px;
   font: inherit;
   font-size: 14.5px;
 }
-.search-wrap input:focus { border-color: var(--accent); outline: none; }
+.search-wrap input:focus { border-color: var(--accent); }
+.search-wrap input:focus:not(:focus-visible) { outline: none; }
 .search-kbd {
   position: absolute;
-  left: 9px;
+  inset-inline-end: 9px;
   top: 50%;
   transform: translateY(-50%);
   font-size: 11px;
@@ -853,7 +855,9 @@ tbody tr:hover { background: var(--bg-hover); }
   font-size: 14px;
 }
 .filter-bar input:focus,
-.filter-select:focus { outline: none; border-color: var(--accent); }
+.filter-select:focus { border-color: var(--accent); }
+.filter-bar input:focus:not(:focus-visible),
+.filter-select:focus:not(:focus-visible) { outline: none; }
 .filter-bar button {
   background: var(--bg);
   color: var(--muted);
@@ -975,7 +979,7 @@ tbody tr:hover { background: var(--bg-hover); }
   .sidebar {
     position: fixed;
     top: var(--header-h);
-    right: 0;
+    inset-inline-start: 0;
     width: min(82vw, 300px);
     z-index: 60;
     transform: translateX(100%);
@@ -993,7 +997,6 @@ tbody tr:hover { background: var(--bg-hover); }
   .top-actions { gap: 4px; }
   .top-actions .btn-tool { padding: 5px 7px; font-size: 12.5px; }
   .theme-select { max-width: 112px; }
-  .top-actions .btn-tool span { display: none; }
   .verb-table { font-size: 13.5px; }
   .verb-table th,
   .verb-table td { padding: 8px 5px; }
@@ -1005,7 +1008,7 @@ tbody tr:hover { background: var(--bg-hover); }
   .verb-table td:nth-child(3) { width: 33%; }
   .verb-table th:nth-child(4),
   .verb-table td:nth-child(4) { width: auto; }
-  .verb-table td.v-ar .ar-main { font-size: 19px; white-space: normal; }
+  .verb-table td.v-ar .ar-main { font-size: calc(19px * var(--ar-scale)); white-space: normal; }
   .verb-table td.v-ar .tr { font-size: 12px; }
   .verb-table td.v-he { overflow-wrap: break-word; }
   .verb-table .badges { gap: 4px; }
