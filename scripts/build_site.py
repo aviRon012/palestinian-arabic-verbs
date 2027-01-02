@@ -566,10 +566,12 @@ try {{
   <div class="search-wrap">
     <input id="global-search" type="search" dir="rtl" autocomplete="off"
            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-haspopup="listbox"
-           aria-label="חיפוש מהיר" placeholder="חיפוש פועל (עברית / ערבית / שורש) או מדריך...">
+           aria-label="חיפוש מהיר" placeholder="חיפוש פועל (עברית / ערבית / שורש / תעתיק) או מדריך...">
+    <button id="search-clear" class="search-clear-btn" type="button" aria-label="נקה חיפוש" hidden>✕</button>
     <span class="search-kbd" aria-hidden="true">/</span>
     <button id="search-close" class="btn-tool search-close-btn" type="button" aria-label="סגור חיפוש">✕</button>
     <div id="search-results" class="search-results" role="listbox" aria-label="תוצאות חיפוש" hidden></div>
+    <div id="search-status" class="sr-only" role="status" aria-live="polite"></div>
   </div>
   <div class="top-actions">
     <button id="tr-toggle" class="btn-tool on" type="button" aria-pressed="true" title="הצג או הסתר תעתיק עברי בטבלאות">תעתיק: מוצג</button>
@@ -1007,45 +1009,102 @@ def build_site() -> None:
     # -----------------------------------------------------------------------
     # 1. Build Global Search Index (site/assets/search-data.js)
     # -----------------------------------------------------------------------
+    ar_char_re = re.compile(r"[\u0600-\u06FF]")
+    meta_he_prefixes = ("פועל ", "משמש ", "מילת ", "ביטוי ", "במשפט ", "עבר קדום", "ובמשפט")
+
+    def _extract_secondary_senses(v: dict[str, Any]) -> list[str]:
+        headline_parts = {
+            p.strip().rstrip("־")
+            for p in re.split(r"[,;/]", v["hebrew"])
+            if p.strip()
+        }
+        extras: list[str] = []
+        seen = set(headline_parts)
+        for sense in (v.get("senses_data") or {}).get("senses", []):
+            he_txt = sense.get("he", "")
+            clean = re.sub(r"\([^)]*\)", "", he_txt)
+            clean = re.sub(r"\[[^\]]*\]", "", clean)
+            for part in re.split(r"[,;/]", clean):
+                part = re.sub(r"\s+", " ", part).strip(" .-–—'\"")
+                if not part or len(part) < 2 or len(part) > 26:
+                    continue
+                if "+" in part or "'" in part or ar_char_re.search(part):
+                    continue
+                if any(part.startswith(pfx) for pfx in meta_he_prefixes):
+                    continue
+                # Preserve proper Hebrew trailing maqaf on dangling prepositions (ל־ / ב־ / ש־ / כ־ / מ־)
+                if re.search(r" [לבשכמ]$", part):
+                    part = part + "־"
+                key = part.rstrip("־")
+                if not key or key in seen:
+                    continue
+                seen.add(key)
+                extras.append(part)
+                if len(extras) >= 8:
+                    return extras
+        return extras
+
     about_meta, about_html, about_toc = parse_markdown_file(CONTENT_DIR / "about.md")
     search_items: list[dict[str, Any]] = [
         {
-            "k": "g", "u": "about.html",
+            "k": "g", "cat": "מידע", "u": "about.html",
             "t": about_meta.get("title", "אודות האתר"),
-            "s": f"מידע · {about_meta.get('subtitle', '')}",
-            "a": "", "p": "", "tr": "", "r": "",
+            "s": about_meta.get("subtitle", ""),
+            "kw": "",
         }
     ]
     for g in guides_raw:
         toc_text = " ".join(re.sub(r"`+", "", ht) for _, ht in g["toc"])
         kw_blob = " ".join(part for part in (toc_text, g["keywords"]) if part).strip()
         search_items.append({
-            "k": "g", "u": f"guides/{g['slug']}.html",
-            "t": g["title"], "s": f"מדריך · {g['subtitle']}",
-            "a": "", "p": "", "tr": kw_blob, "r": "",
+            "k": "g", "cat": "מדריך", "u": f"guides/{g['slug']}.html",
+            "t": g["title"], "s": g["subtitle"],
+            "kw": kw_blob,
         })
     for b in BINYAN_ORDER:
         bm = BINYAN_META[b]
         search_items.append({
-            "k": "g", "u": f"binyan/{bm['file']}.html",
+            "k": "b", "cat": "בניין", "u": f"binyan/{bm['file']}.html",
             "t": f"{bm['name']} — {bm['he_par']}",
             "s": f"{binyan_counts[b]} פעלים · {bm['pattern']}",
             "a": bm["pattern"].split("/")[0].strip(),
-            "p": "", "tr": "", "r": "",
+            "kw": bm["pattern"],
         })
     for v in verbs:
         b_name = BINYAN_META[v["binyan"]]["name"]
         vp, vpr = verb_past_ar(v), verb_pres_ar(v)
-        search_items.append({
+        conj = v.get("conjugation") or {}
+        pres_tr = (conj.get("present") or {}).get("3ms", {}).get("tr", "")
+        part_ms = (conj.get("participle") or {}).get("ms") or {}
+        ap_ar, ap_tr = part_ms.get("ar", ""), part_ms.get("tr", "")
+
+        entry: dict[str, Any] = {
             "k": "v",
             "u": f"verbs/{v['slug']}.html",
             "t": v["hebrew"],
-            "s": f"{b_name} · {v['transliteration']} · ش: {v['root']}",
+            "b": b_name,
             "a": f"{vp} / {vpr}",
-            "p": vpr,
             "tr": v["transliteration"],
             "r": v["root"],
-        })
+        }
+        if pres_tr:
+            entry["pt"] = pres_tr
+        if ap_ar:
+            entry["ap"] = [ap_ar, ap_tr] if ap_tr else [ap_ar]
+        vl = v.get("variants_list") or []
+        if vl:
+            v_pairs: list[list[str]] = []
+            for vr in vl:
+                va = (vr.get("ar") or "").strip()
+                vt = (vr.get("tr") or "").strip()
+                if va:
+                    v_pairs.append([va, vt] if vt else [va])
+            if v_pairs:
+                entry["v"] = v_pairs
+        sec_meanings = _extract_secondary_senses(v)
+        if sec_meanings:
+            entry["m"] = sec_meanings
+        search_items.append(entry)
 
     search_js_path = SITE_DIR / "assets" / "search-data.js"
     search_js_path.write_text(

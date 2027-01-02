@@ -75,16 +75,47 @@ class TestGeneratedSite(unittest.TestCase):
     def test_search_index_valid_and_all_targets_exist(self):
         raw = (SITE / "assets" / "search-data.js").read_text(encoding="utf-8")
         self.assertTrue(raw.startswith("window.SEARCH_INDEX=") and raw.endswith(";"))
+        self.assertNotIn("ش:", raw, "Confusing Arabic shin root prefix must not appear in search-data.js")
         items = json.loads(raw[len("window.SEARCH_INDEX="):-1])
         # 1 about + 8 guides + 13 binyan + 1411 verbs = 1433
         self.assertEqual(len(items), 1 + 8 + 13 + len(self.enriched))
         guide_items = [it for it in items if it["u"].startswith("guides/")]
         self.assertEqual(len(guide_items), 8)
         for it in guide_items:
-            self.assertTrue(it["tr"].strip(), f"Guide search entry missing indexed keywords/TOC: {it['u']}")
+            self.assertEqual(it.get("cat"), "מדריך")
+            self.assertTrue(it.get("kw", "").strip(), f"Guide search entry missing indexed keywords/TOC: {it['u']}")
+        binyan_items = [it for it in items if it["u"].startswith("binyan/")]
+        self.assertEqual(len(binyan_items), 13)
+        for it in binyan_items:
+            self.assertEqual(it.get("k"), "b")
+            self.assertEqual(it.get("cat"), "בניין")
+        verb_items = [it for it in items if it["k"] == "v"]
+        self.assertEqual(len(verb_items), len(self.enriched))
+        has_pt = has_ap = has_v = has_m = 0
         for item in items:
             target = SITE / item["u"]
             self.assertTrue(target.exists(), f"Broken search index target: {item['u']}")
+            if item["k"] == "v":
+                self.assertNotIn("p", item, "Redundant 'p' field should not be duplicated in search-data.js")
+                self.assertTrue(item.get("b"), f"Missing binyan label: {item['u']}")
+                self.assertTrue(item.get("r"), f"Missing root: {item['u']}")
+                if item.get("pt"):
+                    has_pt += 1
+                if item.get("ap"):
+                    has_ap += 1
+                if item.get("v"):
+                    has_v += 1
+                if item.get("m"):
+                    has_m += 1
+        self.assertEqual(has_pt, len(self.enriched), "Every verb should index 3ms present transliteration")
+        self.assertGreater(has_ap, 1300, "Most verbs should index active participle")
+        self.assertGreater(has_v, 300, "Curated spoken variants should be indexed")
+        self.assertGreater(has_m, 1000, "Secondary sense meanings should be indexed")
+        # Verify updated search controls and live region exist in generated HTML
+        home_html = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="search-clear"', home_html)
+        self.assertIn('id="search-status"', home_html)
+        self.assertIn('aria-live="polite"', home_html)
 
     def test_zero_broken_internal_links_across_all_pages(self):
         from concurrent.futures import ThreadPoolExecutor
