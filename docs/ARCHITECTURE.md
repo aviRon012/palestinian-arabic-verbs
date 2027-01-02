@@ -44,12 +44,13 @@ flowchart TD
 - Generates **1,436 HTML pages** into `site/`:
   - `site/index.html` — Home page with grammar guide cards and triliteral + quadriliteral Binyan grids.
   - `site/about.html` — About page explaining the site's purpose, usage guide, AI disclaimer, and credits.
-  - `site/404.html` — Custom Hebrew 404 page with root-relative asset paths.
+  - `site/404.html` — Custom Hebrew 404 page with root-relative asset paths and `<meta name="robots" content="noindex, follow">`.
   - `site/guides/*.html` (8 pages) — Structured Hebrew grammar guides with automatic table of contents, Hebrew-learner shortcuts/warnings, per-question collapsible self-checks, and symmetric sidebar-order prev/next navigation (shared across `index`, guides, Binyan hubs, `verbs/index`, and `about`).
-  - `site/binyan/*.html` (13 pages: `1.html`–`10.html`, `q1.html`, `q2.html`, `q4.html`) — Binyan overview, 10-pronoun model paradigm, and interactive filterable verb list.
-  - `site/verbs/index.html` (1 page) — Full frequency-ranked master dictionary of all 1,411 verbs.
+  - `site/binyan/*.html` (13 pages: `1.html`–`10.html`, `q1.html`, `q2.html`, `q4.html`) — Binyan overview, 10-pronoun model paradigm, and pre-rendered + interactive filterable verb list.
+  - `site/verbs/index.html` (1 page) — Full frequency-ranked master dictionary of all 1,411 verbs (pre-rendered static HTML rows hydrated by JS for filtering).
   - `site/verbs/<slug>.html` (1,411 pages) — Dedicated page for every verb with collapsible persisted sections: structured senses & examples, combined 10-pronoun conjugations + imperative & participles, verbal noun & derived words, same-root sibling verbs, and symmetric synonyms/antonyms (plus structured pronunciation/conjugation variants under the hero when applicable).
-- Writes `site/assets/search-data.js`, `site/sitemap.xml`, `site/robots.txt`, and `site/.nojekyll`.
+- Embeds JSON-LD structured data (`WebSite` + `SearchAction`, `Article`/`AboutPage`, `CollectionPage`, `DefinedTermSet`/`DefinedTerm`, and `BreadcrumbList`), Hebrew transliteration in verb `<title>`/`<meta name="description">`, and optional `GOOGLE_SITE_VERIFICATION` meta tag support.
+- Writes `site/assets/search-data.js`, `site/sitemap.xml` (with per-section git-derived ISO `<lastmod>` dates), `site/robots.txt`, and `site/.nojekyll`.
 
 ## Key Data Schemas
 
@@ -102,7 +103,7 @@ Keyed by string verb ID:
 ## Frontend Design (`assets/app.js` & `assets/style.css`)
 
 - **Diacritic-insensitive search:** Normalizes Hebrew niqqud (`U+0591–U+05C7`), Arabic harakat (`U+064B–U+065F`), alif variants (`أ إ آ ٱ → ا`), and alif maqsura (`ى → ي`) on both query and index. Pressing `/` focuses global search from anywhere.
-- **Interactive verb tables:** Rendered client-side from compact `window.PAGE_VERBS` JSON embedded in `verbs/index.html` and `binyan/*.html`. Dropdown filters compute live cross-filtered counts; selecting any non-Form-1 Binyan automatically clears and hides the Form 1 pattern dropdown.
+- **Interactive verb tables:** Pre-rendered directly into `<tbody id="vt-rows">` as static HTML on `verbs/index.html` and `binyan/*.html` (ensuring instant zero-JS crawlability and zero layout shift), then hydrated in place by `app.js` using compact `window.PAGE_VERBS` JSON for instant search and dropdown filtering. Dropdown filters compute live cross-filtered counts; selecting any non-Form-1 Binyan automatically clears and hides the Form 1 pattern dropdown.
 - **Unified transliteration toggle:** Toggling `תעתיק: מוצג / מוסתר` sets `body.hide-tr` (persisted in `localStorage`) and controls every `.tr` element across verb lists, conjugation cells, derived cards, example sentences, and grammar guides.
 - **Cache busting:** Every asset link includes `?v=<sha256[:8]>` so mobile and desktop browsers pick up CSS/JS/data updates immediately after deployment.
 
@@ -111,5 +112,5 @@ Keyed by string verb ID:
 On every pull request and push to `main`, `.github/workflows/pages.yml` runs:
 1. `python scripts/enrich_verbs.py` — generates a fresh `data/enriched_verbs.json` directly from canonical sources (`data/all_verbs.json`, `data/source/*.json`, `scripts/conjugate.py`, and `scripts/derivations.py`).
 2. `python scripts/build_site.py` — generates all 1,436 HTML pages, `sitemap.xml`, `robots.txt`, and `assets/search-data.js` into `site/`.
-3. `python -m unittest discover -s tests -v` — runs all 43 tests across `test_conjugate.py`, `test_senses.py`, and `test_site.py` (paradigms, edge cases, passive eligibility, senses/slots, glosses, derivations, frequencies, variants, symmetric relations, exact page count `1,436`, zero broken internal links/anchors, heading & duplicate-ID a11y checks, CSS variable/theme completeness, canonical JSON/CSV sync, and mobile Hebrew font safety).
+3. `python -m unittest discover -s tests -v` — runs all 44 tests across `test_conjugate.py`, `test_senses.py`, and `test_site.py` (paradigms, edge cases, passive eligibility, senses/slots, glosses, derivations, frequencies, variants, symmetric relations, exact page count `1,436`, zero broken internal links/anchors, SEO pre-rendering/JSON-LD/sitemap checks, heading & duplicate-ID a11y checks, CSS variable/theme completeness, canonical JSON/CSV sync, and mobile Hebrew font safety).
 4. Deploys `site/` to GitHub Pages (on `main` pushes and manual dispatches).

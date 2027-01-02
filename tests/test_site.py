@@ -397,6 +397,69 @@ class TestGeneratedSite(unittest.TestCase):
         unused_classes = [c for c in css_classes if c not in (app_js + "\n" + build_py)]
         self.assertEqual(unused_classes, [], f"Unused CSS classes in assets/style.css: {unused_classes}")
 
+    def test_seo_crawlability_structured_data_and_sitemap(self):
+        ld_re = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+
+        def parse_ld(rel_path: str) -> dict:
+            txt = (SITE / rel_path).read_text(encoding="utf-8")
+            m = ld_re.search(txt)
+            self.assertIsNotNone(m, f"Missing JSON-LD on {rel_path}")
+            return json.loads(m.group(1))
+
+        # 1. Homepage: WebSite + SearchAction JSON-LD and descriptive title (not generic "דף הבית")
+        home_txt = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>מערכת הפועל בערבית פלסטינית מדוברת", home_txt)
+        home_ld = parse_ld("index.html")
+        self.assertEqual(home_ld.get("@type"), "WebSite")
+        self.assertEqual(home_ld.get("potentialAction", {}).get("@type"), "SearchAction")
+        self.assertIn("/verbs/index.html?q={search_term_string}", home_ld["potentialAction"]["target"])
+
+        # 2. 404 page: noindex, follow and no canonical
+        nf_txt = (SITE / "404.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex, follow">', nf_txt)
+        self.assertNotIn('rel="canonical"', nf_txt)
+
+        # 3. Pre-rendered static HTML verb links inside <tbody id="vt-rows"> on listing pages
+        idx_txt = (SITE / "verbs" / "index.html").read_text(encoding="utf-8")
+        m_tbody = re.search(r'<tbody id="vt-rows">(.*?)</tbody>', idx_txt, re.S)
+        self.assertIsNotNone(m_tbody)
+        idx_links = re.findall(r'<a class="ar-main"[^>]*href="([^"]+)"', m_tbody.group(1))
+        self.assertEqual(len(idx_links), len(self.enriched), "verbs/index.html should pre-render all verb links")
+        self.assertEqual(idx_links[0], f"{self.enriched[0]['slug']}.html")
+
+        b1_txt = (SITE / "binyan" / "1.html").read_text(encoding="utf-8")
+        m_b1 = re.search(r'<tbody id="vt-rows">(.*?)</tbody>', b1_txt, re.S)
+        self.assertIsNotNone(m_b1)
+        b1_links = re.findall(r'<a class="ar-main"[^>]*href="([^"]+)"', m_b1.group(1))
+        expected_b1 = sum(1 for v in self.enriched if v["binyan"] == 1)
+        self.assertEqual(len(b1_links), expected_b1, "binyan/1.html should pre-render all Form 1 verb links")
+        self.assertTrue(all(h.startswith("../verbs/") and h.endswith(".html") for h in b1_links))
+
+        # 4. Structured data on guides, binyanim, master index, and verb pages
+        guide_ld = parse_ld("guides/01-intro.html")
+        self.assertEqual({n["@type"] for n in guide_ld["@graph"]}, {"Article", "BreadcrumbList"})
+        binyan_ld = parse_ld("binyan/1.html")
+        self.assertEqual({n["@type"] for n in binyan_ld["@graph"]}, {"CollectionPage", "BreadcrumbList"})
+        idx_ld = parse_ld("verbs/index.html")
+        self.assertEqual({n["@type"] for n in idx_ld["@graph"]}, {"DefinedTermSet", "BreadcrumbList"})
+
+        # 5. Verb page title/description include transliteration + present tense + DefinedTerm JSON-LD
+        shirib_rel = f"verbs/{self.by_id['3283']['slug']}.html"
+        shirib_txt = (SITE / shirib_rel).read_text(encoding="utf-8")
+        self.assertIn("<title>شِرِب (שִרִבּ) — שתה · מערכת הפועל בערבית מדוברת</title>", shirib_txt)
+        self.assertIn("שִרִבּ / בִּשְרַבּ", shirib_txt)
+        verb_ld = parse_ld(shirib_rel)
+        self.assertEqual({n["@type"] for n in verb_ld["@graph"]}, {"DefinedTerm", "BreadcrumbList"})
+        term = next(n for n in verb_ld["@graph"] if n["@type"] == "DefinedTerm")
+        self.assertIn("شِرِب", term["name"])
+        self.assertIn("שִרִבּ", term["alternateName"])
+
+        # 6. sitemap.xml has valid ISO <lastmod> dates on every URL entry
+        sm_txt = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+        url_count = sm_txt.count("<url>")
+        lastmods = re.findall(r"<lastmod>(\d{4}-\d{2}-\d{2})</lastmod>", sm_txt)
+        self.assertEqual(len(lastmods), url_count, "Every sitemap <url> must include an ISO YYYY-MM-DD <lastmod>")
+
 
 if __name__ == "__main__":
     unittest.main()

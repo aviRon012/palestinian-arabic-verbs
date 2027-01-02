@@ -378,6 +378,25 @@
       groupsEl.append(controls);
     }
 
+    const bindRowClick = (tr, href) => {
+      tr.onclick = (e) => {
+        if (e.target.closest("a, button")) return;
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        if (window.getSelection?.().toString().trim()) return;
+        location.href = href;
+      };
+    };
+
+    // Hydrate pre-rendered static HTML rows when present (avoids re-parsing DOM on load)
+    const hydrated = rowsEl.children.length === WORDS.length;
+    if (hydrated) {
+      const existingRows = [...rowsEl.children];
+      WORDS.forEach((w, idx) => {
+        w._tr = existingRows[idx];
+        bindRowClick(w._tr, `${VERB_PREFIX}${w.sl}.html`);
+      });
+    }
+
     const makeRow = (w) => {
       if (w._tr) return w._tr;
       const tr = w._tr = document.createElement("tr");
@@ -388,14 +407,11 @@
         <td class="v-he">${esc(w.he)}</td>
         <td><div class="badges">${w.vis.map(([cls, txt]) => `<span class="badge ${cls}"${TIPS[txt] ? ` title="${esc(TIPS[txt])}"` : ""}>${esc(txt)}</span>`).join("")}</div></td>
       `;
-      tr.onclick = (e) => {
-        if (e.target.closest("a, button")) return;
-        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-        if (window.getSelection?.().toString().trim()) return;
-        location.href = href;
-      };
+      bindRowClick(tr, href);
       return tr;
     };
+
+    let skipInitialRowsSwap = hydrated && !(qEl?.value || "").trim() && selected.every(v => !v);
 
     const update = () => {
       const q = norm(qEl?.value || "");
@@ -439,11 +455,15 @@
       countEl.textContent = shown.length === 0
         ? "לא נמצאו פעלים תואמים. נסו לנקות את הסינון."
         : `${shown.length.toLocaleString("en")} פעלים (לחצו על כל פועל לדף ההטיה המלא)`;
-      rowsEl.replaceChildren(...shown.map((w, i) => {
-        const tr = makeRow(w);
-        tr.firstElementChild.textContent = i + 1;
-        return tr;
-      }));
+      if (skipInitialRowsSwap) {
+        skipInitialRowsSwap = false;
+      } else {
+        rowsEl.replaceChildren(...shown.map((w, i) => {
+          const tr = makeRow(w);
+          tr.firstElementChild.textContent = i + 1;
+          return tr;
+        }));
+      }
       syncUrl();
     };
 

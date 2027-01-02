@@ -95,7 +95,7 @@ python -m unittest discover -s tests -v
 ├── tests/
 │   ├── test_conjugate.py                # 25 unit tests: paradigm models, edge cases, eligibility & all-1,411 checks
 │   ├── test_senses.py                   # 10 tests: senses, glosses, derivations, frequencies, variants & relations
-│   └── test_site.py                     # 8 integration tests: page count, links/anchors, a11y, CSS, sync & leaks
+│   └── test_site.py                     # 9 integration tests: page count, links/anchors, SEO/JSON-LD, a11y, CSS, sync & leaks
 └── site/                                # Generated static site (gitignored; built in CI for GitHub Pages)
 ```
 

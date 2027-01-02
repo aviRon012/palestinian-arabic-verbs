@@ -21,12 +21,15 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urlparse
@@ -36,6 +39,8 @@ SITE_BASE_PATH = urlparse(SITE_URL).path.rstrip("/") + "/"
 REPO_URL = "https://github.com/aviRon012/palestinian-arabic-verbs"
 SITE_NAME = "מערכת הפועל בערבית פלסטינית מדוברת"
 DEFAULT_DESC = "מדריך דקדוקי מסודר ומילון פעלים אינטראקטיבי לערבית פלסטינית מדוברת — 1,411 פעלים ייחודיים בבניינים 1–10 ומרובעים, עם טבלאות נטייה ל-10 גופים, משמעויות, דוגמאות ומילים גזורות."
+# Optional Google Search Console verification token (or set GOOGLE_SITE_VERIFICATION env var)
+GOOGLE_SITE_VERIFICATION = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -404,6 +409,47 @@ def _file_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
 
 
+def _git_lastmod(paths: list[Path]) -> str:
+    """Return latest YYYY-MM-DD git commit date for given paths, falling back to mtime."""
+    rel_paths = []
+    for p in paths:
+        if p.exists():
+            try:
+                rel_paths.append(str(p.relative_to(REPO)).replace("\\", "/"))
+            except ValueError:
+                pass
+    if rel_paths:
+        try:
+            out = subprocess.check_output(
+                ["git", "-C", str(REPO), "log", "-1", "--format=%cs", "--", *rel_paths],
+                stderr=subprocess.DEVNULL,
+                text=True,
+                timeout=5,
+            ).strip()
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", out):
+                return out
+        except Exception:
+            pass
+    mtimes = [p.stat().st_mtime for p in paths if p.exists()]
+    ts = max(mtimes) if mtimes else time.time()
+    return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
+
+
+def _breadcrumb_ld(items: list[tuple[str, str]]) -> dict[str, Any]:
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": idx,
+                "name": name,
+                "item": url,
+            }
+            for idx, (name, url) in enumerate(items, 1)
+        ],
+    }
+
+
 def render_shell(
     *,
     title: str,
@@ -417,6 +463,10 @@ def render_shell(
     canonical_path: str | None = "",
     report_title: str = "",
     extra_scripts: str = "",
+    full_title_override: str = "",
+    og_type: str = "website",
+    robots: str = "",
+    json_ld: dict[str, Any] | None = None,
 ) -> str:
     def nav_item(key: str, href: str, label: str, count: int | None = None) -> str:
         is_active = key == active_key
@@ -439,7 +489,7 @@ def render_shell(
     )
 
     meta_desc = description.strip() or DEFAULT_DESC
-    full_title = f"{title} · מערכת הפועל בערבית מדוברת"
+    full_title = full_title_override.strip() or f"{title} · מערכת הפועל בערבית מדוברת"
     og_image = f"{SITE_URL}/assets/og-card.png"
     canonical_block = ""
     og_url_block = ""
@@ -449,6 +499,16 @@ def render_shell(
         report_page_url = page_url
         canonical_block = f'\n<link rel="canonical" href="{e(page_url)}">'
         og_url_block = f'\n<meta property="og:url" content="{e(page_url)}">'
+
+    robots_block = f'\n<meta name="robots" content="{e(robots)}">' if robots else ""
+    gsc_block = (
+        f'\n<meta name="google-site-verification" content="{e(GOOGLE_SITE_VERIFICATION)}">'
+        if GOOGLE_SITE_VERIFICATION else ""
+    )
+    ld_block = (
+        f'\n<script type="application/ld+json">{_js_json(json_ld)}</script>'
+        if json_ld else ""
+    )
 
     issue_title = quote(report_title or f"תיקון בעמוד: {title}")
     issue_body = quote(f"עמוד: {report_page_url}\n\nתיאור הטעות / ההצעה:\n")
@@ -460,8 +520,8 @@ def render_shell(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
-<meta name="description" content="{e(meta_desc)}">{canonical_block}
-<meta property="og:type" content="website">
+<meta name="description" content="{e(meta_desc)}">{robots_block}{gsc_block}{canonical_block}
+<meta property="og:type" content="{e(og_type)}">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="{e(SITE_NAME)}">
 <meta property="og:title" content="{e(full_title)}">
@@ -472,7 +532,7 @@ def render_shell(
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(full_title)}">
 <meta name="twitter:description" content="{e(meta_desc)}">
-<meta name="twitter:image" content="{e(og_image)}">
+<meta name="twitter:image" content="{e(og_image)}">{ld_block}
 <link rel="icon" type="image/svg+xml" href="{base}assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -805,6 +865,26 @@ def compact_verb_row_data(v: dict[str, Any], include_binyan: bool = True) -> dic
     }
 
 
+def _render_static_verb_row(idx: int, item: dict[str, Any], verb_prefix: str) -> str:
+    """Pre-render a verb table row in static HTML for crawlability & zero-JS / zero-CLS load."""
+    href = f"{verb_prefix}{item['sl']}.html"
+    tr_html = f'<span class="tr">{e(item["tr"])}</span>' if item["tr"] else ""
+    badges_html = "".join(
+        f'<span class="badge {cls}"'
+        + (f' title="{e(GZARA_TIPS[txt])}"' if txt in GZARA_TIPS else "")
+        + f'>{e(txt)}</span>'
+        for cls, txt in item["vis"]
+    )
+    return (
+        f'<tr>'
+        f'<td class="v-num">{idx}</td>'
+        f'<td class="v-ar"><a class="ar-main" dir="rtl" lang="ar" href="{e(href)}">{e(item["ar"])}</a>{tr_html}</td>'
+        f'<td class="v-he">{e(item["he"])}</td>'
+        f'<td><div class="badges">{badges_html}</div></td>'
+        f'</tr>'
+    )
+
+
 def render_interactive_table_widget(
     verbs_subset: list[dict[str, Any]],
     groups: list[tuple[str, list[str]]],
@@ -812,6 +892,10 @@ def render_interactive_table_widget(
     include_binyan_col: bool = True,
 ) -> tuple[str, str]:
     payload = [compact_verb_row_data(v, include_binyan=include_binyan_col) for v in verbs_subset]
+    static_rows = "\n".join(
+        _render_static_verb_row(i, item, verb_prefix) for i, item in enumerate(payload, 1)
+    )
+    initial_count = f"{len(payload):,} פעלים (לחצו על כל פועל לדף ההטיה המלא)"
     html_block = f"""<div id="verb-table-app" data-verb-prefix="{verb_prefix}">
   <div class="filter-panel">
     <div class="filter-bar">
@@ -820,8 +904,8 @@ def render_interactive_table_widget(
     </div>
     <div id="vt-groups"></div>
   </div>
-  <div id="vt-count" class="filter-count" role="status"></div>
-  <noscript><p class="noscript-note">להצגת טבלת הפעלים האינטראקטיבית והסינון יש להפעיל JavaScript בדפדפן.</p></noscript>
+  <div id="vt-count" class="filter-count" role="status">{initial_count}</div>
+  <noscript><p class="noscript-note">להפעלת הסינון האינטראקטיבי יש להפעיל JavaScript בדפדפן. כל הפעלים מוצגים בטבלה למטה.</p></noscript>
   <div class="table-scroll verb-table-wrap">
     <table class="verb-table">
       <thead>
@@ -832,7 +916,9 @@ def render_interactive_table_widget(
           <th scope="col">תגיות</th>
         </tr>
       </thead>
-      <tbody id="vt-rows"></tbody>
+      <tbody id="vt-rows">
+{static_rows}
+      </tbody>
     </table>
   </div>
 </div>"""
@@ -1047,6 +1133,22 @@ def build_site() -> None:
 </div>
 {render_spine_pager("index.html", "./")}"""
 
+    home_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": f"{SITE_URL}/#website",
+        "name": SITE_NAME,
+        "alternateName": "Spoken Palestinian Arabic Verbs",
+        "url": f"{SITE_URL}/",
+        "inLanguage": "he",
+        "description": DEFAULT_DESC,
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": f"{SITE_URL}/verbs/index.html?q={{search_term_string}}",
+            "query-input": "required name=search_term_string",
+        },
+    }
+
     (SITE_DIR / "index.html").write_text(
         render_shell(
             title="דף הבית",
@@ -1058,6 +1160,8 @@ def build_site() -> None:
             total_verbs=total_verbs,
             description=DEFAULT_DESC,
             canonical_path="",
+            full_title_override=f"{SITE_NAME} — מדריך דקדוקי ומילון {total_verbs:,} פעלים",
+            json_ld=home_ld,
         ),
         encoding="utf-8",
     )
@@ -1070,8 +1174,10 @@ def build_site() -> None:
         about_toc_items = "".join(f'<li><a href="#{hid}">{render_toc_label(htitle)}</a></li>' for hid, htitle in about_toc)
         about_toc_html = f'<nav class="toc-box" aria-label="תוכן העמוד"><strong>בעמוד זה</strong><ul>{about_toc_items}</ul></nav>'
 
-    about_body = f"""<nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">דף הבית</a> <span aria-hidden="true">›</span> <span>{e(about_meta.get('title', 'אודות האתר'))}</span></nav>
-<h1>{e(about_meta.get('title', 'אודות האתר'))}</h1>
+    about_title = about_meta.get("title", "אודות האתר")
+    about_desc = about_meta.get("subtitle", DEFAULT_DESC)
+    about_body = f"""<nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">דף הבית</a> <span aria-hidden="true">›</span> <span>{e(about_title)}</span></nav>
+<h1>{e(about_title)}</h1>
 <p class="subtitle">{e(about_meta.get('subtitle', ''))}</p>
 {about_toc_html}
 <article class="prose">
@@ -1079,17 +1185,37 @@ def build_site() -> None:
 </article>
 {render_spine_pager("about.html", "./")}"""
 
+    about_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "AboutPage",
+                "name": about_title,
+                "description": about_desc,
+                "url": f"{SITE_URL}/about.html",
+                "inLanguage": "he",
+                "isPartOf": {"@id": f"{SITE_URL}/#website"},
+            },
+            _breadcrumb_ld([
+                ("דף הבית", f"{SITE_URL}/"),
+                (about_title, f"{SITE_URL}/about.html"),
+            ]),
+        ],
+    }
+
     (SITE_DIR / "about.html").write_text(
         render_shell(
-            title=about_meta.get("title", "אודות האתר"),
+            title=about_title,
             base="./",
             active_key="about",
             body_html=about_body,
             guides_nav=guides_raw,
             binyan_counts=binyan_counts,
             total_verbs=total_verbs,
-            description=about_meta.get("subtitle", DEFAULT_DESC),
+            description=about_desc,
             canonical_path="about.html",
+            og_type="article",
+            json_ld=about_ld,
         ),
         encoding="utf-8",
     )
@@ -1115,6 +1241,7 @@ def build_site() -> None:
             total_verbs=total_verbs,
             description="העמוד המבוקש לא נמצא במילון הפעלים בערבית פלסטינית מדוברת.",
             canonical_path=None,
+            robots="noindex, follow",
         ),
         encoding="utf-8",
     )
@@ -1129,6 +1256,8 @@ def build_site() -> None:
             toc_html = f'<nav class="toc-box" aria-label="תוכן העמוד"><strong>בעמוד זה</strong><ul>{toc_items}</ul></nav>'
 
         guide_href = f"guides/{g['slug']}.html"
+        guide_url = f"{SITE_URL}/{guide_href}"
+        guide_desc = g["subtitle"] or g["title"]
         guide_body = f"""<nav class="crumbs" aria-label="פירורי לחם"><a href="../index.html">דף הבית</a> <span aria-hidden="true">›</span> <span>מדריך</span> <span aria-hidden="true">›</span> <span>{e(g['short_title'])}</span></nav>
 <h1>{e(g['title'])}</h1>
 <p class="subtitle">{e(g['subtitle'])}</p>
@@ -1137,6 +1266,24 @@ def build_site() -> None:
 {g['html']}
 </article>
 {render_spine_pager(guide_href, "../")}"""
+
+        guide_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Article",
+                    "headline": g["title"],
+                    "description": guide_desc,
+                    "inLanguage": "he",
+                    "url": guide_url,
+                    "isPartOf": {"@id": f"{SITE_URL}/#website"},
+                },
+                _breadcrumb_ld([
+                    ("דף הבית", f"{SITE_URL}/"),
+                    (g["short_title"], guide_url),
+                ]),
+            ],
+        }
 
         (SITE_DIR / "guides" / f"{g['slug']}.html").write_text(
             render_shell(
@@ -1147,8 +1294,10 @@ def build_site() -> None:
                 guides_nav=guides_raw,
                 binyan_counts=binyan_counts,
                 total_verbs=total_verbs,
-                description=g["subtitle"] or g["title"],
-                canonical_path=f"guides/{g['slug']}.html",
+                description=guide_desc,
+                canonical_path=guide_href,
+                og_type="article",
+                json_ld=guide_ld,
             ),
             encoding="utf-8",
         )
@@ -1181,6 +1330,8 @@ def build_site() -> None:
             f1_callout = '<div class="callout"><p><strong>קיצור דרך ללימוד:</strong> הבניינים המרובעים מקבילים בנטייה לבניינים המשולשים — <strong>מרובע 1</strong> נוטה בדיוק כמו <a href="2.html">בניין 2</a>, <strong>מרובע 2</strong> בדיוק כמו <a href="5.html">בניין 5</a>, ו־<strong>מרובע 4</strong> מקביל ל<a href="9.html">בניין 9</a> (עם חיריק בהווה). להסבר המלא ראו <a href="../guides/04-forms-2-10.html#sec-4"><strong>מדריך בניינים 2–10 ומרובעים</strong></a>.</p></div>'
 
         binyan_href = f"binyan/{bm['file']}.html"
+        binyan_url = f"{SITE_URL}/{binyan_href}"
+        binyan_desc = f"{bm['name']} ({bm['he_par']}) בערבית פלסטינית מדוברת — {len(b_verbs)} פעלים, טבלת נטייה מלאה לפועל דגם ורשימה אינטראקטיבית."
         b_body = f"""<nav class="crumbs" aria-label="פירורי לחם"><a href="../index.html">דף הבית</a> <span aria-hidden="true">›</span> <span>בניינים</span> <span aria-hidden="true">›</span> <span>{e(bm['name'])}</span></nav>
 <div class="verb-hero">
   <div class="verb-forms-row">
@@ -1205,6 +1356,24 @@ def build_site() -> None:
 {table_html}
 {render_spine_pager(binyan_href, "../")}"""
 
+        binyan_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "CollectionPage",
+                    "name": f"{bm['name']} — {bm['he_par']}",
+                    "description": binyan_desc,
+                    "inLanguage": "he",
+                    "url": binyan_url,
+                    "isPartOf": {"@id": f"{SITE_URL}/#website"},
+                },
+                _breadcrumb_ld([
+                    ("דף הבית", f"{SITE_URL}/"),
+                    (bm["name"], binyan_url),
+                ]),
+            ],
+        }
+
         (SITE_DIR / "binyan" / f"{bm['file']}.html").write_text(
             render_shell(
                 title=f"{bm['name']} ({bm['he_par']})",
@@ -1214,9 +1383,10 @@ def build_site() -> None:
                 guides_nav=guides_raw,
                 binyan_counts=binyan_counts,
                 total_verbs=total_verbs,
-                description=f"{bm['name']} ({bm['he_par']}) בערבית פלסטינית מדוברת — {len(b_verbs)} פעלים, טבלת נטייה מלאה לפועל דגם ורשימה אינטראקטיבית.",
-                canonical_path=f"binyan/{bm['file']}.html",
+                description=binyan_desc,
+                canonical_path=binyan_href,
                 extra_scripts=table_script,
+                json_ld=binyan_ld,
             ),
             encoding="utf-8",
         )
@@ -1232,11 +1402,32 @@ def build_site() -> None:
     idx_table_html, idx_table_script = render_interactive_table_widget(
         verbs, master_groups, verb_prefix="", include_binyan_col=True
     )
+    index_desc = f"מילון פעלים מלא בערבית פלסטינית מדוברת — {total_verbs:,} פעלים מסודרים לפי שכיחות שימוש, עם סינון לפי בניין, גזרה ומשקל."
     index_body = f"""<nav class="crumbs" aria-label="פירורי לחם"><a href="../index.html">דף הבית</a> <span aria-hidden="true">›</span> <span>מילון הפעלים המלא</span></nav>
 <h1>מילון הפעלים המלא ({total_verbs:,} פעלים)</h1>
 <p class="subtitle">הפעלים מסודרים מהנפוץ ביותר לנדיר לפי שכיחות שימוש בפועל בערבית פלסטינית ולבנטינית. לחצו על כל פועל לדף ההטיה המלא.</p>
 {idx_table_html}
 {render_spine_pager("verbs/index.html", "../")}"""
+
+    verbs_index_url = f"{SITE_URL}/verbs/index.html"
+    verbs_index_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "DefinedTermSet",
+                "@id": f"{verbs_index_url}#termset",
+                "name": f"מילון הפעלים המלא בערבית פלסטינית מדוברת ({total_verbs:,} פעלים)",
+                "description": index_desc,
+                "inLanguage": ["he", "ar"],
+                "url": verbs_index_url,
+                "isPartOf": {"@id": f"{SITE_URL}/#website"},
+            },
+            _breadcrumb_ld([
+                ("דף הבית", f"{SITE_URL}/"),
+                ("מילון הפעלים המלא", verbs_index_url),
+            ]),
+        ],
+    }
 
     (SITE_DIR / "verbs" / "index.html").write_text(
         render_shell(
@@ -1247,9 +1438,10 @@ def build_site() -> None:
             guides_nav=guides_raw,
             binyan_counts=binyan_counts,
             total_verbs=total_verbs,
-            description=f"מילון פעלים מלא בערבית פלסטינית מדוברת — {total_verbs:,} פעלים מסודרים לפי שכיחות שימוש, עם סינון לפי בניין, גזרה ומשקל.",
+            description=index_desc,
             canonical_path="verbs/index.html",
             extra_scripts=idx_table_script,
+            json_ld=verbs_index_ld,
         ),
         encoding="utf-8",
     )
@@ -1430,17 +1622,48 @@ def build_site() -> None:
 
 <nav class="pager">{prev_v}{next_v}</nav>"""
 
+        past_tr = v["transliteration"]
+        pres_tr = c["present"]["3ms"]["tr"]
+        he_short = v["hebrew"].split(",")[0].strip()
+        verb_url = f"{SITE_URL}/verbs/{v['slug']}.html"
+        verb_title = f"{past_3ms} ({past_tr}) — {he_short}" if past_tr else f"{past_3ms} ({he_short})"
+        tr_pair = f"{past_tr} / {pres_tr} — " if past_tr and pres_tr else (f"{past_tr} — " if past_tr else "")
+        verb_desc = (
+            f"נטייה מלאה לפועל {past_3ms} / {pres_3ms} ({tr_pair}{v['hebrew']}) "
+            f"בערבית פלסטינית מדוברת, {bm['name']}: 10 גופים בעבר, הווה, שלילה, עתיד, ציווי, בינוני, משמעויות ודוגמאות."
+        )
+        alt_names = [x for x in (past_tr, pres_tr, v["hebrew"]) if x]
+        verb_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "DefinedTerm",
+                    "name": f"{past_3ms} / {pres_3ms}",
+                    "alternateName": alt_names,
+                    "description": verb_desc,
+                    "url": verb_url,
+                    "inDefinedTermSet": {"@id": f"{verbs_index_url}#termset"},
+                },
+                _breadcrumb_ld([
+                    ("דף הבית", f"{SITE_URL}/"),
+                    (bm["name"], f"{SITE_URL}/binyan/{bm['file']}.html"),
+                    (past_3ms, verb_url),
+                ]),
+            ],
+        }
+
         verb_pages.append((SITE_DIR / "verbs" / f"{v['slug']}.html", render_shell(
-            title=f"{past_3ms} ({v['hebrew'].split(',')[0].strip()})",
+            title=verb_title,
             base="../",
             active_key=f"binyan:{b}",
             body_html=v_body,
             guides_nav=guides_raw,
             binyan_counts=binyan_counts,
             total_verbs=total_verbs,
-            description=f"נטייה מלאה לפועל {past_3ms} / {pres_3ms} ({v['hebrew']}) בערבית פלסטינית מדוברת — 10 גופים בעבר, הווה, שלילה, עתיד, ציווי, בינוני, משמעויות ודוגמאות.",
+            description=verb_desc,
             canonical_path=f"verbs/{v['slug']}.html",
             report_title=f"תיקון לפועל {past_3ms} ({v['slug']})",
+            json_ld=verb_ld,
         )))
 
     def _write_page(item: tuple[Path, str]) -> None:
@@ -1452,22 +1675,37 @@ def build_site() -> None:
     # -----------------------------------------------------------------------
     # 7. Generate sitemap.xml & robots.txt for Search Engine Indexing
     # -----------------------------------------------------------------------
+    builder_file = HERE / "build_site.py"
+    verbs_lastmod = _git_lastmod([
+        DATA_DIR / "all_verbs.json",
+        *sorted((DATA_DIR / "source").glob("*.json")),
+        HERE / "conjugate.py",
+        HERE / "derivations.py",
+        builder_file,
+    ])
+    about_lastmod = _git_lastmod([CONTENT_DIR / "about.md", builder_file])
+    guide_lastmods = {
+        g["slug"]: _git_lastmod([GUIDES_DIR / f"{g['slug']}.md", builder_file])
+        for g in guides_raw
+    }
+    site_lastmod = max([verbs_lastmod, about_lastmod, *guide_lastmods.values()])
+
     sitemap_entries: list[tuple[str, str]] = [
-        (f"{SITE_URL}/", "1.0"),
-        (f"{SITE_URL}/verbs/index.html", "0.9"),
-        (f"{SITE_URL}/about.html", "0.7"),
+        (f"{SITE_URL}/", site_lastmod),
+        (f"{SITE_URL}/verbs/index.html", verbs_lastmod),
+        (f"{SITE_URL}/about.html", about_lastmod),
     ]
     for g in guides_raw:
-        sitemap_entries.append((f"{SITE_URL}/guides/{g['slug']}.html", "0.8"))
+        sitemap_entries.append((f"{SITE_URL}/guides/{g['slug']}.html", guide_lastmods[g["slug"]]))
     for b in BINYAN_ORDER:
-        sitemap_entries.append((f"{SITE_URL}/binyan/{BINYAN_META[b]['file']}.html", "0.8"))
+        sitemap_entries.append((f"{SITE_URL}/binyan/{BINYAN_META[b]['file']}.html", verbs_lastmod))
     for v in verbs:
-        sitemap_entries.append((f"{SITE_URL}/verbs/{v['slug']}.html", "0.6"))
+        sitemap_entries.append((f"{SITE_URL}/verbs/{v['slug']}.html", verbs_lastmod))
 
     sitemap_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "\n".join(f"  <url><loc>{e(u)}</loc><priority>{p}</priority></url>" for u, p in sitemap_entries)
+        + "\n".join(f"  <url><loc>{e(u)}</loc><lastmod>{lm}</lastmod></url>" for u, lm in sitemap_entries)
         + "\n</urlset>\n"
     )
     (SITE_DIR / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")

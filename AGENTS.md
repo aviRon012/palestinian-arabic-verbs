@@ -56,7 +56,7 @@ Verbs/
 └── tests/
     ├── test_conjugate.py              # 25 tests: paradigm models, edge cases, passive eligibility & sanity
     ├── test_senses.py                 # 10 tests: senses, slots, glosses, derivations, frequencies, variants & relations
-    └── test_site.py                   # 8 tests: page count, links/anchors, a11y, CSS themes, sync & zero leaks
+    └── test_site.py                   # 9 tests: page count, links/anchors, SEO/JSON-LD/sitemap, a11y, CSS themes, sync & zero leaks
 ```
 
 ### Build & Test Commands
@@ -70,7 +70,7 @@ python scripts/enrich_verbs.py
 # Always run after any data, script, guide, CSS, or JS edit:
 python scripts/build_site.py
 
-# Full verification suite (43 tests — must be 100% green before committing/pushing):
+# Full verification suite (44 tests — must be 100% green before committing/pushing):
 python -m unittest discover -s tests -v
 ```
 
@@ -118,6 +118,7 @@ python -m unittest discover -s tests -v
 - **Home page & Sidebar Navigation:** Primary CTA is `התחילו במדריך הדקדוק` (highlighted), secondary CTA is `למילון הפעלים המלא`. Sidebar order follows the natural learning journey (`דף הבית` → 8 guides → 10 triliteral Binyanim → 3 quadriliteral Binyanim → `מילון הפעלים המלא` → `אודות האתר`), and every non-verb page's `<nav class="pager">` is generated from that exact spine so prev/next navigation is 100% symmetric with outward RTL arrows (`→ הקודם` / `הבא ←`).
 - **Verb lists (`verbs/index.html`, `binyan/*.html`):**
   - Sorted globally by spoken corpus frequency (`freq_rank`).
+  - Pre-rendered directly into static HTML inside `<tbody id="vt-rows">` for SEO crawlability and zero-CLS initial load, then hydrated in place by `app.js` using `window.PAGE_VERBS`.
   - Column order (RTL): **`#`** → **`ערבית`** (vocalized 3ms past from `conjugation.past.3ms.ar`, linked to verb page, stacked toggleable `.tr`) → **`עברית`** → **`תגיות`**.
   - Compact `<select>` dropdown filters with live cross-filtered counts and URL query synchronization (`?q=&binyan=&gzara=&pat=`). Form 1 pattern dropdown auto-hides for non-Form-1 Binyanim.
   - Keep `overflow-anchor: none; min-height: 55vh;` on `#verb-table-app` so live filtering never jumps scroll position.
@@ -133,12 +134,13 @@ python -m unittest discover -s tests -v
   - Font-size cycler (`#font-toggle`: `normal` / `lg` 114% / `xl` 128% scaling `--ar-scale` too), `.skip-link` to `#main-content`, `scope="col"` / `<th scope="row">` on tables, full ARIA combobox on `#global-search`, `aria-hidden="true"` on decorative separators, and `@media (prefers-reduced-motion: reduce)`.
   - **Scroll-bug warning:** Never put `scroll-padding-top` on `html`! Chromium/Edge scrolls the page up on every keystroke in the sticky header search bar if `html` has `scroll-padding-top`. Keep `scroll-margin-top` scoped strictly to `h2[id], h3[id]`.
 - **Static asset cache busting:** `build_site.py` appends `?v=<sha256[:8]>` to `style.css`, `app.js`, and `search-data.js`.
-- **SEO & 404:** Maintain `meta description`, `canonical`, Open Graph (`assets/og-card.png`), `sitemap.xml`, `robots.txt`, and `404.html` (which uses root-relative `base="/palestinian-arabic-verbs/"`).
+- **SEO & 404:** Maintain `meta description` (with Hebrew transliteration on verb pages), `canonical`, Open Graph (`assets/og-card.png`), JSON-LD structured data (`WebSite`+`SearchAction`, `Article`/`AboutPage`, `CollectionPage`, `DefinedTermSet`/`DefinedTerm`, `BreadcrumbList`), `sitemap.xml` (with ISO `<lastmod>` dates), `robots.txt`, optional `GOOGLE_SITE_VERIFICATION` meta tag support, and `404.html` (root-relative `base="/palestinian-arabic-verbs/"` + `noindex, follow`).
 
 ---
 
-## 6. Definition of Done Before Pushing
+## 6. Definition of Done Before Committing & Pushing
 
-1. Rebuild static output (`python scripts/build_site.py`, which automatically re-runs `enrich_verbs.py` whenever source data or engine scripts changed).
-2. Run the entire test suite (`python -m unittest discover -s tests -v`) and verify all tests pass with 0 failures.
-3. Commit cleanly inside `Verbs/` (confirm `site/` and `data/enriched_verbs.json` remain gitignored) and push to `origin main`.
+1. **Update docs if needed:** Before every commit, review `README.md`, `AGENTS.md`, and `docs/*.md` (`ARCHITECTURE.md`, `LINGUISTIC_CONVENTIONS.md`, `CONTRIBUTING.md`) and update any counts, pipeline behavior, conventions, or file lists affected by your changes.
+2. **Rebuild static output:** Run `python scripts/build_site.py` (which automatically re-runs `enrich_verbs.py` whenever source data or engine scripts changed).
+3. **Run the entire test suite:** Run `python -m unittest discover -s tests -v` and verify all tests pass with 0 failures.
+4. **Commit & push cleanly:** Commit inside `Verbs/` (confirm `site/` and `data/enriched_verbs.json` remain gitignored) and push to `origin main`.
