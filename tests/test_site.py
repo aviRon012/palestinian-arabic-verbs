@@ -406,9 +406,10 @@ class TestGeneratedSite(unittest.TestCase):
             self.assertIsNotNone(m, f"Missing JSON-LD on {rel_path}")
             return json.loads(m.group(1))
 
-        # 1. Homepage: WebSite + SearchAction JSON-LD and descriptive title (not generic "דף הבית")
+        # 1. Homepage: WebSite + SearchAction JSON-LD, GSC verification tag, and descriptive title (not generic "דף הבית")
         home_txt = (SITE / "index.html").read_text(encoding="utf-8")
         self.assertIn("<title>מערכת הפועל בערבית פלסטינית מדוברת", home_txt)
+        self.assertIn('<meta name="google-site-verification" content="S6NBaMDV5ST2k9PPMXS6-FVPay9F1o01GdVk3H9f_IY">', home_txt)
         home_ld = parse_ld("index.html")
         self.assertEqual(home_ld.get("@type"), "WebSite")
         self.assertEqual(home_ld.get("potentialAction", {}).get("@type"), "SearchAction")

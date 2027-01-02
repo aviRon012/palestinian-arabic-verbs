@@ -39,8 +39,11 @@ SITE_BASE_PATH = urlparse(SITE_URL).path.rstrip("/") + "/"
 REPO_URL = "https://github.com/aviRon012/palestinian-arabic-verbs"
 SITE_NAME = "מערכת הפועל בערבית פלסטינית מדוברת"
 DEFAULT_DESC = "מדריך דקדוקי מסודר ומילון פעלים אינטראקטיבי לערבית פלסטינית מדוברת — 1,411 פעלים ייחודיים בבניינים 1–10 ומרובעים, עם טבלאות נטייה ל-10 גופים, משמעויות, דוגמאות ומילים גזורות."
-# Optional Google Search Console verification token (or set GOOGLE_SITE_VERIFICATION env var)
-GOOGLE_SITE_VERIFICATION = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
+# Google Search Console HTML-tag verification token (keep present to stay verified)
+GOOGLE_SITE_VERIFICATION = os.environ.get(
+    "GOOGLE_SITE_VERIFICATION",
+    "S6NBaMDV5ST2k9PPMXS6-FVPay9F1o01GdVk3H9f_IY",
+).strip()
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent

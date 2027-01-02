@@ -49,7 +49,7 @@ flowchart TD
   - `site/binyan/*.html` (13 pages: `1.html`–`10.html`, `q1.html`, `q2.html`, `q4.html`) — Binyan overview, 10-pronoun model paradigm, and pre-rendered + interactive filterable verb list.
   - `site/verbs/index.html` (1 page) — Full frequency-ranked master dictionary of all 1,411 verbs (pre-rendered static HTML rows hydrated by JS for filtering).
   - `site/verbs/<slug>.html` (1,411 pages) — Dedicated page for every verb with collapsible persisted sections: structured senses & examples, combined 10-pronoun conjugations + imperative & participles, verbal noun & derived words, same-root sibling verbs, and symmetric synonyms/antonyms (plus structured pronunciation/conjugation variants under the hero when applicable).
-- Embeds JSON-LD structured data (`WebSite` + `SearchAction`, `Article`/`AboutPage`, `CollectionPage`, `DefinedTermSet`/`DefinedTerm`, and `BreadcrumbList`), Hebrew transliteration in verb `<title>`/`<meta name="description">`, and optional `GOOGLE_SITE_VERIFICATION` meta tag support.
+- Embeds JSON-LD structured data (`WebSite` + `SearchAction`, `Article`/`AboutPage`, `CollectionPage`, `DefinedTermSet`/`DefinedTerm`, and `BreadcrumbList`), Hebrew transliteration in verb `<title>`/`<meta name="description">`, and the `GOOGLE_SITE_VERIFICATION` meta tag.
 - Writes `site/assets/search-data.js`, `site/sitemap.xml` (with per-section git-derived ISO `<lastmod>` dates), `site/robots.txt`, and `site/.nojekyll`.
 
 ## Key Data Schemas

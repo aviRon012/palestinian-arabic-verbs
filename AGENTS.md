@@ -134,7 +134,7 @@ python -m unittest discover -s tests -v
   - Font-size cycler (`#font-toggle`: `normal` / `lg` 114% / `xl` 128% scaling `--ar-scale` too), `.skip-link` to `#main-content`, `scope="col"` / `<th scope="row">` on tables, full ARIA combobox on `#global-search`, `aria-hidden="true"` on decorative separators, and `@media (prefers-reduced-motion: reduce)`.
   - **Scroll-bug warning:** Never put `scroll-padding-top` on `html`! Chromium/Edge scrolls the page up on every keystroke in the sticky header search bar if `html` has `scroll-padding-top`. Keep `scroll-margin-top` scoped strictly to `h2[id], h3[id]`.
 - **Static asset cache busting:** `build_site.py` appends `?v=<sha256[:8]>` to `style.css`, `app.js`, and `search-data.js`.
-- **SEO & 404:** Maintain `meta description` (with Hebrew transliteration on verb pages), `canonical`, Open Graph (`assets/og-card.png`), JSON-LD structured data (`WebSite`+`SearchAction`, `Article`/`AboutPage`, `CollectionPage`, `DefinedTermSet`/`DefinedTerm`, `BreadcrumbList`), `sitemap.xml` (with ISO `<lastmod>` dates), `robots.txt`, optional `GOOGLE_SITE_VERIFICATION` meta tag support, and `404.html` (root-relative `base="/palestinian-arabic-verbs/"` + `noindex, follow`).
+- **SEO & 404:** Maintain `meta description` (with Hebrew transliteration on verb pages), `canonical`, Open Graph (`assets/og-card.png`), JSON-LD structured data (`WebSite`+`SearchAction`, `Article`/`AboutPage`, `CollectionPage`, `DefinedTermSet`/`DefinedTerm`, `BreadcrumbList`), `sitemap.xml` (with ISO `<lastmod>` dates), `robots.txt`, the `GOOGLE_SITE_VERIFICATION` meta tag (do not remove), and `404.html` (root-relative `base="/palestinian-arabic-verbs/"` + `noindex, follow`).
 
 ---
 
